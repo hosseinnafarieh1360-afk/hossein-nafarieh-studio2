@@ -136,6 +136,9 @@ export function OrderPage() {
 
   async function handleFinalSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (step !== 5) {
+      return;
+    }
     setErrorMsg(null);
 
     if (customerName.trim().length < 2 || !validateIranianPhone(customerPhone)) {
@@ -639,6 +642,7 @@ export function OrderPage() {
 
           {step < 5 ? (
             <button
+              key="wizard-next-btn"
               type="button"
               onClick={() => goToStep(step + 1)}
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C5A46D] px-6 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
@@ -648,6 +652,7 @@ export function OrderPage() {
             </button>
           ) : (
             <button
+              key="wizard-submit-btn"
               type="submit"
               disabled={submitting}
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C5A46D] px-7 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] disabled:opacity-60"
