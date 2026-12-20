@@ -1,6 +1,7 @@
 import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { QuickContactActions } from '../components/QuickContactActions';
 import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';
@@ -132,12 +133,18 @@ export function BlogDetailPage() {
             با تیم استودیو حسین نفریه در تماس باشید یا سفارش پروژه خود را ثبت کنید.
           </p>
         </div>
-        <Link
-          to="/order"
-          className="rounded-xl bg-[#C5A46D] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
-        >
-          ثبت سفارش پروژه
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            to="/order"
+            className="rounded-xl bg-[#C5A46D] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
+          >
+            ثبت سفارش پروژه
+          </Link>
+          <QuickContactActions
+            compact
+            message={`سلام استودیو حسین نفریه، پس از مطالعه مقاله «${article.title}» درباره پروژه‌ام مشاوره می‌خواهم.`}
+          />
+        </div>
       </div>
 
       {/* Related Articles */}

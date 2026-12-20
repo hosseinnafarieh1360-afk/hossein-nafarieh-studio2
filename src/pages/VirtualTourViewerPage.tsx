@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { ArrowLeft, Compass, Layers, MapPin, Maximize, Sparkles } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { QuickContactActions } from '../components/QuickContactActions';
 import { useStudio } from '../context/studioContextDef';
 import { usePageSeo } from '../utils/seo';
 import { NotFoundPage } from './NotFoundPage';
@@ -116,6 +117,10 @@ export function VirtualTourViewerPage() {
             <Sparkles className="w-4 h-4" aria-hidden="true" />
             <span>ثبت سفارش تور مجازی</span>
           </Link>
+          <QuickContactActions
+            compact
+            message={`سلام استودیو حسین نفریه، برای اجرای تور مجازی ۳۶۰ مشابه «${tour.title}» درخواست مشاوره دارم.`}
+          />
           <Link
             to="/virtual-tour"
             className="inline-flex items-center gap-1.5 text-xs text-[#C5A46D] hover:underline"

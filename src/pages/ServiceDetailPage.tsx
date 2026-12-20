@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2, Compass, Layers } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ServiceIcon } from '../components/IconResolver';
+import { QuickContactActions } from '../components/QuickContactActions';
 import { ServiceOrderForm } from '../components/ServiceOrderForm';
 import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
@@ -146,6 +147,11 @@ export function ServiceDetailPage() {
               <span>مشاهده نمونه‌کارهای مرتبط</span>
             </Link>
           </div>
+          <QuickContactActions
+            compact
+            message={`سلام استودیو حسین نفریه، درباره خدمت «${service.title}» مشاوره می‌خواهم.`}
+            className="pt-1"
+          />
         </div>
 
         <div className="lg:col-span-5">

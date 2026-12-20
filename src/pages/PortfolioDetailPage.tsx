@@ -3,6 +3,7 @@ import { ArrowLeft, Compass, ExternalLink, Sparkles } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { MediaLightboxDialog, type LightboxPayload } from '../components/MediaLightboxDialog';
+import { QuickContactActions } from '../components/QuickContactActions';
 import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';
@@ -128,13 +129,19 @@ export function PortfolioDetailPage() {
           )}
         </div>
 
-        <Link
-          to={`/order?service=${orderServiceParam}`}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#C5A46D] px-6 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
-        >
-          <Sparkles className="w-4 h-4" aria-hidden="true" />
-          <span>سفارش پروژه مشابه</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            to={`/order?service=${orderServiceParam}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#C5A46D] px-6 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
+          >
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            <span>سفارش پروژه مشابه</span>
+          </Link>
+          <QuickContactActions
+            compact
+            message={`سلام استودیو حسین نفریه، درباره سفارش پروژه‌ای مشابه «${project.title}» مشاوره می‌خواهم.`}
+          />
+        </div>
       </div>
 
       {/* Project Overview & Challenge / Solution */}

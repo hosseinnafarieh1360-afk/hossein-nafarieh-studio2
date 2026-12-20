@@ -6,6 +6,8 @@ import {
   validateIranianPhone,
   validateReferenceFiles,
 } from '../services/studioApi';
+import { buildInquiryMessage } from '../utils/contactLinks';
+import { QuickContactActions } from './QuickContactActions';
 
 interface ServiceOrderFormProps {
   serviceSlug: string;
@@ -41,6 +43,19 @@ export function ServiceOrderForm({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [orderCode, setOrderCode] = useState<string | null>(null);
+  const [submittedMessage, setSubmittedMessage] = useState<string>('');
+
+  const liveMessage = buildInquiryMessage({
+    serviceTitle,
+    customerName,
+    customerPhone,
+    brandName,
+    projectType,
+    location,
+    areaSqm,
+    sceneCount,
+    description,
+  });
 
   const nameError =
     touched.customerName && customerName.trim().length < 2
@@ -88,6 +103,20 @@ export function ServiceOrderForm({
         source,
         honeypot,
       });
+      setSubmittedMessage(
+        buildInquiryMessage({
+          orderCode: res.orderCode,
+          serviceTitle,
+          customerName,
+          customerPhone,
+          brandName,
+          projectType,
+          location,
+          areaSqm,
+          sceneCount,
+          description,
+        }),
+      );
       setOrderCode(res.orderCode);
       setCustomerName('');
       setCustomerPhone('');
@@ -123,11 +152,18 @@ export function ServiceOrderForm({
           <bdi dir="ltr">{orderCode}</bdi>
         </p>
         <p className="text-xs text-[#99999F]">
-          همکاران استودیو در کوتاه‌ترین زمان با شما تماس خواهند گرفت.
+          برای دریافت پاسخ فوری، جزئیات ثبت‌شده را مستقیماً در واتساپ یا تلگرام ارسال کنید یا تماس بگیرید:
         </p>
+        <QuickContactActions
+          message={submittedMessage}
+          className="justify-center pt-1"
+        />
         <button
           type="button"
-          onClick={() => setOrderCode(null)}
+          onClick={() => {
+            setOrderCode(null);
+            setSubmittedMessage('');
+          }}
           className="rounded-lg border border-[#29292E] bg-[#1D1D22] px-4 py-2 text-xs text-[#F5F3EF] hover:border-[#C5A46D]"
         >
           ثبت درخواست جدید
@@ -362,13 +398,24 @@ export function ServiceOrderForm({
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="w-full sm:w-auto min-h-12 rounded-xl bg-[#C5A46D] px-7 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] disabled:opacity-60 transition-colors"
-      >
-        {submitting ? 'در حال ثبت درخواست...' : 'ارسال درخواست و دریافت کد پیگیری'}
-      </button>
+      <div className="space-y-4 pt-1">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full sm:w-auto min-h-12 rounded-xl bg-[#C5A46D] px-7 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] disabled:opacity-60 transition-colors"
+          >
+            {submitting ? 'در حال ثبت درخواست...' : 'ثبت درخواست و دریافت کد پیگیری'}
+          </button>
+        </div>
+
+        <div className="border-t border-[#29292E] pt-4 space-y-2.5">
+          <p className="text-xs text-[#99999F]">
+            یا ارسال مستقیم اطلاعات همین فرم از طریق پیام‌رسان و تماس تلفنی:
+          </p>
+          <QuickContactActions message={liveMessage} />
+        </div>
+      </div>
     </form>
   );
 }

@@ -14,6 +14,7 @@ import {
 import { Link } from 'react-router-dom';
 import { ServiceIcon } from '../components/IconResolver';
 import { MediaLightboxDialog, type LightboxPayload } from '../components/MediaLightboxDialog';
+import { QuickContactActions } from '../components/QuickContactActions';
 import { Reveal } from '../components/Reveal';
 import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
@@ -600,9 +601,13 @@ export function HomePage() {
                   to="/contact"
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-7 py-3 text-sm font-medium text-[#F5F3EF] hover:border-[#C5A46D]"
                 >
-                  <span>تماس مستقیم با استودیو</span>
+                  <span>فرم تماس و مشاوره</span>
                 </Link>
               </div>
+              <QuickContactActions
+                message="سلام استودیو حسین نفریه، برای مشاوره و ثبت سفارش پروژه تماس می‌گیرم."
+                className="justify-center pt-1"
+              />
             </div>
           </Reveal>
         </div>

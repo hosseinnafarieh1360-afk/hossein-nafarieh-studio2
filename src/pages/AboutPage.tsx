@@ -1,6 +1,7 @@
 import { ArrowLeft, Award, Camera, Compass, Film, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { QuickContactActions } from '../components/QuickContactActions';
 import { Reveal } from '../components/Reveal';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';
@@ -138,6 +139,10 @@ export function AboutPage() {
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
+          <QuickContactActions
+            compact
+            message="سلام استودیو حسین نفریه، برای همکاری و مشاوره پروژه با شما در ارتباط هستم."
+          />
         </div>
       </div>
     </div>

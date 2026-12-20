@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Check, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { QuickContactActions } from '../components/QuickContactActions';
 import { EQUIPMENT_CATEGORIES } from '../data/seedData';
 import { useStudio } from '../context/studioContextDef';
 import type { EquipmentCategorySlug } from '../types/studio';
@@ -122,12 +123,18 @@ export function EquipmentPage() {
         <p className="text-sm text-[#99999F]">
           نیاز به مشاوره برای انتخاب پکیج تصویربرداری متناسب با پروژه خود دارید؟
         </p>
-        <Link
-          to="/order"
-          className="rounded-xl bg-[#C5A46D] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
-        >
-          ثبت سفارش و مشاوره فنی
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            to="/order"
+            className="rounded-xl bg-[#C5A46D] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
+          >
+            ثبت سفارش و مشاوره فنی
+          </Link>
+          <QuickContactActions
+            compact
+            message="سلام استودیو حسین نفریه، درباره تجهیزات و پکیج تصویربرداری مناسب پروژه‌ام مشاوره می‌خواهم."
+          />
+        </div>
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ import {
 import { Link, useSearchParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ServiceIcon } from '../components/IconResolver';
+import { QuickContactActions } from '../components/QuickContactActions';
 import { useStudio } from '../context/studioContextDef';
 import {
   ALLOWED_REFERENCE_MIME_TYPES,
@@ -18,6 +19,7 @@ import {
   validateIranianPhone,
   validateReferenceFiles,
 } from '../services/studioApi';
+import { buildInquiryMessage } from '../utils/contactLinks';
 import { usePageSeo } from '../utils/seo';
 
 const STEPS = [
@@ -79,6 +81,7 @@ export function OrderPage() {
   const [result, setResult] = useState<{
     orderCode: string;
     mode: 'supabase' | 'local-preview';
+    message: string;
   } | null>(null);
 
   usePageSeo({
@@ -164,7 +167,23 @@ export function OrderPage() {
         source: 'order_form',
         honeypot,
       });
-      setResult(res);
+      setResult({
+        ...res,
+        message: buildInquiryMessage({
+          orderCode: res.orderCode,
+          serviceTitle: selectedService?.title || serviceSlug,
+          customerName,
+          customerPhone,
+          brandName,
+          projectType,
+          location,
+          areaSqm,
+          sceneCount,
+          budgetRange,
+          targetTimeline,
+          description,
+        }),
+      });
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'خطا در ثبت سفارش.');
     } finally {
@@ -198,6 +217,13 @@ export function OrderPage() {
               حالت پیش‌نمایش محلی فعال است (متغیرهای Supabase هنوز تنظیم نشده‌اند). سفارش در حافظه مرورگر ذخیره شد.
             </p>
           )}
+
+          <div className="space-y-3 pt-2">
+            <p className="text-xs text-[#99999F]">
+              برای هماهنگی سریع، اطلاعات کامل سفارش را مستقیماً به واتساپ یا تلگرام استودیو ارسال کنید یا تماس بگیرید:
+            </p>
+            <QuickContactActions message={result.message} className="justify-center" />
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
             <Link
@@ -613,6 +639,28 @@ export function OrderPage() {
               <p><span className="text-[#99999F]">بودجه:</span> {budgetRange}</p>
               <p><span className="text-[#99999F]">زمان‌بندی:</span> {targetTimeline}</p>
               <p><span className="text-[#99999F]">توضیحات:</span> {description}</p>
+            </div>
+
+            <div className="rounded-2xl border border-[#29292E] bg-[#0B0B0D] p-4 space-y-2.5">
+              <p className="text-xs text-[#99999F]">
+                ارسال مستقیم خلاصه سفارش به واتساپ، تلگرام یا تماس تلفنی:
+              </p>
+              <QuickContactActions
+                compact
+                message={buildInquiryMessage({
+                  serviceTitle: selectedService?.title || serviceSlug,
+                  customerName,
+                  customerPhone,
+                  brandName,
+                  projectType,
+                  location,
+                  areaSqm,
+                  sceneCount,
+                  budgetRange,
+                  targetTimeline,
+                  description,
+                })}
+              />
             </div>
           </section>
         )}

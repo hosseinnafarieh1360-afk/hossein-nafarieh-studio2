@@ -11,6 +11,12 @@ import {
 } from '../data/seedData';
 import * as studioApi from '../services/studioApi';
 import {
+  buildInquiryMessage,
+  getTelUrl,
+  getTelegramShareUrl,
+  getWhatsAppShareUrl,
+} from '../utils/contactLinks';
+import {
   MAX_REFERENCE_FILE_BYTES,
   normalizeIranianPhone,
   submitOrder,
@@ -266,5 +272,31 @@ describe('Pages & Protected Admin Gate Rendering', () => {
     spySession.mockRestore();
     spyOrders.mockRestore();
     spyMedia.mockRestore();
+  });
+
+  it('builds formatted WhatsApp, Telegram, and Tel links on ContactPage dynamically', async () => {
+    const msg = buildInquiryMessage({
+      customerName: 'مهدی حسینی',
+      customerPhone: '09192627119',
+      serviceTitle: 'تور مجازی ۳۶۰ درجه',
+      description: 'نیاز به بازدید ۳۶۰ ویلا',
+    });
+    expect(getWhatsAppShareUrl('989192627119', msg)).toContain('https://wa.me/989192627119?text=');
+    expect(getTelegramShareUrl('https://t.me/HOSSEIN_NAFARIEH', msg)).toContain(
+      'https://t.me/HOSSEIN_NAFARIEH?text=',
+    );
+    expect(getTelUrl('09192627119')).toBe('tel:09192627119');
+
+    renderWithRouter('/contact');
+    const nameInput = await screen.findByLabelText(/نام و نام خانوادگی/i);
+    fireEvent.change(nameInput, { target: { value: 'رضا احمدی' } });
+
+    const waLinks = screen.getAllByRole('link', { name: /ارسال در واتساپ/i });
+    const tgLinks = screen.getAllByRole('link', { name: /ارسال در تلگرام/i });
+    const telLinks = screen.getAllByRole('link', { name: /تماس/i });
+
+    expect(waLinks[0].getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
+    expect(tgLinks[0].getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
+    expect(telLinks.some((l) => l.getAttribute('href') === 'tel:09192627119')).toBe(true);
   });
 });
