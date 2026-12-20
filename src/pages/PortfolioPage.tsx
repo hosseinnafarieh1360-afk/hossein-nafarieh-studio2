@@ -127,7 +127,7 @@ export function PortfolioPage() {
                   src={resolveAssetPath(item.coverImage)}
                   alt={item.title}
                   loading="lazy"
-                  className="h-full w-full object-cover object-center opacity-95 transition-transform duration-500 group-hover:scale-105"
+                  className={`h-full w-full object-cover ${item.externalUrl ? 'object-top' : 'object-center'} opacity-95 transition-transform duration-500 group-hover:scale-105`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-transparent to-[#0B0B0D]/30" />
 

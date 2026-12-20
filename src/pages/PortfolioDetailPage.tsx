@@ -81,7 +81,7 @@ export function PortfolioDetailPage() {
             <img
               src={resolveAssetPath(project.coverImage)}
               alt={project.title}
-              className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              className={`aspect-video w-full object-cover ${project.externalUrl ? 'object-top' : 'object-center'} transition-transform duration-500 group-hover:scale-[1.02]`}
             />
             <span className="absolute bottom-4 left-4 rounded-lg border border-[#C5A46D]/60 bg-[#0B0B0D]/85 px-4 py-2 text-xs text-[#C5A46D]">
               بزرگ‌نمایی در Lightbox
