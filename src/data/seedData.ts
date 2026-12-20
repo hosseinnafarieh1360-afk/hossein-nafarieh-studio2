@@ -7,6 +7,7 @@ import type {
   TestimonialItem,
   VirtualTourItem,
 } from '../types/studio';
+import { APARAT_PORTFOLIO_ITEMS } from './aparatPortfolio';
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brandNameFa: 'استودیو حسین نفریه',
@@ -419,7 +420,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     solution:
       'اجرای پلان‌های پیوسته گیمبال در ساعات طلایی، طراحی ریتم تدوین متناسب با موسیقی محیطی و اصلاح رنگ گرم سینمایی.',
     servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
-    coverImage: 'assets/360/scene-1.jpg',
+    coverImage: 'assets/portfolio/aparat/k06e0mi.jpg',
     videoEmbedUrl:
       'https://www.aparat.com/video/video/embed/videohash/k06e0mi/vt/frame',
     media: [
@@ -455,7 +456,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     solution:
       'بهره‌گیری از تصویربرداری با داینامیک رنج گسترده، نورپردازی تکمیلی داخل و کالر گریدینگ تخصصی.',
     servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
-    coverImage: 'assets/360/scene-2.jpg',
+    coverImage: 'assets/portfolio/aparat/a69a3t1.jpg',
     videoEmbedUrl:
       'https://www.aparat.com/video/video/embed/videohash/a69a3t1/vt/frame',
     media: [
@@ -489,7 +490,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     challenge: 'خلاصه‌سازی ویژگی‌های متعدد یک پروژه بزرگ بدون خسته‌کردن مخاطب.',
     solution: 'ساختاردهی تدوین بر مبنای ضرب‌آهنگ پویا و کادربندی‌های دقیق معماری.',
     servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
-    coverImage: 'assets/360/scene-5.jpg',
+    coverImage: 'assets/portfolio/aparat/qihg4.jpg',
     videoEmbedUrl:
       'https://www.aparat.com/video/video/embed/videohash/qihg4/vt/frame',
     media: [
@@ -695,6 +696,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     seoTitle: 'طراحی وب‌سایت دکتر پگاه نفریه | استودیو حسین نفریه',
     seoDescription: 'نمونه‌کار طراحی وب‌سایت پزشکی دکتر پگاه نفریه.',
   },
+  ...APARAT_PORTFOLIO_ITEMS,
 
   // --- CLEARLY LABELED DEMO SAMPLES (>= 6 DEMO ITEMS COVERING REMAINING CATEGORIES) ---
   {
@@ -722,10 +724,10 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
         sortOrder: 1,
       },
     ],
-    isFeatured: true,
+    isFeatured: false,
     isDemo: true,
     status: 'published',
-    sortOrder: 10,
+    sortOrder: 50,
     seoTitle: 'نمونه آزمایشی عکاسی تبلیغاتی | استودیو حسین نفریه',
     seoDescription: 'نمونه آزمایشی (Demo) پروژه عکاسی تبلیغاتی و نورپردازی استودیویی.',
   },
@@ -757,7 +759,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     isFeatured: false,
     isDemo: true,
     status: 'published',
-    sortOrder: 11,
+    sortOrder: 51,
     seoTitle: 'نمونه آزمایشی عکاسی صنعتی | استودیو حسین نفریه',
     seoDescription: 'نمونه آزمایشی (Demo) پروژه عکاسی صنعتی و خطوط تولید.',
   },
@@ -776,13 +778,11 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     solution: 'تنظیم فضای رنگی مرجع، گریدینگ لایه‌ای و بالانس پوست و سایه‌ها.',
     servicesUsed: ['تدوین و اصلاح رنگ ویدئو'],
     coverImage: 'assets/360/scene-5.jpg',
-    videoEmbedUrl:
-      'https://www.aparat.com/video/video/embed/videohash/tYFL5/vt/frame',
     media: [],
     isFeatured: false,
     isDemo: true,
     status: 'published',
-    sortOrder: 12,
+    sortOrder: 52,
     seoTitle: 'نمونه آزمایشی تدوین و اصلاح رنگ | استودیو حسین نفریه',
     seoDescription: 'نمونه آزمایشی (Demo) تدوین سینمایی و اصلاح رنگ ویدئو.',
   },
@@ -805,7 +805,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     isFeatured: false,
     isDemo: true,
     status: 'published',
-    sortOrder: 13,
+    sortOrder: 53,
     seoTitle: 'نمونه آزمایشی طراحی گیمینگ | استودیو حسین نفریه',
     seoDescription: 'نمونه آزمایشی (Demo) طراحی کاور یوتیوب و ادیت گیمینگ.',
   },
@@ -828,7 +828,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     isFeatured: false,
     isDemo: true,
     status: 'published',
-    sortOrder: 14,
+    sortOrder: 54,
     seoTitle: 'نمونه آزمایشی تولید محتوای ویدئویی | استودیو حسین نفریه',
     seoDescription: 'نمونه آزمایشی (Demo) تولید محتوای ویدئویی و ریلز برندها.',
   },
@@ -851,7 +851,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     isFeatured: false,
     isDemo: true,
     status: 'published',
-    sortOrder: 15,
+    sortOrder: 55,
     seoTitle: 'نمونه آزمایشی عکاسی معماری | استودیو حسین نفریه',
     seoDescription: 'نمونه آزمایشی (Demo) عکاسی معماری و فضای داخلی.',
   },

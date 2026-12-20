@@ -115,6 +115,69 @@ const ROUTES = [
     description: 'نمونه‌کار طراحی وب‌سایت پزشکی دکتر پگاه نفریه.',
   },
   {
+    route: 'portfolio/shabahang-twin-pools-teaser',
+    title: 'تیزر تبلیغاتی استخرهای دوقلوی شباهنگ شهریار | استودیو حسین نفریه',
+    description: 'تولید تیزر تبلیغاتی و لوگوموشن استخرهای دوقلوی شباهنگ شهریار.',
+  },
+  {
+    route: 'portfolio/vilarco-logo-motion-teaser',
+    title: 'لوگوموشن سه‌بعدی و تیزر گروه مشاورین ویلارکو | استودیو حسین نفریه',
+    description: 'طراحی لوگوموشن سه‌بعدی و تدوین تیزر اختصاصی گروه مشاورین ویلارکو.',
+  },
+  {
+    route: 'portfolio/shahriar-horse-boarding-teaser',
+    title: 'تیزر معرفی پانسیون اسب در شهرستان شهریار | استودیو حسین نفریه',
+    description: 'تصویربرداری و تدوین تیزر پانسیون اسب در شهرستان شهریار.',
+  },
+  {
+    route: 'portfolio/motocross-track-action-teaser',
+    title: 'تیزر ورزشی پیست موتور کراس | استودیو حسین نفریه',
+    description: 'تصویربرداری اکشن و تدوین تیزر ورزشی پیست موتور کراس.',
+  },
+  {
+    route: 'portfolio/amirali-hedayatzadeh-artist-video',
+    title: 'ویدئوی پرتره و معرفی هنرمند امیرعلی هدایت‌زاده | استودیو حسین نفریه',
+    description: 'تصویربرداری و تدوین اختصاصی ویدئوی هنرمند امیرعلی هدایت‌زاده.',
+  },
+  {
+    route: 'portfolio/kaveh-equestrian-club-teaser-1',
+    title: 'تیزر تبلیغاتی باشگاه سوارکاری کاوه (نسخه اول) | استودیو حسین نفریه',
+    description: 'تصویربرداری و تدوین تیزر معرفی باشگاه سوارکاری کاوه.',
+  },
+  {
+    route: 'portfolio/kaveh-equestrian-club-teaser-2',
+    title: 'تیزر تبلیغاتی باشگاه سوارکاری کاوه (نسخه دوم) | استودیو حسین نفریه',
+    description: 'نسخه دوم تیزر تبلیغاتی باشگاه سوارکاری کاوه.',
+  },
+  {
+    route: 'portfolio/vahid-baharloo-dubai-muscle-show',
+    title: 'گزارش قهرمانی جهانی وحید بهارلو در دبی ماسل شو | استودیو حسین نفریه',
+    description: 'تصویربرداری و تدوین ویدئوی قهرمانی وحید بهارلو در مسابقات جهانی دبی.',
+  },
+  {
+    route: 'portfolio/vahid-baharloo-federation-coach',
+    title: 'تیزر معرفی مربی رسمی فدراسیون وحید بهارلو | استودیو حسین نفریه',
+    description: 'ویدئوی معرفی وحید بهارلو مربی رسمی فدراسیون.',
+  },
+  {
+    route: 'portfolio/lorestan-flood-1398-documentary',
+    title: 'مستند و گزارش تصویری سیل لرستان ۱۳۹۸ | استودیو حسین نفریه',
+    description: 'تصویربرداری میدانی و تدوین گزارش تصویری سیل لرستان ۱۳۹۸.',
+  },
+  {
+    route: 'portfolio/cinematography-training-workshop',
+    title: 'ویدئو و کارگاه جامع آموزش فیلم‌برداری | استودیو حسین نفریه',
+    description: 'آموزش جامع فیلم‌برداری و تکنیک‌های تصویربرداری استودیو حسین نفریه.',
+  },
+  ...Array.from({ length: 21 }, (_, idx) => {
+    const code = 104 + idx;
+    return {
+      route: `portfolio/divar-villa-teaser-${code}`,
+      title: `تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) کد ${code} | استودیو حسین نفریه`,
+      description: `تصویربرداری و تدوین تخصصی تیزر معرفی باغ‌ویلا و املاک لوکس (کد ${code}) توسط استودیو حسین نفریه.`,
+    };
+  }),
+  {
     route: 'virtual-tour',
     title: 'تور مجازی ۳۶۰ درجه تعاملی | استودیو حسین نفریه',
     description: 'مشاهده تورهای مجازی ۳۶۰ درجه واقعی و چندصحنه‌ای استودیو حسین نفریه.',
