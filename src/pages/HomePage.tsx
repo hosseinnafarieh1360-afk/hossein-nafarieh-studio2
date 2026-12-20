@@ -89,7 +89,7 @@ export function HomePage() {
         {/* Full-bleed cinematic backdrop */}
         <div className="absolute inset-0 -z-10">
           <img
-            src={resolveAssetPath('assets/360/scene-1.jpg')}
+            src={resolveAssetPath('assets/studio/hero-studio-bg.jpg')}
             alt="فضای معماری و تصویربرداری استودیو حسین نفریه"
             fetchPriority="high"
             loading="eager"

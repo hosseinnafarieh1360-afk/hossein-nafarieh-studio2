@@ -71,7 +71,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     fullDesc:
       'تصویربرداری تبلیغاتی در استودیو حسین نفریه فراتر از ضبط ساده تصویر است؛ ما با تکیه بر بیش از دو دهه تجربه کارگردانی، انیمیشن و شناخت ساختار برندها، داستان کسب‌وکار و پروژه شما را در قالب پلان‌های سینمایی 4K/6K روایت می‌کنیم.',
     iconName: 'Film',
-    coverImage: 'assets/360/scene-1.jpg',
+    coverImage: 'assets/services/service-filmmaking.jpg',
     features: [
       'کارگردانی و دکوپاژ اختصاصی متناسب با هویت برند',
       'تصویربرداری سینمایی 4K/6K با داینامیک رنج گسترده',
@@ -121,7 +121,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     fullDesc:
       'عکاسی تبلیغاتی و صنعتی ستون اصلی اعتماد بصری مشتریان در وب‌سایت، کاتالوگ و شبکه‌های اجتماعی است. در استودیو حسین نفریه، هر فریم با کنترل کامل بازتاب‌ها، بافت متریال و نورپردازی چندلایه ثبت و پردازش می‌شود.',
     iconName: 'Camera',
-    coverImage: 'assets/hossein-portrait.jpg',
+    coverImage: 'assets/services/service-photography.jpg',
     features: [
       'عکاسی محصول (Product Photography) با کنترل بازتاب‌های فلز و شیشه',
       'عکاسی صنعتی از خطوط تولید، کارخانه‌ها و تجهیزات فنی',
@@ -167,7 +167,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     fullDesc:
       'بیش از دو دهه تجربه از دنیای انیمیشن‌سازی تا تدوین پروژه‌های تجاری، به ما ریتم‌شناسی دقیق و تسلط بر رنگ و فضا بخشیده است. تدوین و اصلاح رنگ در استودیو ما ساختار احساسی و حرفه‌ای ویدئوی شما را می‌سازد.',
     iconName: 'Sliders',
-    coverImage: 'assets/360/scene-2.jpg',
+    coverImage: 'assets/services/service-video-editing.jpg',
     features: [
       'تدوین سینمایی با ریتم متناسب با پیام و مخاطب',
       'اصلاح رنگ و نور (Color Correction & Grading) سینمایی',
@@ -212,7 +212,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     fullDesc:
       'تولید محتوای موفق در اینستاگرام نیازمند تعادل میان زیبایی‌شناسی سینمایی و درک رفتار مخاطب در شبکه‌های اجتماعی است. ما صفر تا صد محتوای بصری صفحه شما را از سناریو تا انتشار طراحی و تولید می‌کنیم.',
     iconName: 'Smartphone',
-    coverImage: 'assets/360/scene-3.jpg',
+    coverImage: 'assets/services/service-content-production.jpg',
     features: [
       'تدوین تقویم محتوایی و ایده‌پردازی اختصاصی برند',
       'نگارش هوک (Hook) و سناریوی دقیق متناسب با مخاطب هدف',
@@ -258,7 +258,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     fullDesc:
       'در دنیای رقابتی یوتیوب، توییچ و اینستاگرام گیمینگ، اولین نگاه سرنوشت کلیک و دیده شدن محتوا را تعیین می‌کند. ما با ترکیب مهارت‌های فتومونتاژ، نورپردازی دیجیتال و شناخت فضای گیمینگ، کاورها و ادیت‌هایی چشم‌گیر خلق می‌کنیم.',
     iconName: 'Gamepad2',
-    coverImage: 'assets/360/scene-4.jpg',
+    coverImage: 'assets/services/service-gaming-design.jpg',
     features: [
       'طراحی Thumbnail یوتیوب با نرخ کلیک (CTR) بالا و کنتراست بصری قوی',
       'فتومونتاژ حرفه‌ای کاراکترها، نورپردازی ریم‌لایت و افکت‌های محیطی',
@@ -304,7 +304,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     fullDesc:
       'یک وب‌سایت حرفه‌ای ویترین دائمی و خانه اصلی برند شما در فضای دیجیتال است. ما بدون تکیه بر قالب‌های تکراری و کند، وب‌سایت‌هایی با طراحی اختصاصی، معماری مدرن، تجربه کاربری روان و سئوی فنی قدرتمند پیاده‌سازی می‌کنیم.',
     iconName: 'Globe',
-    coverImage: 'assets/og-image.png',
+    coverImage: 'assets/services/service-web-design.jpg',
     features: [
       'طراحی رابط کاربری (UI) و تجربه کاربری (UX) اختصاصی و مدرن',
       'توسعه Frontend مدرن و واکنش‌گرا با استانداردهای روز وب',
@@ -350,7 +350,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     fullDesc:
       'تور مجازی ۳۶۰ درجه به مخاطب اجازه می‌دهد پیش از مراجعه حضوری، به‌صورت واقعی و تعاملی در فضای شما قدم بزند، زاویه دید را بچرخاند، جزئیات را زوم کند و از طریق نقاط تعاملی (Hotspot) بین بخش‌های مختلف حرکت کند. این خدمت یکی از تخصص‌های اصلی و متمایز استودیو حسین نفریه است.',
     iconName: 'Compass',
-    coverImage: 'assets/360/scene-5.jpg',
+    coverImage: 'assets/services/service-virtual-tour-360.jpg',
     features: [
       'تصویربرداری پانورامای کروی (Equirectangular) با کیفیت و وضوح بالا',
       'ساختار چندصحنه‌ای (Multi-Scene) برای حرکت روان بین اتاق‌ها و محوطه',
@@ -567,7 +567,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     challenge: 'جلب توجه کاربر در فید پرسرعت اینستاگرام بدون افت شأن بصری برند.',
     solution: 'ترکیب تصویربرداری عمودی دقیق با تدوین پویا و اصلاح رنگ اختصاصی.',
     servicesUsed: ['تولید محتوای اینستاگرام', 'تدوین و اصلاح رنگ ویدئو'],
-    coverImage: 'assets/360/scene-3.jpg',
+    coverImage: 'assets/portfolio/demo/portfolio-reels-cover.jpg',
     videoEmbedUrl: 'https://www.instagram.com/reel/DDKf6ksN6sa/embed/',
     media: [
       {
@@ -713,12 +713,12 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     challenge: 'کنترل بازتاب‌های ظریف سطوح صیقلی و ایجاد کنتراست لوکس روی پس‌زمینه تیره.',
     solution: 'استقرار نورپردازی چندنقطه‌ای نرم و روتوش غیرمخرب جزئیات.',
     servicesUsed: ['عکاسی تبلیغاتی و صنعتی'],
-    coverImage: 'assets/360/scene-2.jpg',
+    coverImage: 'assets/portfolio/demo/portfolio-demo-product.jpg',
     media: [
       {
         id: 'pm-demo-1',
         mediaType: 'image',
-        url: 'assets/360/scene-2.jpg',
+        url: 'assets/portfolio/demo/portfolio-demo-product.jpg',
         caption: 'نمای آزمایشی فضاسازی و نورپردازی داخلی (Demo)',
         altText: 'نمونه آزمایشی عکاسی تبلیغاتی و نورپردازی',
         sortOrder: 1,
@@ -745,12 +745,12 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     challenge: 'عکاسی در محیط‌های با نور ترکیبی کارگاهی و ثبت جزئیات فنی بدون توقف خط تولید.',
     solution: 'استفاده از فلاش‌های پرتابل پرقدرت و کادربندی مهندسی.',
     servicesUsed: ['عکاسی تبلیغاتی و صنعتی'],
-    coverImage: 'assets/360/scene-4.jpg',
+    coverImage: 'assets/portfolio/demo/portfolio-demo-industrial.jpg',
     media: [
       {
         id: 'pm-demo-2',
         mediaType: 'image',
-        url: 'assets/360/scene-4.jpg',
+        url: 'assets/portfolio/demo/portfolio-demo-industrial.jpg',
         caption: 'فریم نمایشی مستندسازی فضا (Demo)',
         altText: 'نمونه آزمایشی عکاسی صنعتی',
         sortOrder: 1,
@@ -777,7 +777,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     challenge: 'یکپارچه‌سازی پروفایل رنگی دوربین‌های مختلف در یک تیزر تبلیغاتی.',
     solution: 'تنظیم فضای رنگی مرجع، گریدینگ لایه‌ای و بالانس پوست و سایه‌ها.',
     servicesUsed: ['تدوین و اصلاح رنگ ویدئو'],
-    coverImage: 'assets/360/scene-5.jpg',
+    coverImage: 'assets/portfolio/demo/portfolio-demo-grading.jpg',
     media: [],
     isFeatured: false,
     isDemo: true,
@@ -800,7 +800,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     challenge: 'ایجاد خوانایی بالا در ابعاد کوچک موبایل همراه با حس هیجان بصری.',
     solution: 'استفاده از ریم‌لایت طلایی، تفکیک پس‌زمینه و تایپوگرافی بولد فارسی.',
     servicesUsed: ['طراحی کاور و ادیت گیمینگ'],
-    coverImage: 'assets/360/scene-3.jpg',
+    coverImage: 'assets/portfolio/demo/portfolio-demo-gaming.jpg',
     media: [],
     isFeatured: false,
     isDemo: true,
@@ -823,7 +823,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     challenge: 'ایجاد پیوند بصری میان تصاویر پشت‌صحنه و خروجی نهایی تبلیغ.',
     solution: 'استفاده از ترنزیشن‌های طبیعی و ریتم تدوین مستندگونه.',
     servicesUsed: ['تولید محتوای اینستاگرام', 'تصویربرداری تبلیغاتی'],
-    coverImage: 'assets/hossein-portrait.jpg',
+    coverImage: 'assets/portfolio/demo/portfolio-demo-bts.jpg',
     media: [],
     isFeatured: false,
     isDemo: true,
@@ -846,7 +846,7 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
     challenge: 'حفظ خطوط عمودی دقیق بدون اعوجاج لنز واید.',
     solution: 'تراز دقیق دوربین روی سه‌پایه و پردازش چنداکسپوژری (HDR Blending).',
     servicesUsed: ['عکاسی تبلیغاتی و صنعتی'],
-    coverImage: 'assets/360/scene-1.jpg',
+    coverImage: 'assets/portfolio/demo/portfolio-demo-architecture.jpg',
     media: [],
     isFeatured: false,
     isDemo: true,
@@ -1068,7 +1068,7 @@ export const DEFAULT_VIRTUAL_TOURS: VirtualTourItem[] = [
     location: 'محیط آزمایشی استودیو (Demo)',
     category: 'فضاهای تجاری',
     areaSqm: '۳۲۰ مترمربع (نمونه)',
-    coverImage: 'assets/360/scene-2.jpg',
+    coverImage: 'assets/360/showroom/tour-showroom-cover.jpg',
     defaultSceneKey: 'lobby',
     isDemo: true,
     isFeatured: true,
@@ -1082,7 +1082,7 @@ export const DEFAULT_VIRTUAL_TOURS: VirtualTourItem[] = [
         sceneKey: 'lobby',
         title: 'ورودی و لابی اصلی (Demo)',
         description: 'نمای ۳۶۰ درجه بخش لابی همراه با نقاط تعاملی راهنما، تصویر و محصول.',
-        panoramaUrl: 'assets/360/scene-2.jpg',
+        panoramaUrl: 'assets/360/showroom/tour-showroom-lobby-360.jpg',
         initialYaw: 20,
         initialPitch: 0,
         initialHfov: 115,
@@ -1114,7 +1114,7 @@ export const DEFAULT_VIRTUAL_TOURS: VirtualTourItem[] = [
             yaw: -70,
             label: 'مشاهده جزئیات نمای بیرونی (تصویر)',
             description: 'نمایش تصویر تکمیلی مرتبط با این نقطه در مودال اختصاصی.',
-            imageUrl: 'assets/360/scene-1.jpg',
+            imageUrl: 'assets/360/showroom/tour-showroom-cover.jpg',
             sortOrder: 3,
           },
           {
@@ -1147,7 +1147,7 @@ export const DEFAULT_VIRTUAL_TOURS: VirtualTourItem[] = [
         sceneKey: 'hall',
         title: 'سالن اصلی و اتاق جلسات (Demo)',
         description: 'نمای ۳۶۰ درجه فضای داخلی و اتاق جلسات.',
-        panoramaUrl: 'assets/360/scene-4.jpg',
+        panoramaUrl: 'assets/360/showroom/tour-showroom-hall-360.jpg',
         initialYaw: 0,
         initialPitch: 0,
         initialHfov: 115,
@@ -1180,7 +1180,7 @@ export const DEFAULT_VIRTUAL_TOURS: VirtualTourItem[] = [
         sceneKey: 'outdoor',
         title: 'محوطه بیرونی (Demo)',
         description: 'نمای ۳۶۰ درجه محوطه بیرونی مجموعه.',
-        panoramaUrl: 'assets/360/scene-1.jpg',
+        panoramaUrl: 'assets/360/showroom/tour-showroom-outdoor-360.jpg',
         initialYaw: -100,
         initialPitch: 0,
         initialHfov: 115,
@@ -1210,7 +1210,7 @@ export const DEFAULT_EQUIPMENT: EquipmentItem[] = [
     model: 'مشخصات تأییدشده استودیو (4K / 6K)',
     categorySlug: 'cameras',
     categoryLabel: 'دوربین‌ها',
-    imageUrl: 'assets/hossein-portrait.jpg',
+    imageUrl: 'assets/equipment/equipment-cameras.jpg',
     specs: [
       'ضبط ویدئو با رزولوشن 4K و 6K',
       'پشتیبانی از پروفایل‌های Log با داینامیک رنج گسترده',
@@ -1230,7 +1230,7 @@ export const DEFAULT_EQUIPMENT: EquipmentItem[] = [
     model: 'اپتیک‌های کنترل‌شده (قابل ثبت مدل در پنل)',
     categorySlug: 'lenses',
     categoryLabel: 'لنزها',
-    imageUrl: 'assets/360/scene-2.jpg',
+    imageUrl: 'assets/equipment/equipment-lenses.jpg',
     specs: [
       'فاصله کانونی فوق‌واید با حداقل اعوجاج خطوط معماری',
       'لنزهای پرایم سریع برای تفکیک سوژه در عکاسی محصول و پرتره',
@@ -1250,7 +1250,7 @@ export const DEFAULT_EQUIPMENT: EquipmentItem[] = [
     model: 'سیستم نورپردازی پیوسته و فلاش استودیویی',
     categorySlug: 'lighting',
     categoryLabel: 'نورپردازی',
-    imageUrl: 'assets/360/scene-5.jpg',
+    imageUrl: 'assets/equipment/equipment-lighting.jpg',
     specs: [
       'شاخص وفاداری رنگ بالا (High CRI) برای ثبت دقیق رنگ متریال',
       'سافت‌باکس‌ها، دیفیوزرها و مودیفایرهای کنترل بازتاب',
@@ -1270,7 +1270,7 @@ export const DEFAULT_EQUIPMENT: EquipmentItem[] = [
     model: 'میکروفون‌های بی‌سیم و رکورد دیجیتال چندکاناله',
     categorySlug: 'audio',
     categoryLabel: 'صدابرداری',
-    imageUrl: 'assets/360/scene-3.jpg',
+    imageUrl: 'assets/equipment/equipment-audio.jpg',
     specs: [
       'ضبط صدای شفاف گفتگو و نریشن بدون نویز مزاحم',
       'همگام‌سازی دقیق با تایم‌کد ویدئو',
@@ -1290,7 +1290,7 @@ export const DEFAULT_EQUIPMENT: EquipmentItem[] = [
     model: 'سامانه تثبیت حرکت سینمایی',
     categorySlug: 'accessories',
     categoryLabel: 'تجهیزات جانبی',
-    imageUrl: 'assets/360/scene-1.jpg',
+    imageUrl: 'assets/equipment/equipment-accessories.jpg',
     specs: [
       'تثبیت سه‌محوره حرکت دوربین برای پلان‌های پیوسته (Long Take)',
       'سه‌پایه‌های تراز دقیق برای عکاسی معماری و HDR',
@@ -1310,7 +1310,7 @@ export const DEFAULT_EQUIPMENT: EquipmentItem[] = [
     model: 'ایستگاه پردازش گرافیکی و مانیتور مرجع',
     categorySlug: 'editing-systems',
     categoryLabel: 'سیستم‌های تدوین',
-    imageUrl: 'assets/og-image.png',
+    imageUrl: 'assets/equipment/equipment-workstation.jpg',
     specs: [
       'پردازش سریع فایل‌های خام سنگین 4K و 6K بدون افت فریم',
       'فضای کاری کالیبره‌شده برای اصلاح رنگ دقیق سینمایی',
@@ -1330,7 +1330,7 @@ export const DEFAULT_EQUIPMENT: EquipmentItem[] = [
     model: 'سامانه ثبت کروی Equirectangular با دقت نودال',
     categorySlug: 'tour-360',
     categoryLabel: 'تجهیزات تصویربرداری ۳۶۰ درجه',
-    imageUrl: 'assets/360/scene-4.jpg',
+    imageUrl: 'assets/equipment/equipment-360.jpg',
     specs: [
       'ثبت کامل افقی ۳۶۰ درجه و عمودی ۱۸۰ درجه (Equirectangular)',
       'تنظیم دقیق نقطه نودال برای دوخت بی‌نقص خطوط معماری',
@@ -1367,7 +1367,7 @@ export const DEFAULT_ARTICLES: ArticleItem[] = [
     categorySlug: 'virtual-tour',
     categoryLabel: 'تور مجازی',
     authorName: 'حسین نفریه',
-    coverImage: 'assets/360/scene-1.jpg',
+    coverImage: 'assets/blog/article-360-trust.jpg',
     readingTimeMin: 6,
     seoTitle: 'مزایای تور مجازی ۳۶۰ درجه برای املاک و کسب‌وکارها | مجله استودیو حسین نفریه',
     seoDescription:
@@ -1392,7 +1392,7 @@ export const DEFAULT_ARTICLES: ArticleItem[] = [
     categorySlug: 'editing',
     categoryLabel: 'تدوین',
     authorName: 'حسین نفریه',
-    coverImage: 'assets/360/scene-2.jpg',
+    coverImage: 'assets/blog/article-color-grading.jpg',
     readingTimeMin: 5,
     seoTitle: 'اصلاح رنگ سینمایی و هویت بصری برند | مجله استودیو حسین نفریه',
     seoDescription: 'آموزش اصول Color Correction و Color Grading برای تیزرهای تبلیغاتی و برندها.',
@@ -1413,7 +1413,7 @@ export const DEFAULT_ARTICLES: ArticleItem[] = [
     categorySlug: 'content-production',
     categoryLabel: 'تولید محتوا',
     authorName: 'حسین نفریه',
-    coverImage: 'assets/360/scene-3.jpg',
+    coverImage: 'assets/blog/article-reels-cinematic.jpg',
     readingTimeMin: 4,
     seoTitle: 'تولید ریلز اینستاگرام حرفه‌ای برای برندها | استودیو حسین نفریه',
     seoDescription: 'راهنمای ساخت ریلز اینستاگرام با کیفیت سینمایی و حفظ هویت لوکس برند.',
@@ -1434,7 +1434,7 @@ export const DEFAULT_ARTICLES: ArticleItem[] = [
     categorySlug: 'photography-training',
     categoryLabel: 'آموزش عکاسی',
     authorName: 'حسین نفریه',
-    coverImage: 'assets/360/scene-4.jpg',
+    coverImage: 'assets/blog/article-industrial-lighting.jpg',
     readingTimeMin: 6,
     seoTitle: 'اصول نورپردازی در عکاسی صنعتی و محصول | استودیو حسین نفریه',
     seoDescription: 'تکنیک‌های نورپردازی استودیویی برای عکاسی محصول، فلزات و کاتالوگ‌های صنعتی.',
@@ -1455,7 +1455,7 @@ export const DEFAULT_ARTICLES: ArticleItem[] = [
     categorySlug: 'cinematography',
     categoryLabel: 'تصویربرداری',
     authorName: 'حسین نفریه',
-    coverImage: 'assets/360/scene-5.jpg',
+    coverImage: 'assets/blog/article-golden-hour-villa.jpg',
     readingTimeMin: 5,
     seoTitle: 'تکنیک‌های تصویربرداری باغ‌ویلا و معماری | استودیو حسین نفریه',
     seoDescription: 'راهنمای حرفه‌ای نورپردازی زمان طلایی و حرکت گیمبال در فیلم‌برداری املاک.',
@@ -1476,7 +1476,7 @@ export const DEFAULT_ARTICLES: ArticleItem[] = [
     categorySlug: 'graphic-design',
     categoryLabel: 'طراحی گرافیک',
     authorName: 'حسین نفریه',
-    coverImage: 'assets/hossein-portrait.jpg',
+    coverImage: 'assets/blog/article-gaming-thumbnail.jpg',
     readingTimeMin: 4,
     seoTitle: 'اصول طراحی تامبنیل یوتیوب و کاور گیمینگ | استودیو حسین نفریه',
     seoDescription: 'نکات کلیدی فتومونتاژ، کنتراست و تایپوگرافی در طراحی کاورهای گیمینگ.',
@@ -1497,7 +1497,7 @@ export const DEFAULT_ARTICLES: ArticleItem[] = [
     categorySlug: 'web-design',
     categoryLabel: 'طراحی وب',
     authorName: 'حسین نفریه',
-    coverImage: 'assets/og-image.png',
+    coverImage: 'assets/blog/article-luxury-web-design.jpg',
     readingTimeMin: 5,
     seoTitle: 'استانداردهای طراحی وب‌سایت لوکس و سئومحور | استودیو حسین نفریه',
     seoDescription: 'بررسی اهمیت کدنویسی اختصاصی، تایپوگرافی فارسی و سرعت در طراحی وب‌سایت شرکتی.',

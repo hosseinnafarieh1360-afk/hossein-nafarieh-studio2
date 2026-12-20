@@ -35,7 +35,7 @@ function BeforeAfterComparisonDemo() {
 
       <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[#29292E] select-none">
         <img
-          src={resolveAssetPath('assets/360/scene-2.jpg')}
+          src={resolveAssetPath('assets/studio/services-banner-bg.jpg')}
           alt="نمای نهایی پس از اصلاح نور و رنگ"
           loading="lazy"
           className="h-full w-full object-cover"
@@ -45,7 +45,7 @@ function BeforeAfterComparisonDemo() {
           style={{ clipPath: `inset(0 ${100 - slider}% 0 0)` }}
         >
           <img
-            src={resolveAssetPath('assets/360/scene-2.jpg')}
+            src={resolveAssetPath('assets/studio/services-banner-bg.jpg')}
             alt="نمای خام پیش از پردازش و اصلاح رنگ"
             loading="lazy"
             className="h-full w-full object-cover brightness-75 saturate-50 contrast-75"
