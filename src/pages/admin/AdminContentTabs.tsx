@@ -28,7 +28,7 @@ import type {
 } from '../../types/studio';
 
 /* ==========================================================================
-   1. PORTFOLIO MANAGER
+   1. PORTFOLIO MANAGER (with direct Image/Video Upload & Sort Order)
    ========================================================================== */
 export function AdminPortfolioTab({
   items,
@@ -46,12 +46,28 @@ export function AdminPortfolioTab({
     coverImage: 'assets/og-image.png',
     videoEmbedUrl: '',
     externalUrl: '',
+    virtualTourSlug: '',
     status: 'published',
     isFeatured: false,
     isDemo: false,
     sortOrder: items.length + 1,
   });
+  const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+
+  async function handleUploadAsset(file: File, target: 'coverImage' | 'videoEmbedUrl') {
+    setUploading(true);
+    setMsg(null);
+    try {
+      const uploaded = await uploadStudioMediaAdmin(file, 'portfolio', form.title || file.name);
+      setForm((f) => ({ ...f, [target]: uploaded.publicUrl }));
+      setMsg('فایل با موفقیت آپلود و به پروژه متصل شد.');
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : 'خطا در آپلود فایل');
+    } finally {
+      setUploading(false);
+    }
+  }
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -70,7 +86,7 @@ export function AdminPortfolioTab({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="lg:col-span-5 space-y-2 max-h-[540px] overflow-y-auto">
+      <div className="lg:col-span-5 space-y-2 max-h-[600px] overflow-y-auto">
         <button
           type="button"
           onClick={() =>
@@ -81,6 +97,9 @@ export function AdminPortfolioTab({
               categorySlug: 'video-reels',
               summary: '',
               coverImage: 'assets/og-image.png',
+              videoEmbedUrl: '',
+              externalUrl: '',
+              virtualTourSlug: '',
               status: 'published',
               sortOrder: items.length + 1,
             })
@@ -103,7 +122,7 @@ export function AdminPortfolioTab({
             >
               <p className="truncate text-sm font-bold text-[#F5F3EF]">{p.title}</p>
               <p className="text-[11px] text-[#99999F]">
-                {p.categoryLabel} · {p.status}
+                {p.categoryLabel} · {p.status === 'published' ? 'منتشرشده' : 'پیش‌نویس'} · ترتیب {p.sortOrder}
               </p>
             </button>
             {!p.id.startsWith('pf-') && (
@@ -154,16 +173,26 @@ export function AdminPortfolioTab({
               </option>
             ))}
           </select>
-          <select
-            value={form.status || 'published'}
-            onChange={(e) =>
-              setForm((f) => ({ ...f, status: e.target.value as 'published' | 'draft' }))
-            }
-            className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
-          >
-            <option value="published">منتشرشده</option>
-            <option value="draft">پیش‌نویس</option>
-          </select>
+          <div className="flex gap-2">
+            <select
+              value={form.status || 'published'}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, status: e.target.value as 'published' | 'draft' }))
+              }
+              className="flex-1 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+            >
+              <option value="published">منتشرشده</option>
+              <option value="draft">پیش‌نویس</option>
+            </select>
+            <input
+              type="number"
+              aria-label="ترتیب نمایش"
+              placeholder="ترتیب"
+              value={form.sortOrder ?? 1}
+              onChange={(e) => setForm((f) => ({ ...f, sortOrder: Number(e.target.value) }))}
+              className="w-20 rounded-xl border border-[#29292E] bg-[#151519] px-2.5 py-2 text-sm text-[#F5F3EF]"
+            />
+          </div>
         </div>
 
         <input
@@ -172,20 +201,70 @@ export function AdminPortfolioTab({
           onChange={(e) => setForm((f) => ({ ...f, subtitle: e.target.value }))}
           className="w-full rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
         />
-        <input
-          dir="ltr"
-          placeholder="آدرس تصویر شاخص (Cover Image URL)"
-          value={form.coverImage || ''}
-          onChange={(e) => setForm((f) => ({ ...f, coverImage: e.target.value }))}
-          className="w-full rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
-        />
-        <input
-          dir="ltr"
-          placeholder="لینک Embed ویدئو (اختیاری)"
-          value={form.videoEmbedUrl || ''}
-          onChange={(e) => setForm((f) => ({ ...f, videoEmbedUrl: e.target.value }))}
-          className="w-full rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
-        />
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 items-center">
+          <input
+            dir="ltr"
+            placeholder="آدرس تصویر شاخص (Cover Image URL)"
+            value={form.coverImage || ''}
+            onChange={(e) => setForm((f) => ({ ...f, coverImage: e.target.value }))}
+            className="sm:col-span-8 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+          />
+          <label className="sm:col-span-4 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#151519] px-3 py-2 text-xs text-[#C5A46D]">
+            <Upload className="w-3.5 h-3.5" />
+            <span>{uploading ? '...' : 'آپلود تصویر'}</span>
+            <input
+              type="file"
+              accept="image/*"
+              className="visually-hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void handleUploadAsset(f, 'coverImage');
+              }}
+            />
+          </label>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 items-center">
+          <input
+            dir="ltr"
+            placeholder="لینک Embed یا فایل ویدئو (اختیاری)"
+            value={form.videoEmbedUrl || ''}
+            onChange={(e) => setForm((f) => ({ ...f, videoEmbedUrl: e.target.value }))}
+            className="sm:col-span-8 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+          />
+          <label className="sm:col-span-4 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#151519] px-3 py-2 text-xs text-[#C5A46D]">
+            <Upload className="w-3.5 h-3.5" />
+            <span>{uploading ? '...' : 'آپلود ویدئو'}</span>
+            <input
+              type="file"
+              accept="video/mp4,video/webm"
+              className="visually-hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void handleUploadAsset(f, 'videoEmbedUrl');
+              }}
+            />
+          </label>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <input
+            dir="ltr"
+            placeholder="لینک خارجی وب‌سایت (اختیاری)"
+            value={form.externalUrl || ''}
+            onChange={(e) => setForm((f) => ({ ...f, externalUrl: e.target.value }))}
+            className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+          />
+          <input
+            dir="ltr"
+            placeholder="اسلاگ تور ۳۶۰ مرتبط (اختیاری)"
+            value={form.virtualTourSlug || ''}
+            onChange={(e) => setForm((f) => ({ ...f, virtualTourSlug: e.target.value }))}
+            className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+          />
+        </div>
+
         <textarea
           rows={3}
           placeholder="خلاصه و توضیحات پروژه"
@@ -217,6 +296,7 @@ export function AdminPortfolioTab({
         {msg && <p className="text-xs text-[#C5A46D]">{msg}</p>}
         <button
           type="submit"
+          disabled={uploading}
           className="inline-flex items-center gap-2 rounded-xl bg-[#C5A46D] px-5 py-2.5 text-xs font-semibold text-[#0B0B0D]"
         >
           <Save className="w-4 h-4" />
@@ -240,6 +320,17 @@ export function AdminServicesTab({
   const [form, setForm] = useState<Partial<ServiceItem>>(items[0] || {});
   const [msg, setMsg] = useState<string | null>(null);
 
+  async function handleUploadCover(file: File) {
+    setMsg(null);
+    try {
+      const uploaded = await uploadStudioMediaAdmin(file, 'services', form.title || file.name);
+      setForm((f) => ({ ...f, coverImage: uploaded.publicUrl }));
+      setMsg('تصویر شاخص خدمت آپلود شد.');
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : 'خطا در آپلود');
+    }
+  }
+
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setMsg(null);
@@ -262,6 +353,7 @@ export function AdminServicesTab({
               title: 'خدمت جدید',
               slug: `service-${Date.now()}`,
               englishTitle: 'New Service',
+              coverImage: 'assets/og-image.png',
               shortDesc: '',
               fullDesc: '',
               sortOrder: items.length + 1,
@@ -277,7 +369,9 @@ export function AdminServicesTab({
           <div key={s.id} className="flex items-center justify-between rounded-xl border border-[#29292E] bg-[#0B0B0D] p-3">
             <button type="button" onClick={() => setForm(s)} className="text-right flex-1">
               <p className="text-sm font-bold text-[#F5F3EF]">{s.title}</p>
-              <p className="text-[11px] text-[#99999F]">ترتیب: {s.sortOrder}</p>
+              <p className="text-[11px] text-[#99999F]">
+                ترتیب: {s.sortOrder} · {s.isPublished ? 'منتشرشده' : 'پیش‌نویس'}
+              </p>
             </button>
             {!s.id.startsWith('srv-') && (
               <button type="button" onClick={() => void deleteServiceAdmin(s.id).then(onReload)} className="text-rose-400">
@@ -290,7 +384,7 @@ export function AdminServicesTab({
 
       <form onSubmit={handleSave} className="lg:col-span-8 rounded-2xl border border-[#29292E] bg-[#0B0B0D] p-5 space-y-3">
         <h3 className="text-base font-bold text-[#C5A46D]">ویرایش خدمت</h3>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <input
             required
             value={form.title || ''}
@@ -300,19 +394,61 @@ export function AdminServicesTab({
           />
           <input
             dir="ltr"
+            value={form.englishTitle || ''}
+            onChange={(e) => setForm((f) => ({ ...f, englishTitle: e.target.value }))}
+            placeholder="English Title"
+            className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+          />
+          <input
+            dir="ltr"
             value={form.slug || ''}
             onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
             placeholder="slug"
             className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
           />
-          <input
-            type="number"
-            value={form.sortOrder ?? 1}
-            onChange={(e) => setForm((f) => ({ ...f, sortOrder: Number(e.target.value) }))}
-            placeholder="ترتیب نمایش"
-            className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
-          />
+          <div className="flex items-center gap-3">
+            <input
+              type="number"
+              value={form.sortOrder ?? 1}
+              onChange={(e) => setForm((f) => ({ ...f, sortOrder: Number(e.target.value) }))}
+              placeholder="ترتیب نمایش"
+              className="w-24 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+            />
+            <label className="flex items-center gap-2 text-xs text-[#F5F3EF]">
+              <input
+                type="checkbox"
+                checked={form.isPublished ?? true}
+                onChange={(e) => setForm((f) => ({ ...f, isPublished: e.target.checked }))}
+                className="accent-[#C5A46D]"
+              />
+              منتشرشده در سایت
+            </label>
+          </div>
         </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 items-center">
+          <input
+            dir="ltr"
+            value={form.coverImage || ''}
+            onChange={(e) => setForm((f) => ({ ...f, coverImage: e.target.value }))}
+            placeholder="آدرس تصویر شاخص"
+            className="sm:col-span-8 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+          />
+          <label className="sm:col-span-4 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#151519] px-3 py-2 text-xs text-[#C5A46D]">
+            <Upload className="w-3.5 h-3.5" />
+            <span>آپلود تصویر</span>
+            <input
+              type="file"
+              accept="image/*"
+              className="visually-hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void handleUploadCover(f);
+              }}
+            />
+          </label>
+        </div>
+
         <textarea
           rows={2}
           value={form.shortDesc || ''}
@@ -351,6 +487,17 @@ export function AdminEquipmentTab({
   const [specsText, setSpecsText] = useState((items[0]?.specs || []).join('\n'));
   const [msg, setMsg] = useState<string | null>(null);
 
+  async function handleUploadImg(file: File) {
+    setMsg(null);
+    try {
+      const uploaded = await uploadStudioMediaAdmin(file, 'equipment', form.name || file.name);
+      setForm((f) => ({ ...f, imageUrl: uploaded.publicUrl }));
+      setMsg('تصویر تجهیز آپلود شد.');
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : 'خطا در آپلود');
+    }
+  }
+
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setMsg(null);
@@ -381,6 +528,7 @@ export function AdminEquipmentTab({
               imageUrl: 'assets/og-image.png',
               isVerified: true,
               isPublished: true,
+              sortOrder: items.length + 1,
             });
             setSpecsText('');
           }}
@@ -450,6 +598,30 @@ export function AdminEquipmentTab({
             className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
           />
         </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 items-center">
+          <input
+            dir="ltr"
+            value={form.imageUrl || ''}
+            onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
+            placeholder="آدرس تصویر تجهیز"
+            className="sm:col-span-8 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+          />
+          <label className="sm:col-span-4 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#151519] px-3 py-2 text-xs text-[#C5A46D]">
+            <Upload className="w-3.5 h-3.5" />
+            <span>آپلود تصویر</span>
+            <input
+              type="file"
+              accept="image/*"
+              className="visually-hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void handleUploadImg(f);
+              }}
+            />
+          </label>
+        </div>
+
         <textarea
           rows={3}
           value={specsText}
@@ -464,6 +636,26 @@ export function AdminEquipmentTab({
           placeholder="توضیحات"
           className="w-full rounded-xl border border-[#29292E] bg-[#151519] p-3 text-sm text-[#F5F3EF]"
         />
+        <div className="flex flex-wrap gap-4 text-xs text-[#F5F3EF]">
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={form.isVerified ?? true}
+              onChange={(e) => setForm((f) => ({ ...f, isVerified: e.target.checked }))}
+              className="accent-[#C5A46D]"
+            />
+            تأییدشده استودیو
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={form.isPublished ?? true}
+              onChange={(e) => setForm((f) => ({ ...f, isPublished: e.target.checked }))}
+              className="accent-[#C5A46D]"
+            />
+            منتشرشده
+          </label>
+        </div>
         {msg && <p className="text-xs text-[#C5A46D]">{msg}</p>}
         <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#C5A46D] px-5 py-2.5 text-xs font-semibold text-[#0B0B0D]">
           <Save className="w-4 h-4" />
@@ -475,7 +667,7 @@ export function AdminEquipmentTab({
 }
 
 /* ==========================================================================
-   4. ARTICLES CMS
+   4. ARTICLES CMS (with Cover Image Upload, Reading Time & SEO)
    ========================================================================== */
 export function AdminArticlesTab({
   items,
@@ -486,6 +678,17 @@ export function AdminArticlesTab({
 }) {
   const [form, setForm] = useState<Partial<ArticleItem>>(items[0] || {});
   const [msg, setMsg] = useState<string | null>(null);
+
+  async function handleUploadCover(file: File) {
+    setMsg(null);
+    try {
+      const uploaded = await uploadStudioMediaAdmin(file, 'articles', form.title || file.name);
+      setForm((f) => ({ ...f, coverImage: uploaded.publicUrl }));
+      setMsg('تصویر شاخص مقاله آپلود شد.');
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : 'خطا در آپلود');
+    }
+  }
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -504,7 +707,7 @@ export function AdminArticlesTab({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="lg:col-span-4 space-y-2 max-h-[540px] overflow-y-auto">
+      <div className="lg:col-span-4 space-y-2 max-h-[580px] overflow-y-auto">
         <button
           type="button"
           onClick={() =>
@@ -514,6 +717,7 @@ export function AdminArticlesTab({
               categorySlug: 'cinematography',
               authorName: 'حسین نفریه',
               coverImage: 'assets/og-image.png',
+              readingTimeMin: 5,
               excerpt: '',
               content: '',
               status: 'draft',
@@ -573,17 +777,51 @@ export function AdminArticlesTab({
               </option>
             ))}
           </select>
-          <select
-            value={form.status || 'published'}
-            onChange={(e) =>
-              setForm((f) => ({ ...f, status: e.target.value as 'published' | 'draft' }))
-            }
-            className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
-          >
-            <option value="published">منتشرشده</option>
-            <option value="draft">پیش‌نویس</option>
-          </select>
+          <div className="flex gap-2">
+            <select
+              value={form.status || 'published'}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, status: e.target.value as 'published' | 'draft' }))
+              }
+              className="flex-1 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+            >
+              <option value="published">منتشرشده</option>
+              <option value="draft">پیش‌نویس</option>
+            </select>
+            <input
+              type="number"
+              min={1}
+              aria-label="زمان مطالعه (دقیقه)"
+              value={form.readingTimeMin ?? 5}
+              onChange={(e) => setForm((f) => ({ ...f, readingTimeMin: Number(e.target.value) }))}
+              className="w-20 rounded-xl border border-[#29292E] bg-[#151519] px-2.5 py-2 text-sm text-[#F5F3EF]"
+            />
+          </div>
         </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 items-center">
+          <input
+            dir="ltr"
+            value={form.coverImage || ''}
+            onChange={(e) => setForm((f) => ({ ...f, coverImage: e.target.value }))}
+            placeholder="تصویر شاخص مقاله (Cover Image URL)"
+            className="sm:col-span-8 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+          />
+          <label className="sm:col-span-4 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#151519] px-3 py-2 text-xs text-[#C5A46D]">
+            <Upload className="w-3.5 h-3.5" />
+            <span>آپلود تصویر شاخص</span>
+            <input
+              type="file"
+              accept="image/*"
+              className="visually-hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void handleUploadCover(f);
+              }}
+            />
+          </label>
+        </div>
+
         <input
           value={form.excerpt || ''}
           onChange={(e) => setForm((f) => ({ ...f, excerpt: e.target.value }))}
@@ -704,7 +942,7 @@ export function AdminMediaTab({
 }
 
 /* ==========================================================================
-   6. SITE SETTINGS
+   6. SITE SETTINGS (Complete Brand, Socials, Logo Upload, Contact & SEO)
    ========================================================================== */
 export function AdminSettingsTab({
   settings,
@@ -715,6 +953,17 @@ export function AdminSettingsTab({
 }) {
   const [form, setForm] = useState<SiteSettings>(settings);
   const [msg, setMsg] = useState<string | null>(null);
+
+  async function handleUploadLogo(file: File) {
+    setMsg(null);
+    try {
+      const uploaded = await uploadStudioMediaAdmin(file, 'brand', 'studio-logo');
+      setForm((f) => ({ ...f, logoUrl: uploaded.publicUrl }));
+      setMsg('لوگوی جدید آپلود شد.');
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : 'خطا در آپلود لوگو');
+    }
+  }
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -730,8 +979,21 @@ export function AdminSettingsTab({
 
   return (
     <form onSubmit={handleSave} className="rounded-2xl border border-[#29292E] bg-[#0B0B0D] p-6 space-y-4">
-      <h3 className="text-base font-bold text-[#C5A46D]">تنظیمات عمومی، تماس و سئوی سایت</h3>
+      <h3 className="text-base font-bold text-[#C5A46D]">تنظیمات عمومی، لوگو، شبکه‌ها و سئوی سایت</h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <input
+          value={form.brandNameFa}
+          onChange={(e) => setForm((f) => ({ ...f, brandNameFa: e.target.value }))}
+          placeholder="نام فارسی برند"
+          className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+        />
+        <input
+          dir="ltr"
+          value={form.brandNameEn}
+          onChange={(e) => setForm((f) => ({ ...f, brandNameEn: e.target.value }))}
+          placeholder="English Brand Name"
+          className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+        />
         <input
           value={form.phone}
           onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
@@ -759,18 +1021,49 @@ export function AdminSettingsTab({
         />
         <input
           dir="ltr"
-          value={form.logoUrl}
-          onChange={(e) => setForm((f) => ({ ...f, logoUrl: e.target.value }))}
-          placeholder="مسیر یا URL لوگو"
+          value={form.telegramUrl}
+          onChange={(e) => setForm((f) => ({ ...f, telegramUrl: e.target.value }))}
+          placeholder="لینک تلگرام"
           className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
         />
         <input
-          value={form.footerCopyright}
-          onChange={(e) => setForm((f) => ({ ...f, footerCopyright: e.target.value }))}
-          placeholder="متن کپی‌رایت فوتر"
+          dir="ltr"
+          value={form.aparatUrl}
+          onChange={(e) => setForm((f) => ({ ...f, aparatUrl: e.target.value }))}
+          placeholder="لینک آپارات"
           className="rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
         />
       </div>
+
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 items-center">
+        <input
+          dir="ltr"
+          value={form.logoUrl}
+          onChange={(e) => setForm((f) => ({ ...f, logoUrl: e.target.value }))}
+          placeholder="مسیر یا URL لوگو"
+          className="sm:col-span-8 rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+        />
+        <label className="sm:col-span-4 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C5A46D]/50 bg-[#151519] px-3 py-2 text-xs text-[#C5A46D]">
+          <Upload className="w-3.5 h-3.5" />
+          <span>آپلود لوگوی جدید</span>
+          <input
+            type="file"
+            accept="image/*"
+            className="visually-hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void handleUploadLogo(f);
+            }}
+          />
+        </label>
+      </div>
+
+      <input
+        value={form.footerCopyright}
+        onChange={(e) => setForm((f) => ({ ...f, footerCopyright: e.target.value }))}
+        placeholder="متن کپی‌رایت فوتر"
+        className="w-full rounded-xl border border-[#29292E] bg-[#151519] px-3 py-2 text-sm text-[#F5F3EF]"
+      />
       <textarea
         rows={2}
         value={form.address}

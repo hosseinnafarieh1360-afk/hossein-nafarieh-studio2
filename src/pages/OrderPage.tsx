@@ -211,8 +211,17 @@ export function OrderPage() {
               onClick={() => {
                 setResult(null);
                 setStep(1);
-                setFiles([]);
+                setCustomerName('');
+                setCustomerPhone('');
+                setBrandName('');
+                setProjectType('');
+                setLocation('');
+                setAreaSqm('');
+                setSceneCount('');
                 setDescription('');
+                setFiles([]);
+                setTouched({});
+                setErrorMsg(null);
               }}
               className="rounded-xl border border-[#29292E] bg-[#1D1D22] px-6 py-3 text-sm text-[#F5F3EF]"
             >

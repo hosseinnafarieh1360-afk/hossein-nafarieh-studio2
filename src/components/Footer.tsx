@@ -132,7 +132,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#29292E] pt-6 text-xs text-[#99999F] sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#29292E] pt-6 pb-14 sm:pb-0 sm:pl-44 text-xs text-[#99999F] sm:flex-row">
           <p>{settings.footerCopyright}</p>
           <div className="flex items-center gap-4">
             <Link to="/privacy" className="hover:text-[#C5A46D] transition-colors">

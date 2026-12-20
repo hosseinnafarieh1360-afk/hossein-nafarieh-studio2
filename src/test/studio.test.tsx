@@ -185,5 +185,11 @@ describe('Pages & Protected Admin Gate Rendering', () => {
       expect(screen.getByText(/سفارش شما با موفقیت ثبت شد/i)).toBeTruthy();
       expect(screen.getByText(/HNS-[A-Z0-9]{6}/)).toBeTruthy();
     });
+
+    fireEvent.click(screen.getByRole('button', { name: /ثبت سفارش جدید/i }));
+    expect(await screen.findByText(/مرحله ۱: انتخاب خدمت مورد نیاز/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
+    expect((screen.getByLabelText(/نام و نام خانوادگی/i) as HTMLInputElement).value).toBe('');
+    expect((screen.getByLabelText(/شماره تماس/i) as HTMLInputElement).value).toBe('');
   });
 });

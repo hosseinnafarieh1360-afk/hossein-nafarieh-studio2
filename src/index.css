@@ -94,23 +94,25 @@ body {
   font-weight: 700;
 }
 
-/* Modern Web Guidance: Native <dialog> top-layer scroll containment */
-dialog:modal {
-  overscroll-behavior: contain;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  margin: auto;
-  max-width: min(96vw, 1120px);
-  max-height: 92dvh;
-  color: var(--text-primary);
-}
+/* Modern Web Guidance: Native <dialog> top-layer scroll containment (in @layer base so Tailwind utilities on #mobile-nav-drawer win) */
+@layer base {
+  dialog:modal {
+    overscroll-behavior: contain;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: auto;
+    max-width: min(96vw, 1120px);
+    max-height: 92dvh;
+    color: var(--text-primary);
+  }
 
-dialog::backdrop {
-  background: rgba(11, 11, 13, 0.84);
-  backdrop-filter: blur(8px);
-  overflow: hidden;
-  overscroll-behavior: contain;
+  dialog::backdrop {
+    background: rgba(11, 11, 13, 0.84);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
 }
 
 /* Subtle cinematic film grain / hairline utilities */

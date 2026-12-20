@@ -62,6 +62,18 @@ export function PanoramaViewer({
     }
   }, [activeHotspotModal]);
 
+  const scenesSignature = JSON.stringify(
+    tour.scenes.map((s) => ({
+      k: s.sceneKey,
+      t: s.title,
+      u: s.panoramaUrl,
+      y: s.initialYaw,
+      p: s.initialPitch,
+      h: s.initialHfov,
+      hs: s.hotspots,
+    })),
+  );
+
   useEffect(() => {
     let disposed = false;
 
@@ -92,30 +104,30 @@ export function PanoramaViewer({
       const scenesConfig: Record<string, PannellumSceneConfig> = {};
 
       for (const sc of tour.scenes) {
-        const hotSpots: PannellumHotSpot[] = sc.hotspots.map((hs) => ({
-          pitch: hs.pitch,
-          yaw: hs.yaw,
-          type: hs.hotspotType === 'scene' ? 'scene' : 'info',
-          text: hs.label,
-          sceneId: hs.hotspotType === 'scene' ? hs.targetSceneKey : undefined,
-          cssClass: 'hns-hotspot',
-          clickHandlerFunc: () => {
-            if (hs.hotspotType === 'scene' && hs.targetSceneKey) {
-              setIsLoading(true);
-              viewerRef.current?.loadScene(hs.targetSceneKey);
-              return;
-            }
-            if (hs.hotspotType === 'link' && hs.linkUrl) {
-              if (hs.linkUrl.startsWith('/')) {
-                navigate(hs.linkUrl);
-              } else {
-                window.open(hs.linkUrl, '_blank', 'noopener,noreferrer');
-              }
-              return;
-            }
-            setActiveHotspotModal(hs);
-          },
-        }));
+        const hotSpots: PannellumHotSpot[] = sc.hotspots.map((hs) => {
+          const isSceneLink = hs.hotspotType === 'scene' && Boolean(hs.targetSceneKey);
+          return {
+            pitch: hs.pitch,
+            yaw: hs.yaw,
+            type: isSceneLink ? 'scene' : 'info',
+            text: hs.label,
+            sceneId: isSceneLink ? hs.targetSceneKey : undefined,
+            cssClass: 'hns-hotspot',
+            clickHandlerFunc: isSceneLink
+              ? undefined
+              : () => {
+                  if (hs.hotspotType === 'link' && hs.linkUrl) {
+                    if (hs.linkUrl.startsWith('/')) {
+                      navigate(hs.linkUrl);
+                    } else {
+                      window.open(hs.linkUrl, '_blank', 'noopener,noreferrer');
+                    }
+                    return;
+                  }
+                  setActiveHotspotModal(hs);
+                },
+          };
+        });
 
         scenesConfig[sc.sceneKey] = {
           title: sc.title,
@@ -188,7 +200,7 @@ export function PanoramaViewer({
         viewerRef.current = null;
       }
     };
-  }, [tour, initialSceneKey]);
+  }, [tour.id, tour.slug, tour.defaultSceneKey, scenesSignature, initialSceneKey]);
 
   function handleSelectScene(sceneKey: string) {
     if (!viewerRef.current || sceneKey === activeSceneKey) return;
