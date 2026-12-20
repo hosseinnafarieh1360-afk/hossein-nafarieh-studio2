@@ -4,11 +4,15 @@
 
 > **CREATE VISUALS. BUILD IDENTITY. MAKE AN IMPACT.**
 
+- **آدرس آنلاین (GitHub Pages):** `https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/`
+- **گزارش ممیزی فنی:** [AUDIT_REPORT.md](AUDIT_REPORT.md)
+- **گزارش اصلاحات و تست‌ها:** [FIXES_REPORT.md](FIXES_REPORT.md)
+
 ## تکنولوژی‌ها
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, React Router, Motion, Lucide React
 - **360° Virtual Tour:** Pannellum (Equirectangular Multi-Scene & Interactive Hotspots)
 - **Backend & Storage:** Supabase (PostgreSQL, Auth, Storage, Row Level Security)
-- **Hosting:** GitHub Pages + GitHub Actions CI/CD
+- **Quality & Testing:** TypeScript, ESLint, Vitest, Testing Library, GitHub Actions CI/CD
 
 ## راه‌اندازی محلی
 1. نصب وابستگی‌ها:
@@ -33,6 +37,6 @@
    ```
 
 ## تست و بیلد تولید
-- بررسی تایپ‌ها: `npm run lint`
-- اجرای تست‌های خودکار: `npm test`
-- ساخت نسخه نهایی: `npm run build`
+- بررسی تایپ‌ها و قوانین کدنویسی: `npm run lint` (`tsc --noEmit && eslint .`)
+- اجرای تست‌های خودکار: `npm test` (`vitest run`)
+- ساخت نسخه نهایی + پیش‌تولید مسیرهای GitHub Pages: `npm run build`

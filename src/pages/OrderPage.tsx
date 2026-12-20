@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,7 +11,7 @@ import {
 import { Link, useSearchParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ServiceIcon } from '../components/IconResolver';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import {
   ALLOWED_REFERENCE_MIME_TYPES,
   submitOrder,
@@ -51,9 +51,12 @@ export function OrderPage() {
   const [step, setStep] = useState(1);
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
 
-  const [serviceSlug, setServiceSlug] = useState(
-    preselectedSlug || services[0]?.slug || 'filmmaking',
-  );
+  const [manualServiceSlug, setManualServiceSlug] = useState<string | null>(null);
+  const serviceSlug =
+    manualServiceSlug ??
+    (preselectedSlug && services.some((s) => s.slug === preselectedSlug)
+      ? preselectedSlug
+      : services[0]?.slug || 'filmmaking');
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [brandName, setBrandName] = useState('');
@@ -84,12 +87,6 @@ export function OrderPage() {
       'فرم چندمرحله‌ای ثبت سفارش تصویربرداری، عکاسی، تدوین، تولید محتوای اینستاگرام، طراحی گیمینگ، طراحی وب و تور مجازی ۳۶۰ درجه در استودیو حسین نفریه.',
     path: '/order',
   });
-
-  useEffect(() => {
-    if (preselectedSlug && services.some((s) => s.slug === preselectedSlug)) {
-      setServiceSlug(preselectedSlug);
-    }
-  }, [preselectedSlug, services]);
 
   const selectedService = services.find((s) => s.slug === serviceSlug) || services[0];
 
@@ -214,6 +211,7 @@ export function OrderPage() {
               onClick={() => {
                 setResult(null);
                 setStep(1);
+                setManualServiceSlug(null);
                 setCustomerName('');
                 setCustomerPhone('');
                 setBrandName('');
@@ -318,7 +316,7 @@ export function OrderPage() {
                       name="serviceSlug"
                       value={srv.slug}
                       checked={checked}
-                      onChange={() => setServiceSlug(srv.slug)}
+                      onChange={() => setManualServiceSlug(srv.slug)}
                       className="mt-1 accent-[#C5A46D]"
                     />
                     <div className="flex-1 space-y-1">

@@ -1,6 +1,6 @@
 import { Instagram, MapPin, MessageCircle, Phone, Send, Video } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
 
 export function Footer() {

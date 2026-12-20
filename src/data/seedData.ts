@@ -23,7 +23,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   seoDefaultTitle: 'استودیو حسین نفریه | تصویربرداری تبلیغاتی، تور مجازی ۳۶۰ درجه و طراحی وب',
   seoDefaultDescription:
     'خلق تصاویری که برند شما را متمایز می‌کند؛ بیش از ۲۰ سال تجربه در تصویربرداری تبلیغاتی، عکاسی صنعتی، تدوین، تولید محتوای اینستاگرام، طراحی گیمینگ، طراحی وب‌سایت و تور مجازی ۳۶۰ درجه.',
-  logoUrl: 'assets/hossein-logo.png',
+  logoUrl: 'assets/hossein-logo-sm.png',
 };
 
 export const PORTFOLIO_CATEGORIES = [

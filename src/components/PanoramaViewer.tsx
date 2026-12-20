@@ -38,6 +38,17 @@ export function PanoramaViewer({
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<PannellumViewerInstance | null>(null);
   const navigate = useNavigate();
+  const navigateRef = useRef(navigate);
+  const onSceneChangeRef = useRef(onSceneChange);
+  const tourRef = useRef(tour);
+  const initialSceneKeyRef = useRef(initialSceneKey);
+
+  useEffect(() => {
+    navigateRef.current = navigate;
+    onSceneChangeRef.current = onSceneChange;
+    tourRef.current = tour;
+    initialSceneKeyRef.current = initialSceneKey;
+  });
 
   const startScene =
     tour.scenes.find((s) => s.sceneKey === initialSceneKey) ||
@@ -78,7 +89,14 @@ export function PanoramaViewer({
     let disposed = false;
 
     async function initViewer() {
-      if (!containerRef.current || tour.scenes.length === 0) {
+      const currentTour = tourRef.current;
+      const requestedSceneKey = initialSceneKeyRef.current;
+      const firstMatch =
+        currentTour.scenes.find((s) => s.sceneKey === requestedSceneKey) ||
+        currentTour.scenes.find((s) => s.sceneKey === currentTour.defaultSceneKey) ||
+        currentTour.scenes[0];
+
+      if (!containerRef.current || currentTour.scenes.length === 0) {
         setIsLoading(false);
         return;
       }
@@ -103,7 +121,7 @@ export function PanoramaViewer({
 
       const scenesConfig: Record<string, PannellumSceneConfig> = {};
 
-      for (const sc of tour.scenes) {
+      for (const sc of currentTour.scenes) {
         const hotSpots: PannellumHotSpot[] = sc.hotspots.map((hs) => {
           const isSceneLink = hs.hotspotType === 'scene' && Boolean(hs.targetSceneKey);
           return {
@@ -118,7 +136,7 @@ export function PanoramaViewer({
               : () => {
                   if (hs.hotspotType === 'link' && hs.linkUrl) {
                     if (hs.linkUrl.startsWith('/')) {
-                      navigate(hs.linkUrl);
+                      navigateRef.current(hs.linkUrl);
                     } else {
                       window.open(hs.linkUrl, '_blank', 'noopener,noreferrer');
                     }
@@ -149,7 +167,7 @@ export function PanoramaViewer({
         viewerRef.current = null;
       }
 
-      const firstKey = startScene?.sceneKey || tour.scenes[0].sceneKey;
+      const firstKey = firstMatch?.sceneKey || currentTour.scenes[0].sceneKey;
       setActiveSceneKey(firstKey);
 
       const instance = window.pannellum.viewer(containerRef.current, {
@@ -157,7 +175,7 @@ export function PanoramaViewer({
           firstScene: firstKey,
           sceneFadeDuration: 700,
           autoLoad: true,
-          hfov: startScene?.initialHfov || 115,
+          hfov: firstMatch?.initialHfov || 115,
           minHfov: 45,
           maxHfov: 140,
           showControls: false,
@@ -173,7 +191,7 @@ export function PanoramaViewer({
       instance.on('scenechange', (nextSceneKey: string) => {
         if (!disposed) {
           setActiveSceneKey(nextSceneKey);
-          onSceneChange?.(nextSceneKey);
+          onSceneChangeRef.current?.(nextSceneKey);
         }
       });
 

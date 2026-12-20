@@ -3,7 +3,7 @@ import { ArrowLeft, Compass, Layers, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ServiceOrderForm } from '../components/ServiceOrderForm';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';
 

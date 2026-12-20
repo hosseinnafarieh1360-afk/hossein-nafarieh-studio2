@@ -15,7 +15,7 @@ import { Link } from 'react-router-dom';
 import { ServiceIcon } from '../components/IconResolver';
 import { MediaLightboxDialog, type LightboxPayload } from '../components/MediaLightboxDialog';
 import { Reveal } from '../components/Reveal';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';
 

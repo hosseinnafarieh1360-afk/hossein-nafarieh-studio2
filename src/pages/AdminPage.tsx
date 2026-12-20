@@ -11,7 +11,7 @@ import {
   Settings,
   ShoppingBag,
 } from 'lucide-react';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import {
   fetchMediaLibraryAdmin,
   fetchOrdersAdmin,

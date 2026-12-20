@@ -47,26 +47,68 @@ export function AdminPortfolioTab({
     videoEmbedUrl: '',
     externalUrl: '',
     virtualTourSlug: '',
+    media: [],
     status: 'published',
     isFeatured: false,
     isDemo: false,
     sortOrder: items.length + 1,
   });
+  const [newMediaUrl, setNewMediaUrl] = useState('');
+  const [newMediaType, setNewMediaType] = useState<'image' | 'video' | 'embed'>('image');
+  const [newMediaCaption, setNewMediaCaption] = useState('');
   const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
-  async function handleUploadAsset(file: File, target: 'coverImage' | 'videoEmbedUrl') {
+  async function handleUploadAsset(file: File, target: 'coverImage' | 'videoEmbedUrl' | 'gallery') {
     setUploading(true);
     setMsg(null);
     try {
       const uploaded = await uploadStudioMediaAdmin(file, 'portfolio', form.title || file.name);
-      setForm((f) => ({ ...f, [target]: uploaded.publicUrl }));
+      if (target === 'gallery') {
+        const mediaType = file.type.startsWith('video/') ? 'video' : 'image';
+        setForm((f) => ({
+          ...f,
+          media: [
+            ...(f.media || []),
+            {
+              id: `pm-${Date.now()}`,
+              mediaType,
+              url: uploaded.publicUrl,
+              caption: file.name,
+              altText: f.title || file.name,
+              sortOrder: (f.media?.length || 0) + 1,
+            },
+          ],
+        }));
+      } else {
+        setForm((f) => ({ ...f, [target]: uploaded.publicUrl }));
+      }
       setMsg('فایل با موفقیت آپلود و به پروژه متصل شد.');
     } catch (err) {
       setMsg(err instanceof Error ? err.message : 'خطا در آپلود فایل');
     } finally {
       setUploading(false);
     }
+  }
+
+  function addGalleryMediaItem() {
+    if (!newMediaUrl.trim()) return;
+    setForm((f) => ({
+      ...f,
+      media: [
+        ...(f.media || []),
+        {
+          id: `pm-${Date.now()}`,
+          mediaType: newMediaType,
+          url: newMediaUrl.trim(),
+          caption: newMediaCaption.trim(),
+          altText: form.title || newMediaCaption.trim(),
+          sortOrder: (f.media?.length || 0) + 1,
+        },
+      ],
+    }));
+    setNewMediaUrl('');
+    setNewMediaCaption('');
   }
 
   async function handleSave(e: React.FormEvent) {
@@ -272,6 +314,87 @@ export function AdminPortfolioTab({
           onChange={(e) => setForm((f) => ({ ...f, summary: e.target.value }))}
           className="w-full rounded-xl border border-[#29292E] bg-[#151519] p-3 text-sm text-[#F5F3EF]"
         />
+
+        {/* Portfolio Gallery Media Editor */}
+        <div className="rounded-xl border border-[#29292E] bg-[#151519] p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-bold text-[#C5A46D]">گالری تصاویر و ویدئوهای پروژه</p>
+            <label className="cursor-pointer inline-flex items-center gap-1 text-[11px] text-[#C5A46D] hover:underline">
+              <Upload className="w-3.5 h-3.5" />
+              <span>آپلود به گالری</span>
+              <input
+                type="file"
+                accept="image/*,video/mp4,video/webm"
+                className="visually-hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void handleUploadAsset(f, 'gallery');
+                }}
+              />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-12">
+            <select
+              value={newMediaType}
+              onChange={(e) => setNewMediaType(e.target.value as 'image' | 'video' | 'embed')}
+              className="sm:col-span-3 rounded-lg border border-[#29292E] bg-[#0B0B0D] px-2.5 py-1.5 text-xs text-[#F5F3EF]"
+            >
+              <option value="image">تصویر</option>
+              <option value="video">ویدئو</option>
+              <option value="embed">Embed</option>
+            </select>
+            <input
+              dir="ltr"
+              placeholder="URL رسانه گالری"
+              value={newMediaUrl}
+              onChange={(e) => setNewMediaUrl(e.target.value)}
+              className="sm:col-span-5 rounded-lg border border-[#29292E] bg-[#0B0B0D] px-2.5 py-1.5 text-xs text-[#F5F3EF]"
+            />
+            <input
+              placeholder="توضیح کوتاه"
+              value={newMediaCaption}
+              onChange={(e) => setNewMediaCaption(e.target.value)}
+              className="sm:col-span-3 rounded-lg border border-[#29292E] bg-[#0B0B0D] px-2.5 py-1.5 text-xs text-[#F5F3EF]"
+            />
+            <button
+              type="button"
+              onClick={addGalleryMediaItem}
+              className="sm:col-span-1 rounded-lg border border-[#C5A46D]/60 text-xs text-[#C5A46D] hover:bg-[#C5A46D] hover:text-[#0B0B0D]"
+              aria-label="افزودن به گالری"
+            >
+              +
+            </button>
+          </div>
+
+          {(form.media || []).length > 0 && (
+            <div className="space-y-1.5 max-h-32 overflow-y-auto">
+              {(form.media || []).map((m, idx) => (
+                <div
+                  key={m.id || idx}
+                  className="flex items-center justify-between rounded-lg bg-[#0B0B0D] px-3 py-1.5 text-xs"
+                >
+                  <span className="truncate text-[#F5F3EF]">
+                    [{m.mediaType}] {m.caption || m.url}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((f) => ({
+                        ...f,
+                        media: (f.media || []).filter((_, i) => i !== idx),
+                      }))
+                    }
+                    className="text-rose-400"
+                    aria-label="حذف آیتم گالری"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
         <div className="flex flex-wrap gap-4 text-xs text-[#F5F3EF]">
           <label className="flex items-center gap-2">
             <input

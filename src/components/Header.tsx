@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Phone, Sparkles, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
 
 const NAV_LINKS = [
@@ -33,9 +33,8 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (drawerOpen && drawerRef.current?.open) {
+    if (drawerRef.current?.open) {
       drawerRef.current.close();
-      setDrawerOpen(false);
     }
   }, [pathname]);
 
@@ -61,13 +60,13 @@ export function Header() {
           : 'bg-[#0B0B0D]/75 border-transparent backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-2.5 sm:px-6 lg:px-8">
         <Link
           to="/"
           className="flex items-center gap-2 sm:gap-3 min-w-0 group"
           aria-label="صفحه اصلی استودیو حسین نفریه"
         >
-          <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-[#29292E] bg-[#151519] p-1.5 group-hover:border-[#C5A46D]/60 transition-colors">
+          <span className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-[#29292E] bg-[#151519] p-1 sm:p-1.5 group-hover:border-[#C5A46D]/60 transition-colors">
             <img
               src={resolveAssetPath(settings.logoUrl)}
               alt="لوگوی استودیو حسین نفریه"
@@ -77,7 +76,7 @@ export function Header() {
             />
           </span>
           <span className="flex flex-col leading-tight min-w-0">
-            <span className="truncate text-sm sm:text-base font-bold text-[#F5F3EF]">
+            <span className="truncate text-[13px] sm:text-base font-bold text-[#F5F3EF]">
               {settings.brandNameFa}
             </span>
             <span className="hidden sm:block truncate font-latin text-[10px] tracking-[0.12em] text-[#C5A46D]">
@@ -119,10 +118,12 @@ export function Header() {
 
           <Link
             to="/order"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#C5A46D] px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] transition-colors"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-[#C5A46D] px-2.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
-            <span>ثبت سفارش</span>
+            <span>
+              <span className="hidden min-[360px]:inline">ثبت </span>سفارش
+            </span>
           </Link>
 
           <button
@@ -151,81 +152,83 @@ export function Header() {
         }}
         className="m-0 h-dvh max-h-dvh w-full max-w-none bg-transparent p-0"
       >
-        <div className="flex h-full w-full justify-start">
-          <div
-            ref={sheetRef}
-            className="flex h-full w-[min(86vw,340px)] flex-col justify-between border-l border-[#29292E] bg-[#151519] p-6 shadow-2xl"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b border-[#29292E] pb-4 mb-6">
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src={resolveAssetPath(settings.logoUrl)}
-                    alt=""
-                    width={32}
-                    height={32}
-                    className="h-8 w-8 object-contain"
-                  />
-                  <div>
-                    <p className="text-sm font-bold text-[#F5F3EF]">{settings.brandNameFa}</p>
-                    <p className="font-latin text-[10px] text-[#C5A46D]">
-                      <bdi dir="ltr">{settings.brandNameEn}</bdi>
-                    </p>
+        {drawerOpen && (
+          <div className="flex h-full w-full justify-start">
+            <div
+              ref={sheetRef}
+              className="flex h-full w-[min(86vw,340px)] flex-col justify-between border-l border-[#29292E] bg-[#151519] p-6 shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-[#29292E] pb-4 mb-6">
+                  <div className="flex items-center gap-2.5">
+                    <img
+                      src={resolveAssetPath(settings.logoUrl)}
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="h-8 w-8 object-contain"
+                    />
+                    <div>
+                      <p className="text-sm font-bold text-[#F5F3EF]">{settings.brandNameFa}</p>
+                      <p className="font-latin text-[10px] text-[#C5A46D]">
+                        <bdi dir="ltr">{settings.brandNameEn}</bdi>
+                      </p>
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    autoFocus
+                    onClick={closeDrawer}
+                    aria-label="بستن منو"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#29292E] bg-[#1D1D22] text-[#F5F3EF] hover:border-[#C5A46D]"
+                  >
+                    <X className="w-5 h-5" aria-hidden="true" />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  autoFocus
-                  onClick={closeDrawer}
-                  aria-label="بستن منو"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#29292E] bg-[#1D1D22] text-[#F5F3EF] hover:border-[#C5A46D]"
-                >
-                  <X className="w-5 h-5" aria-hidden="true" />
-                </button>
+
+                <nav aria-label="لینک‌های منوی موبایل" className="flex flex-col gap-1.5">
+                  {NAV_LINKS.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      onClick={closeDrawer}
+                      className={({ isActive }) =>
+                        `flex items-center justify-between rounded-lg px-3.5 py-3 text-sm font-medium transition-colors ${
+                          isActive
+                            ? 'bg-[#1D1D22] text-[#C5A46D] border border-[#C5A46D]/40'
+                            : 'text-[#F5F3EF] hover:bg-[#1D1D22]'
+                        }`
+                      }
+                    >
+                      <span>{item.label}</span>
+                    </NavLink>
+                  ))}
+                </nav>
               </div>
 
-              <nav aria-label="لینک‌های منوی موبایل" className="flex flex-col gap-1.5">
-                {NAV_LINKS.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    onClick={closeDrawer}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between rounded-lg px-3.5 py-3 text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-[#1D1D22] text-[#C5A46D] border border-[#C5A46D]/40'
-                          : 'text-[#F5F3EF] hover:bg-[#1D1D22]'
-                      }`
-                    }
-                  >
-                    <span>{item.label}</span>
-                  </NavLink>
-                ))}
-              </nav>
-            </div>
-
-            <div className="space-y-3 border-t border-[#29292E] pt-5">
-              <Link
-                to="/order"
-                onClick={closeDrawer}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C5A46D] px-4 py-3 text-sm font-semibold text-[#0B0B0D]"
-              >
-                <Sparkles className="w-4 h-4" aria-hidden="true" />
-                <span>ثبت سفارش پروژه</span>
-              </Link>
-              <a
-                href={`tel:${settings.phone}`}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#29292E] bg-[#1D1D22] px-4 py-2.5 text-sm text-[#F5F3EF]"
-              >
-                <Phone className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
-                <bdi dir="ltr" className="font-latin">
-                  {settings.phone}
-                </bdi>
-              </a>
+              <div className="space-y-3 border-t border-[#29292E] pt-5">
+                <Link
+                  to="/order"
+                  onClick={closeDrawer}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C5A46D] px-4 py-3 text-sm font-semibold text-[#0B0B0D]"
+                >
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  <span>ثبت سفارش پروژه</span>
+                </Link>
+                <a
+                  href={`tel:${settings.phone}`}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#29292E] bg-[#1D1D22] px-4 py-2.5 text-sm text-[#F5F3EF]"
+                >
+                  <Phone className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
+                  <bdi dir="ltr" className="font-latin">
+                    {settings.phone}
+                  </bdi>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </dialog>
     </header>
   );

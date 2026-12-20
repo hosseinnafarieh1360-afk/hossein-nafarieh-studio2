@@ -3,7 +3,7 @@ import { ArrowLeft, BookOpen, Clock, Search, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ARTICLE_CATEGORIES } from '../data/seedData';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import type { ArticleCategorySlug } from '../types/studio';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';

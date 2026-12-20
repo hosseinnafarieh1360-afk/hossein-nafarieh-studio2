@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Copy, Instagram, MapPin, MessageCircle, Phone, Send, Video } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ServiceOrderForm } from '../components/ServiceOrderForm';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import { usePageSeo } from '../utils/seo';
 
 export function ContactPage() {
@@ -44,7 +44,10 @@ export function ContactPage() {
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Contact Details & Map */}
-        <div className="lg:col-span-5 space-y-6">
+        <section className="lg:col-span-5 space-y-6" aria-labelledby="contact-info-heading">
+          <h2 id="contact-info-heading" className="text-lg font-bold text-[#F5F3EF]">
+            اطلاعات تماس و موقعیت استودیو
+          </h2>
           <div className="rounded-2xl border border-[#29292E] bg-[#151519] p-6 space-y-5">
             <div className="flex items-center justify-between gap-4 border-b border-[#29292E] pb-4">
               <div className="flex items-center gap-3">
@@ -169,7 +172,7 @@ export function ContactPage() {
               className="h-full w-full border-0"
             />
           </div>
-        </div>
+        </section>
 
         {/* Contact Form */}
         <div className="lg:col-span-7">

@@ -821,12 +821,35 @@ export async function upsertPortfolioAdmin(item: Partial<PortfolioItem> & { id?:
     seo_title: item.seoTitle || item.title || '',
     seo_description: item.seoDescription || item.summary || '',
   };
-  if (item.id && !item.id.startsWith('pf-')) {
-    const { error } = await supabase.from('portfolio').update(payload).eq('id', item.id);
+
+  let portfolioId = item.id;
+  if (portfolioId && !portfolioId.startsWith('pf-')) {
+    const { error } = await supabase.from('portfolio').update(payload).eq('id', portfolioId);
     if (error) throw new Error(error.message);
   } else {
-    const { error } = await supabase.from('portfolio').upsert(payload, { onConflict: 'slug' });
+    const { data, error } = await supabase
+      .from('portfolio')
+      .upsert(payload, { onConflict: 'slug' })
+      .select('id')
+      .single();
     if (error) throw new Error(error.message);
+    portfolioId = data?.id;
+  }
+
+  if (portfolioId && Array.isArray(item.media)) {
+    await supabase.from('portfolio_media').delete().eq('portfolio_id', portfolioId);
+    if (item.media.length > 0) {
+      const mediaRows = item.media.map((m, idx) => ({
+        portfolio_id: portfolioId,
+        media_type: m.mediaType,
+        url: m.url,
+        caption: m.caption || '',
+        alt_text: m.altText || item.title || '',
+        sort_order: idx + 1,
+      }));
+      const { error: mediaErr } = await supabase.from('portfolio_media').insert(mediaRows);
+      if (mediaErr) throw new Error(mediaErr.message);
+    }
   }
 }
 

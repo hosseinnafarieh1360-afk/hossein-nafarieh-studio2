@@ -13,6 +13,7 @@ interface ServiceOrderFormProps {
   isVirtualTour?: boolean;
   source?: 'service_form' | 'virtual_tour_form' | 'contact_form';
   heading?: string;
+  headingAs?: 'h2' | 'h3';
 }
 
 export function ServiceOrderForm({
@@ -21,7 +22,9 @@ export function ServiceOrderForm({
   isVirtualTour = false,
   source = 'service_form',
   heading = 'ثبت درخواست این خدمت',
+  headingAs = 'h2',
 }: ServiceOrderFormProps) {
+  const HeadingTag = headingAs;
   const formId = useId();
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
@@ -141,9 +144,9 @@ export function ServiceOrderForm({
       noValidate
     >
       <div>
-        <h3 id={`${formId}-heading`} className="text-xl font-bold text-[#F5F3EF]">
+        <HeadingTag id={`${formId}-heading`} className="text-xl font-bold text-[#F5F3EF]">
           {heading}
-        </h3>
+        </HeadingTag>
         <p className="text-sm text-[#99999F] mt-1">
           خدمت انتخابی: <span className="text-[#C5A46D]">{serviceTitle}</span>
         </p>

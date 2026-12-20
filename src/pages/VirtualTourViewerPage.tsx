@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react';
 import { ArrowLeft, Compass, Layers, MapPin, Maximize, Sparkles } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import { usePageSeo } from '../utils/seo';
 import { NotFoundPage } from './NotFoundPage';
 

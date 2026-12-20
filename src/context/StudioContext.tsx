@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   DEFAULT_ARTICLES,
   DEFAULT_EQUIPMENT,
@@ -26,30 +26,7 @@ import type {
   TestimonialItem,
   VirtualTourItem,
 } from '../types/studio';
-
-interface StudioContextValue {
-  settings: SiteSettings;
-  services: ServiceItem[];
-  portfolio: PortfolioItem[];
-  virtualTours: VirtualTourItem[];
-  equipment: EquipmentItem[];
-  articles: ArticleItem[];
-  testimonials: TestimonialItem[];
-  loading: boolean;
-  refreshAll: () => Promise<void>;
-}
-
-const StudioContext = createContext<StudioContextValue>({
-  settings: DEFAULT_SITE_SETTINGS,
-  services: DEFAULT_SERVICES,
-  portfolio: DEFAULT_PORTFOLIO,
-  virtualTours: DEFAULT_VIRTUAL_TOURS,
-  equipment: DEFAULT_EQUIPMENT,
-  articles: DEFAULT_ARTICLES,
-  testimonials: DEFAULT_TESTIMONIALS,
-  loading: false,
-  refreshAll: async () => {},
-});
+import { StudioContext } from './studioContextDef';
 
 export function StudioProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
@@ -61,33 +38,55 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>(DEFAULT_TESTIMONIALS);
   const [loading, setLoading] = useState(true);
 
+  const loadSnapshot = useCallback(async () => {
+    const [s, srv, pf, vt, eq, art, tm] = await Promise.all([
+      fetchSiteSettings(),
+      fetchServices(),
+      fetchPortfolio(),
+      fetchVirtualTours(),
+      fetchEquipment(),
+      fetchArticles(),
+      fetchTestimonials(),
+    ]);
+    return { s, srv, pf, vt, eq, art, tm };
+  }, []);
+
   const refreshAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [s, srv, pf, vt, eq, art, tm] = await Promise.all([
-        fetchSiteSettings(),
-        fetchServices(),
-        fetchPortfolio(),
-        fetchVirtualTours(),
-        fetchEquipment(),
-        fetchArticles(),
-        fetchTestimonials(),
-      ]);
-      setSettings(s);
-      setServices(srv);
-      setPortfolio(pf);
-      setVirtualTours(vt);
-      setEquipment(eq);
-      setArticles(art);
-      setTestimonials(tm);
+      const snap = await loadSnapshot();
+      setSettings(snap.s);
+      setServices(snap.srv);
+      setPortfolio(snap.pf);
+      setVirtualTours(snap.vt);
+      setEquipment(snap.eq);
+      setArticles(snap.art);
+      setTestimonials(snap.tm);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [loadSnapshot]);
 
   useEffect(() => {
-    void refreshAll();
-  }, [refreshAll]);
+    let active = true;
+    loadSnapshot()
+      .then((snap) => {
+        if (!active) return;
+        setSettings(snap.s);
+        setServices(snap.srv);
+        setPortfolio(snap.pf);
+        setVirtualTours(snap.vt);
+        setEquipment(snap.eq);
+        setArticles(snap.art);
+        setTestimonials(snap.tm);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadSnapshot]);
 
   return (
     <StudioContext.Provider
@@ -106,8 +105,4 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
       {children}
     </StudioContext.Provider>
   );
-}
-
-export function useStudio() {
-  return useContext(StudioContext);
 }

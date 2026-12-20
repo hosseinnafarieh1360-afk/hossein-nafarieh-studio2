@@ -3,7 +3,7 @@ import { ArrowLeft, Compass, ExternalLink, Sparkles } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { MediaLightboxDialog, type LightboxPayload } from '../components/MediaLightboxDialog';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';
 import { NotFoundPage } from './NotFoundPage';

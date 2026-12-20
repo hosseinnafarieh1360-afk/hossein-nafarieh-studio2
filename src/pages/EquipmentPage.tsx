@@ -3,7 +3,7 @@ import { Check, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { EQUIPMENT_CATEGORIES } from '../data/seedData';
-import { useStudio } from '../context/StudioContext';
+import { useStudio } from '../context/studioContextDef';
 import type { EquipmentCategorySlug } from '../types/studio';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';

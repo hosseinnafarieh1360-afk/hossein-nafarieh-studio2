@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { StudioProvider } from '../context/StudioContext';
@@ -9,6 +9,7 @@ import {
   DEFAULT_SERVICES,
   DEFAULT_VIRTUAL_TOURS,
 } from '../data/seedData';
+import * as studioApi from '../services/studioApi';
 import {
   MAX_REFERENCE_FILE_BYTES,
   normalizeIranianPhone,
@@ -23,6 +24,7 @@ import { PortfolioPage } from '../pages/PortfolioPage';
 import { VirtualTourPage } from '../pages/VirtualTourPage';
 import { EquipmentPage } from '../pages/EquipmentPage';
 import { BlogPage } from '../pages/BlogPage';
+import { ContactPage } from '../pages/ContactPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
 function renderWithRouter(initialEntry: string) {
@@ -35,6 +37,7 @@ function renderWithRouter(initialEntry: string) {
           <Route path="/virtual-tour" element={<VirtualTourPage />} />
           <Route path="/equipment" element={<EquipmentPage />} />
           <Route path="/blog" element={<BlogPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/order" element={<OrderPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
@@ -191,5 +194,77 @@ describe('Pages & Protected Admin Gate Rendering', () => {
     fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
     expect((screen.getByLabelText(/نام و نام خانوادگی/i) as HTMLInputElement).value).toBe('');
     expect((screen.getByLabelText(/شماره تماس/i) as HTMLInputElement).value).toBe('');
+  });
+
+  it('maintains proper heading hierarchy (H1 -> H2) on ContactPage', async () => {
+    const { container } = renderWithRouter('/contact');
+    expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
+    const h2s = container.querySelectorAll('h2');
+    expect(h2s.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('renders all 9 Admin CMS tabs when authenticated as admin (mocked session)', async () => {
+    const spySession = vi.spyOn(studioApi, 'getAdminSession').mockResolvedValueOnce({
+      isAdmin: true,
+      email: 'admin@hossein-nafarieh.ir',
+      userId: 'test-admin-uid',
+    });
+    const spyOrders = vi.spyOn(studioApi, 'fetchOrdersAdmin').mockResolvedValueOnce([
+      {
+        id: 'ord-1',
+        orderCode: 'HNS-TEST01',
+        customerName: 'مشتری آزمایشی',
+        customerPhone: '09192627119',
+        brandName: 'برند تست',
+        serviceSlug: 'virtual-tour-360',
+        serviceTitle: 'تور مجازی ۳۶۰ درجه',
+        projectType: 'ویلا',
+        location: 'شهریار',
+        areaSqm: '400',
+        sceneCount: '5',
+        budgetRange: '۱۵ تا ۳۵ میلیون تومان',
+        targetTimeline: '۱ تا ۲ هفته آینده',
+        description: 'سفارش آزمایشی برای تست پنل',
+        referenceFiles: [],
+        status: 'New',
+        source: 'order_form',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        notes: [],
+      },
+    ]);
+    const spyMedia = vi.spyOn(studioApi, 'fetchMediaLibraryAdmin').mockResolvedValueOnce([]);
+
+    renderWithRouter('/admin');
+    expect(await screen.findByText(/admin@hossein-nafarieh.ir/i)).toBeTruthy();
+    expect(screen.getByText(/کل سفارش‌ها/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /سفارش‌ها/i }));
+    expect((await screen.findAllByText('HNS-TEST01')).length).toBeGreaterThanOrEqual(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /نمونه‌کارها/i }));
+    expect(await screen.findByText(/گالری تصاویر و ویدئوهای پروژه/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /خدمات/i }));
+    expect(await screen.findByText(/ویرایش خدمت/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /تجهیزات/i }));
+    expect(await screen.findByText(/مشخصات تجهیز/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /مقالات/i }));
+    expect(await screen.findByText(/ویرایشگر مقاله و تنظیمات سئو/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /تورهای ۳۶۰°/i }));
+    expect(await screen.findByText(/صحنه‌های تور \(Multi-Scene\)/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /رسانه‌ها/i }));
+    expect(await screen.findByText(/کتابخانه رسانه/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /تنظیمات سایت/i }));
+    expect(await screen.findByText(/تنظیمات عمومی، لوگو، شبکه‌ها و سئوی سایت/i)).toBeTruthy();
+
+    spySession.mockRestore();
+    spyOrders.mockRestore();
+    spyMedia.mockRestore();
   });
 });
