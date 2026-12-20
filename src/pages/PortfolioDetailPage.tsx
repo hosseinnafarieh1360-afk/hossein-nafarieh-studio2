@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Compass, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowLeft, Compass, ExternalLink } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { MediaLightboxDialog, type LightboxPayload } from '../components/MediaLightboxDialog';
@@ -25,20 +25,6 @@ export function PortfolioDetailPage() {
   if (!project) {
     return <NotFoundPage />;
   }
-
-  const orderServiceParam =
-    project.categorySlug === 'virtual-tour-360'
-      ? 'virtual-tour-360'
-      : project.categorySlug === 'web-design'
-        ? 'web-design'
-        : project.categorySlug === 'gaming-design'
-          ? 'gaming-design'
-          : project.categorySlug === 'editing-grading'
-            ? 'video-editing'
-            : project.categorySlug === 'commercial-photo' ||
-                project.categorySlug === 'industrial-photo'
-              ? 'photography'
-              : 'filmmaking';
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
@@ -130,17 +116,16 @@ export function PortfolioDetailPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <Link
-            to={`/order?service=${orderServiceParam}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#C5A46D] px-6 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
-          >
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
-            <span>سفارش پروژه مشابه</span>
-          </Link>
           <QuickContactActions
             compact
-            message={`سلام استودیو حسین نفریه، درباره سفارش پروژه‌ای مشابه «${project.title}» مشاوره می‌خواهم.`}
+            message={`سلام استودیو حسین نفریه، درباره اجرای پروژه‌ای مشابه «${project.title}» مشاوره می‌خواهم.`}
           />
+          <Link
+            to="/contact"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-4 py-2 text-xs text-[#99999F] hover:border-[#C5A46D] hover:text-[#F5F3EF]"
+          >
+            <span>صفحه تماس با ما</span>
+          </Link>
         </div>
       </div>
 

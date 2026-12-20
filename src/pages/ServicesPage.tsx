@@ -81,10 +81,10 @@ export function ServicesPage() {
                       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                     </Link>
                     <Link
-                      to={`/order?service=${srv.slug}`}
+                      to={`/services/${srv.slug}#service-order-form`}
                       className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#29292E] bg-[#1D1D22] px-5 py-2.5 text-sm text-[#F5F3EF] hover:border-[#C5A46D]"
                     >
-                      <span>ثبت سفارش این خدمت</span>
+                      <span>مشاوره، واتساپ و تلگرام</span>
                     </Link>
                   </div>
                 </div>

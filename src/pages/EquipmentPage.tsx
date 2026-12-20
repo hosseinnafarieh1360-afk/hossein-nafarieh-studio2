@@ -124,16 +124,16 @@ export function EquipmentPage() {
           نیاز به مشاوره برای انتخاب پکیج تصویربرداری متناسب با پروژه خود دارید؟
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <Link
-            to="/order"
-            className="rounded-xl bg-[#C5A46D] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
-          >
-            ثبت سفارش و مشاوره فنی
-          </Link>
           <QuickContactActions
             compact
             message="سلام استودیو حسین نفریه، درباره تجهیزات و پکیج تصویربرداری مناسب پروژه‌ام مشاوره می‌خواهم."
           />
+          <Link
+            to="/contact"
+            className="rounded-xl border border-[#29292E] bg-[#0B0B0D] px-4 py-2 text-xs text-[#99999F] hover:border-[#C5A46D] hover:text-[#F5F3EF]"
+          >
+            صفحه تماس با ما
+          </Link>
         </div>
       </div>
     </div>

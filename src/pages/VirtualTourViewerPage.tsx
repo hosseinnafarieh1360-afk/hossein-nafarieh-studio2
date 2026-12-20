@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { ArrowLeft, Compass, Layers, MapPin, Maximize, Sparkles } from 'lucide-react';
+import { ArrowLeft, Compass, Layers, MapPin, Maximize } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { QuickContactActions } from '../components/QuickContactActions';
@@ -106,24 +106,17 @@ export function VirtualTourViewerPage() {
         </div>
 
         <aside className="lg:col-span-4 rounded-2xl border border-[#C5A46D]/40 bg-[#151519] p-6 space-y-4 h-fit">
-          <h2 className="text-lg font-bold text-[#F5F3EF]">سفارش تور ۳۶۰ درجه مشابه</h2>
+          <h2 className="text-lg font-bold text-[#F5F3EF]">مشاوره تور ۳۶۰ درجه مشابه</h2>
           <p className="text-sm leading-7 text-[#99999F]">
-            می‌خواهید برای ملک، نمایشگاه، هتل یا مجموعه تجاری خود چنین تور مجازی اختصاصی بسازید؟
+            می‌خواهید برای ملک، نمایشگاه، هتل یا مجموعه تجاری خود چنین تور مجازی اختصاصی بسازید؟ مستقیم پیام دهید یا تماس بگیرید:
           </p>
-          <Link
-            to="/order?service=virtual-tour-360"
-            className="flex w-full min-h-12 items-center justify-center gap-2 rounded-xl bg-[#C5A46D] px-5 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
-          >
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
-            <span>ثبت سفارش تور مجازی</span>
-          </Link>
           <QuickContactActions
             compact
             message={`سلام استودیو حسین نفریه، برای اجرای تور مجازی ۳۶۰ مشابه «${tour.title}» درخواست مشاوره دارم.`}
           />
           <Link
             to="/virtual-tour"
-            className="inline-flex items-center gap-1.5 text-xs text-[#C5A46D] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs text-[#C5A46D] hover:underline pt-1"
           >
             <span>بازگشت به گالری تورهای مجازی</span>
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />

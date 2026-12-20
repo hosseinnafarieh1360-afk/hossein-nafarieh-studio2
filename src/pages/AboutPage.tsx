@@ -125,11 +125,11 @@ export function AboutPage() {
 
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              to="/order"
+              to="/contact"
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C5A46D] px-6 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
             >
               <Award className="w-4 h-4" aria-hidden="true" />
-              <span>شروع همکاری و ثبت سفارش</span>
+              <span>تماس و مشاوره همکاری</span>
             </Link>
             <Link
               to="/portfolio"

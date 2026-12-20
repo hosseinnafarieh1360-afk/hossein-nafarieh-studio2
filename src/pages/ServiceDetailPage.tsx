@@ -137,7 +137,7 @@ export function ServiceDetailPage() {
               href="#service-order-form"
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C5A46D] px-6 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D]"
             >
-              <span>{isVirtualTour ? 'ثبت سفارش تور مجازی' : 'درخواست اجرای پروژه'}</span>
+              <span>{isVirtualTour ? 'مشاوره تور مجازی' : 'مشاوره و ارسال پیام'}</span>
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </a>
             <Link
@@ -353,8 +353,8 @@ export function ServiceDetailPage() {
           source={isVirtualTour ? 'virtual_tour_form' : 'service_form'}
           heading={
             isVirtualTour
-              ? 'فرم اختصاصی سفارش تور مجازی ۳۶۰ درجه'
-              : `فرم درخواست مشاوره و سفارش ${service.title}`
+              ? 'ارسال مشخصات برای مشاوره تور مجازی ۳۶۰ درجه'
+              : `ارسال پیام و مشاوره برای ${service.title}`
           }
         />
       </section>

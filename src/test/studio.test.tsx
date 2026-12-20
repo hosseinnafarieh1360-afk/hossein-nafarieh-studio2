@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { StudioProvider } from '../context/StudioContext';
 import {
   DEFAULT_ARTICLES,
@@ -11,20 +11,19 @@ import {
 } from '../data/seedData';
 import * as studioApi from '../services/studioApi';
 import {
-  buildInquiryMessage,
-  getTelUrl,
-  getTelegramShareUrl,
-  getWhatsAppShareUrl,
-} from '../utils/contactLinks';
-import {
   MAX_REFERENCE_FILE_BYTES,
   normalizeIranianPhone,
   submitOrder,
   validateIranianPhone,
   validateReferenceFiles,
 } from '../services/studioApi';
+import {
+  buildInquiryMessage,
+  getTelUrl,
+  getTelegramShareUrl,
+  getWhatsAppShareUrl,
+} from '../utils/contactLinks';
 import { HomePage } from '../pages/HomePage';
-import { OrderPage } from '../pages/OrderPage';
 import { AdminPage } from '../pages/AdminPage';
 import { PortfolioPage } from '../pages/PortfolioPage';
 import { VirtualTourPage } from '../pages/VirtualTourPage';
@@ -44,7 +43,7 @@ function renderWithRouter(initialEntry: string) {
           <Route path="/equipment" element={<EquipmentPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/order" element={<OrderPage />} />
+          <Route path="/order" element={<Navigate to="/contact" replace />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
@@ -127,8 +126,8 @@ describe('Validation, Security & Anti-Spam Rules', () => {
   });
 });
 
-describe('Pages & Protected Admin Gate Rendering', () => {
-  it('renders HomePage hero, services, and virtual tour preview', async () => {
+describe('Pages, Direct Contact Flow & Protected Admin Gate', () => {
+  it('renders HomePage hero, direct WhatsApp/Telegram/Call CTAs, and virtual tour preview', async () => {
     renderWithRouter('/');
     expect(
       await screen.findByRole('heading', {
@@ -136,6 +135,12 @@ describe('Pages & Protected Admin Gate Rendering', () => {
       }),
     ).toBeTruthy();
     expect(screen.getByText(/فضا را از نزدیک تجربه کنید/i)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /ارسال در واتساپ/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /ارسال در تلگرام/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /تماس.*09192627119/i }).getAttribute('href')).toBe(
+      'tel:09192627119',
+    );
+    expect(screen.queryByText(/ثبت سفارش/i)).toBeNull();
   });
 
   it('renders Portfolio, VirtualTour, Equipment, Blog, and custom 404 pages', async () => {
@@ -155,58 +160,48 @@ describe('Pages & Protected Admin Gate Rendering', () => {
     expect(await screen.findByText(/صفحه مورد نظر یافت نشد/i)).toBeTruthy();
   });
 
+  it('redirects /order cleanly to /contact with direct Call, WhatsApp, and Telegram actions', async () => {
+    const { container } = renderWithRouter('/order');
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /آماده شنیدن ایده و شروع پروژه بعدی شما هستیم/i,
+      }),
+    ).toBeTruthy();
+    const h2s = container.querySelectorAll('h2');
+    expect(h2s.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('builds formatted WhatsApp, Telegram, and Tel links dynamically on ContactPage', async () => {
+    const msg = buildInquiryMessage({
+      customerName: 'مهدی حسینی',
+      customerPhone: '09192627119',
+      serviceTitle: 'تور مجازی ۳۶۰ درجه',
+      description: 'نیاز به بازدید ۳۶۰ ویلا',
+    });
+    expect(getWhatsAppShareUrl('989192627119', msg)).toContain('https://wa.me/989192627119?text=');
+    expect(getTelegramShareUrl('https://t.me/HOSSEIN_NAFARIEH', msg)).toContain(
+      'https://t.me/HOSSEIN_NAFARIEH?text=',
+    );
+    expect(getTelUrl('09192627119')).toBe('tel:09192627119');
+
+    renderWithRouter('/contact');
+    const nameInput = await screen.findByLabelText(/نام و نام خانوادگی/i);
+    fireEvent.change(nameInput, { target: { value: 'رضا احمدی' } });
+
+    const waLinks = screen.getAllByRole('link', { name: /ارسال در واتساپ/i });
+    const tgLinks = screen.getAllByRole('link', { name: /ارسال در تلگرام/i });
+    const telLinks = screen.getAllByRole('link', { name: /تماس/i });
+
+    expect(waLinks[0].getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
+    expect(tgLinks[0].getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
+    expect(telLinks.some((l) => l.getAttribute('href') === 'tel:09192627119')).toBe(true);
+  });
+
   it('keeps AdminPanel locked behind auth gate when unauthenticated', async () => {
     renderWithRouter('/admin');
     expect(await screen.findByText(/پنل مدیریت استودیو حسین نفریه/i)).toBeTruthy();
     expect(screen.queryByText(/کل سفارش‌ها/i)).toBeNull();
-  });
-
-  it('walks through the 5-step Order Wizard and generates an order code', async () => {
-    renderWithRouter('/order?service=virtual-tour-360');
-    expect(await screen.findByText(/مرحله ۱: انتخاب خدمت مورد نیاز/i)).toBeTruthy();
-
-    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
-    expect(await screen.findByText(/مرحله ۲: اطلاعات تماس و مشتری/i)).toBeTruthy();
-
-    fireEvent.change(screen.getByLabelText(/نام و نام خانوادگی/i), {
-      target: { value: 'سارا کریمی' },
-    });
-    fireEvent.change(screen.getByLabelText(/شماره تماس/i), {
-      target: { value: '09190001122' },
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
-    expect(await screen.findByText(/مرحله ۳: مشخصات پروژه/i)).toBeTruthy();
-
-    fireEvent.change(screen.getByLabelText(/توضیحات پروژه/i), {
-      target: { value: 'نیاز به تور مجازی ۳۶۰ درجه برای ویلای ۴۰۰ متری در شهریار' },
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
-    expect(await screen.findByText(/مرحله ۴: بودجه تقریبی و زمان‌بندی اجرا/i)).toBeTruthy();
-
-    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
-    expect(await screen.findByText(/مرحله ۵: فایل‌های مرجع و تأیید نهایی/i)).toBeTruthy();
-
-    fireEvent.click(screen.getByRole('button', { name: /تأیید و ثبت نهایی سفارش/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/سفارش شما با موفقیت ثبت شد/i)).toBeTruthy();
-      expect(screen.getByText(/HNS-[A-Z0-9]{6}/)).toBeTruthy();
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: /ثبت سفارش جدید/i }));
-    expect(await screen.findByText(/مرحله ۱: انتخاب خدمت مورد نیاز/i)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
-    expect((screen.getByLabelText(/نام و نام خانوادگی/i) as HTMLInputElement).value).toBe('');
-    expect((screen.getByLabelText(/شماره تماس/i) as HTMLInputElement).value).toBe('');
-  });
-
-  it('maintains proper heading hierarchy (H1 -> H2) on ContactPage', async () => {
-    const { container } = renderWithRouter('/contact');
-    expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
-    const h2s = container.querySelectorAll('h2');
-    expect(h2s.length).toBeGreaterThanOrEqual(2);
   });
 
   it('renders all 9 Admin CMS tabs when authenticated as admin (mocked session)', async () => {
@@ -272,31 +267,5 @@ describe('Pages & Protected Admin Gate Rendering', () => {
     spySession.mockRestore();
     spyOrders.mockRestore();
     spyMedia.mockRestore();
-  });
-
-  it('builds formatted WhatsApp, Telegram, and Tel links on ContactPage dynamically', async () => {
-    const msg = buildInquiryMessage({
-      customerName: 'مهدی حسینی',
-      customerPhone: '09192627119',
-      serviceTitle: 'تور مجازی ۳۶۰ درجه',
-      description: 'نیاز به بازدید ۳۶۰ ویلا',
-    });
-    expect(getWhatsAppShareUrl('989192627119', msg)).toContain('https://wa.me/989192627119?text=');
-    expect(getTelegramShareUrl('https://t.me/HOSSEIN_NAFARIEH', msg)).toContain(
-      'https://t.me/HOSSEIN_NAFARIEH?text=',
-    );
-    expect(getTelUrl('09192627119')).toBe('tel:09192627119');
-
-    renderWithRouter('/contact');
-    const nameInput = await screen.findByLabelText(/نام و نام خانوادگی/i);
-    fireEvent.change(nameInput, { target: { value: 'رضا احمدی' } });
-
-    const waLinks = screen.getAllByRole('link', { name: /ارسال در واتساپ/i });
-    const tgLinks = screen.getAllByRole('link', { name: /ارسال در تلگرام/i });
-    const telLinks = screen.getAllByRole('link', { name: /تماس/i });
-
-    expect(waLinks[0].getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
-    expect(tgLinks[0].getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
-    expect(telLinks.some((l) => l.getAttribute('href') === 'tel:09192627119')).toBe(true);
   });
 });

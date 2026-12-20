@@ -127,10 +127,10 @@ export function HomePage() {
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  to="/order"
+                  to="/contact"
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C5A46D]/50 bg-[#151519]/80 px-6 py-3 text-sm font-medium text-[#F5F3EF] hover:border-[#C5A46D] hover:bg-[#1D1D22] transition-colors"
                 >
-                  <span>مشاوره و ثبت سفارش</span>
+                  <span>تماس و مشاوره مستقیم</span>
                 </Link>
               </div>
 
@@ -314,10 +314,10 @@ export function HomePage() {
                         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                       </Link>
                       <Link
-                        to={`/order?service=${srv.slug}`}
+                        to="/contact"
                         className="text-xs text-[#99999F] hover:text-[#F5F3EF]"
                       >
-                        ثبت سفارش
+                        مشاوره و تماس
                       </Link>
                     </div>
                   </div>
@@ -587,27 +587,21 @@ export function HomePage() {
                 آماده خلق هویت بصری متمایز برای برند شما هستیم
               </h2>
               <p className="mx-auto max-w-2xl text-sm sm:text-base leading-8 text-[#99999F]">
-                پروژه خود را در چند مرحله کوتاه ثبت کنید یا برای مشاوره تخصصی و برآورد زمان و هزینه مستقیماً با ما در ارتباط باشید.
+                برای دریافت مشاوره تخصصی، استعلام هزینه و هماهنگی اجرای پروژه، مستقیماً تماس بگیرید یا در واتساپ و تلگرام پیام ارسال کنید.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                <Link
-                  to="/order"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C5A46D] px-7 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] transition-colors"
-                >
-                  <span>ثبت سفارش آنلاین</span>
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-7 py-3 text-sm font-medium text-[#F5F3EF] hover:border-[#C5A46D]"
-                >
-                  <span>فرم تماس و مشاوره</span>
-                </Link>
-              </div>
               <QuickContactActions
-                message="سلام استودیو حسین نفریه، برای مشاوره و ثبت سفارش پروژه تماس می‌گیرم."
+                message="سلام استودیو حسین نفریه، برای مشاوره و هماهنگی پروژه تماس می‌گیرم."
                 className="justify-center pt-1"
               />
+              <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+                <Link
+                  to="/contact"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-6 py-2.5 text-xs sm:text-sm font-medium text-[#F5F3EF] hover:border-[#C5A46D]"
+                >
+                  <span>مشاهده آدرس و فرم ارسال پیام</span>
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </Reveal>
         </div>

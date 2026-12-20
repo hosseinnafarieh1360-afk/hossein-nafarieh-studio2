@@ -49,7 +49,7 @@ export function Footer() {
               <li><Link to="/virtual-tour" className="hover:text-[#F5F3EF] transition-colors">تورهای مجازی ۳۶۰ درجه</Link></li>
               <li><Link to="/equipment" className="hover:text-[#F5F3EF] transition-colors">تجهیزات و زیرساخت فنی</Link></li>
               <li><Link to="/blog" className="hover:text-[#F5F3EF] transition-colors">مجله و مقالات آموزشی</Link></li>
-              <li><Link to="/order" className="hover:text-[#F5F3EF] transition-colors">فرم ثبت سفارش پروژه</Link></li>
+              <li><Link to="/contact" className="hover:text-[#F5F3EF] transition-colors">تماس، واتساپ و تلگرام</Link></li>
               <li><Link to="/privacy" className="hover:text-[#F5F3EF] transition-colors">حریم خصوصی و شرایط همکاری</Link></li>
             </ul>
           </div>

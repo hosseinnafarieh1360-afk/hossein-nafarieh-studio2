@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, Phone, Sparkles, X } from 'lucide-react';
+import { Menu, MessageCircle, Phone, Send, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
+import { getTelUrl, getTelegramShareUrl, getWhatsAppShareUrl } from '../utils/contactLinks';
 
 const NAV_LINKS = [
   { to: '/', label: 'صفحه اصلی', end: true },
@@ -117,12 +118,12 @@ export function Header() {
           </a>
 
           <Link
-            to="/order"
+            to="/contact"
             className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-[#C5A46D] px-2.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+            <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
             <span>
-              <span className="hidden min-[360px]:inline">ثبت </span>سفارش
+              <span className="hidden min-[360px]:inline">تماس و </span>مشاوره
             </span>
           </Link>
 
@@ -207,17 +208,35 @@ export function Header() {
                 </nav>
               </div>
 
-              <div className="space-y-3 border-t border-[#29292E] pt-5">
-                <Link
-                  to="/order"
-                  onClick={closeDrawer}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C5A46D] px-4 py-3 text-sm font-semibold text-[#0B0B0D]"
-                >
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  <span>ثبت سفارش پروژه</span>
-                </Link>
+              <div className="space-y-2.5 border-t border-[#29292E] pt-5">
                 <a
-                  href={`tel:${settings.phone}`}
+                  href={getWhatsAppShareUrl(
+                    settings.whatsappNumber,
+                    'سلام استودیو حسین نفریه، برای مشاوره پیام می‌دهم.',
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeDrawer}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C5A46D] px-4 py-2.5 text-sm font-semibold text-[#0B0B0D]"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>پیام در واتساپ</span>
+                </a>
+                <a
+                  href={getTelegramShareUrl(
+                    settings.telegramUrl,
+                    'سلام استودیو حسین نفریه، برای مشاوره پیام می‌دهم.',
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeDrawer}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#C5A46D]/50 bg-[#0B0B0D] px-4 py-2.5 text-sm font-medium text-[#F5F3EF]"
+                >
+                  <Send className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
+                  <span>پیام در تلگرام</span>
+                </a>
+                <a
+                  href={getTelUrl(settings.phone)}
                   className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#29292E] bg-[#1D1D22] px-4 py-2.5 text-sm text-[#F5F3EF]"
                 >
                   <Phone className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
