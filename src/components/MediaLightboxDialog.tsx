@@ -81,9 +81,9 @@ export function MediaLightboxDialog({ item, onClose }: Props) {
         <div className="flex flex-col">
           <div className="flex items-center justify-between gap-4 border-b border-[#29292E] px-5 py-4">
             <div className="min-w-0">
-              <h1 id="lightbox-title" className="truncate text-base sm:text-lg font-bold text-[#F5F3EF]">
+              <h2 id="lightbox-title" className="truncate text-base sm:text-lg font-bold text-[#F5F3EF]">
                 {item.title}
-              </h1>
+              </h2>
               {item.subtitle && (
                 <p className="truncate text-xs sm:text-sm text-[#99999F] mt-0.5">{item.subtitle}</p>
               )}

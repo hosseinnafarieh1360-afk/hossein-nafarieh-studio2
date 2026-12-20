@@ -18,13 +18,29 @@ export function BlogDetailPage() {
     description: article?.seoDescription || 'مجله آموزشی استودیو حسین نفریه',
     path: `/blog/${slug || ''}`,
     type: 'article',
+    image: article?.coverImage,
+    publishedTime: article?.publishedAt,
     schema: article
       ? {
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: article.title,
           description: article.excerpt,
+          inLanguage: 'fa-IR',
+          image: `https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/${article.coverImage}`,
           author: { '@type': 'Person', name: article.authorName },
+          publisher: {
+            '@type': 'Organization',
+            name: 'استودیو حسین نفریه',
+            logo: {
+              '@type': 'ImageObject',
+              url: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/assets/hossein-logo.png',
+            },
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/blog/${article.slug}`,
+          },
           datePublished: article.publishedAt,
         }
       : undefined,

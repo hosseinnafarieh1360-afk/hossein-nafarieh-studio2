@@ -20,6 +20,29 @@ export function PortfolioDetailPage() {
     title: project?.seoTitle || 'جزئیات نمونه‌کار | استودیو حسین نفریه',
     description: project?.seoDescription || 'مشاهده جزئیات پروژه در استودیو حسین نفریه',
     path: `/portfolio/${slug || ''}`,
+    image: project?.coverImage,
+    schema: project
+      ? {
+          '@context': 'https://schema.org',
+          '@type': project.videoEmbedUrl ? 'VideoObject' : 'CreativeWork',
+          name: project.title,
+          description: project.summary,
+          inLanguage: 'fa-IR',
+          ...(project.videoEmbedUrl
+            ? {
+                thumbnailUrl: `https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/${project.coverImage}`,
+                embedUrl: project.videoEmbedUrl,
+              }
+            : {
+                image: `https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/${project.coverImage}`,
+                ...(project.externalUrl ? { url: project.externalUrl } : {}),
+              }),
+          creator: {
+            '@type': 'Organization',
+            name: 'استودیو حسین نفریه',
+          },
+        }
+      : undefined,
   });
 
   if (!project) {
@@ -27,7 +50,7 @@ export function PortfolioDetailPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <article className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
       <Breadcrumbs
         items={[
           { label: 'نمونه‌کارها', to: '/portfolio' },
@@ -228,6 +251,6 @@ export function PortfolioDetailPage() {
       )}
 
       <MediaLightboxDialog item={lightbox} onClose={() => setLightbox(null)} />
-    </div>
+    </article>
   );
 }

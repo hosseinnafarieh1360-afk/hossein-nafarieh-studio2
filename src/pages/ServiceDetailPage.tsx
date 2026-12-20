@@ -105,6 +105,34 @@ export function ServiceDetailPage() {
     title: service?.seoTitle || 'خدمت استودیو حسین نفریه',
     description: service?.seoDescription || 'خدمات تخصصی استودیو حسین نفریه',
     path: `/services/${slug || ''}`,
+    image: service?.coverImage,
+    schema: service
+      ? [
+          {
+            '@type': 'Service',
+            name: service.title,
+            description: service.fullDesc,
+            provider: {
+              '@type': 'Organization',
+              name: 'استودیو حسین نفریه',
+              url: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/',
+            },
+            areaServed: ['تهران', 'شهریار', 'ایران'],
+          },
+          ...(service.faq && service.faq.length > 0
+            ? [
+                {
+                  '@type': 'FAQPage',
+                  mainEntity: service.faq.map((f) => ({
+                    '@type': 'Question',
+                    name: f.q,
+                    acceptedAnswer: { '@type': 'Answer', text: f.a },
+                  })),
+                },
+              ]
+            : []),
+        ]
+      : undefined,
   });
 
   if (!service) {

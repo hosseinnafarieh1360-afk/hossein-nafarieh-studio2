@@ -63,20 +63,51 @@ export function HomePage() {
     description:
       'خلق تصاویری که برند شما را متمایز می‌کند؛ استودیو تخصصی تصویربرداری تبلیغاتی، عکاسی صنعتی، تدوین، تولید محتوای اینستاگرام، طراحی گیمینگ، وب‌سایت و تور مجازی ۳۶۰ درجه.',
     path: '/',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      name: 'استودیو حسین نفریه',
-      alternateName: 'HOSSEIN NAFARIEH STUDIO',
-      telephone: '+989192627119',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس',
-        addressLocality: 'شهریار',
-        addressRegion: 'تهران',
-        addressCountry: 'IR',
+    image: 'assets/studio/hero-studio-bg.jpg',
+    schema: [
+      {
+        '@type': 'WebSite',
+        name: 'استودیو حسین نفریه',
+        alternateName: 'HOSSEIN NAFARIEH STUDIO',
+        url: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/',
+        inLanguage: 'fa-IR',
       },
-    },
+      {
+        '@type': ['Organization', 'ProfessionalService'],
+        name: 'استودیو حسین نفریه',
+        alternateName: 'HOSSEIN NAFARIEH STUDIO',
+        url: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/',
+        logo: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/assets/hossein-logo.png',
+        image: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/assets/studio/hero-studio-bg.jpg',
+        telephone: '+989192627119',
+        founder: { '@type': 'Person', name: 'حسین نفریه' },
+        areaServed: ['تهران', 'شهریار', 'ایران'],
+        sameAs: [
+          'https://instagram.com/hossein_nafarieh_studio',
+          'https://t.me/HOSSEIN_NAFARIEH',
+          'https://www.aparat.com/HOSSEIN.NAFARIEH',
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس',
+          addressLocality: 'شهریار',
+          addressRegion: 'تهران',
+          addressCountry: 'IR',
+        },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'خدمات تخصصی استودیو حسین نفریه',
+          itemListElement: services.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: s.title,
+              description: s.shortDesc,
+            },
+          })),
+        },
+      },
+    ],
   });
 
   const featuredPortfolio = portfolio.filter((p) => p.isFeatured).slice(0, 6);

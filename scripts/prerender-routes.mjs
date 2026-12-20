@@ -256,9 +256,142 @@ const ROUTES = [
 ];
 
 function escapeAttr(str) {
-  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+function buildRouteSchema(item, canonical) {
+  const breadcrumbParts = item.route.split('/').filter(Boolean);
+  const breadcrumbList = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'صفحه اصلی', item: `${siteUrl}/` },
+      ...breadcrumbParts.map((part, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: idx === breadcrumbParts.length - 1 ? item.title.split('|')[0].trim() : part,
+        item: `${siteUrl}/${breadcrumbParts.slice(0, idx + 1).join('/')}`,
+      })),
+    ],
+  };
+
+  if (item.route.startsWith('services/')) {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumbList,
+        {
+          '@type': 'Service',
+          name: item.title.split('|')[0].trim(),
+          description: item.description,
+          url: canonical,
+          provider: { '@type': 'Organization', name: 'استودیو حسین نفریه', url: `${siteUrl}/` },
+        },
+      ],
+    };
+  }
+  if (item.route.startsWith('blog/')) {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumbList,
+        {
+          '@type': 'Article',
+          headline: item.title.split('|')[0].trim(),
+          description: item.description,
+          inLanguage: 'fa-IR',
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+          publisher: { '@type': 'Organization', name: 'استودیو حسین نفریه' },
+        },
+      ],
+    };
+  }
+  if (item.route.startsWith('portfolio/') || item.route.startsWith('virtual-tour/')) {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumbList,
+        {
+          '@type': 'CreativeWork',
+          name: item.title.split('|')[0].trim(),
+          description: item.description,
+          url: canonical,
+          inLanguage: 'fa-IR',
+          creator: { '@type': 'Organization', name: 'استودیو حسین نفریه' },
+        },
+      ],
+    };
+  }
+  return { '@context': 'https://schema.org', '@graph': [breadcrumbList] };
+}
+
+function buildFallbackBody(item) {
+  const heading = item.title.split('|')[0].trim();
+  const navLinks = [
+    ['/', 'صفحه اصلی'],
+    ['/about', 'درباره استودیو'],
+    ['/services', 'خدمات'],
+    ['/portfolio', 'نمونه‌کارها'],
+    ['/virtual-tour', 'تور مجازی ۳۶۰ درجه'],
+    ['/equipment', 'تجهیزات'],
+    ['/blog', 'مجله و مقالات'],
+    ['/contact', 'تماس با ما'],
+  ]
+    .map(([href, label]) => `<li><a href="${siteUrl}${href === '/' ? '' : href}">${escapeAttr(label)}</a></li>`)
+    .join('');
+
+  return `<div id="root"><header><nav aria-label="منوی اصلی"><ul>${navLinks}</ul></nav></header><main><article><h1>${escapeAttr(heading)}</h1><p>${escapeAttr(item.description)}</p></article></main><footer><p>استودیو حسین نفریه | تلفن: 09192627119 | تهران، شهریار، بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس.</p></footer></div>`;
+}
+
+// 1. Pre-render home (dist/index.html) with rich WebSite + Organization JSON-LD and semantic fallback body
+const homeItem = {
+  route: '',
+  title: 'استودیو حسین نفریه | تصویربرداری تبلیغاتی، تور مجازی ۳۶۰ درجه و طراحی وب',
+  description:
+    'خلق تصاویری که برند شما را متمایز می‌کند؛ استودیو تخصصی تصویربرداری تبلیغاتی، عکاسی صنعتی، تدوین، تولید محتوای اینستاگرام، طراحی گیمینگ، وب‌سایت و تور مجازی ۳۶۰ درجه.',
+};
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'استودیو حسین نفریه',
+      alternateName: 'HOSSEIN NAFARIEH STUDIO',
+      url: `${siteUrl}/`,
+      inLanguage: 'fa-IR',
+    },
+    {
+      '@type': ['Organization', 'ProfessionalService'],
+      name: 'استودیو حسین نفریه',
+      alternateName: 'HOSSEIN NAFARIEH STUDIO',
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/assets/hossein-logo.png`,
+      image: `${siteUrl}/assets/studio/hero-studio-bg.jpg`,
+      telephone: '+989192627119',
+      founder: { '@type': 'Person', name: 'حسین نفریه' },
+      sameAs: [
+        'https://instagram.com/hossein_nafarieh_studio',
+        'https://t.me/HOSSEIN_NAFARIEH',
+        'https://www.aparat.com/HOSSEIN.NAFARIEH',
+      ],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس',
+        addressLocality: 'شهریار',
+        addressRegion: 'تهران',
+        addressCountry: 'IR',
+      },
+    },
+  ],
+};
+let homeHtml = template;
+homeHtml = homeHtml.replace(
+  '  </head>',
+  `    <link rel="canonical" href="${siteUrl}/" />\n    <meta property="og:url" content="${siteUrl}/" />\n    <script id="hns-route-schema" type="application/ld+json">${JSON.stringify(homeSchema)}</script>\n  </head>`,
+);
+homeHtml = homeHtml.replace('<div id="root"></div>', buildFallbackBody(homeItem));
+fs.writeFileSync(templatePath, homeHtml, 'utf8');
+
+// 2. Pre-render every sub-route with meta, OG, canonical, JSON-LD, and semantic HTML fallback
 for (const item of ROUTES) {
   const canonical = `${siteUrl}/${item.route}`;
   let html = template;
@@ -275,18 +408,51 @@ for (const item of ROUTES) {
     /<meta\s+property="og:description"[\s\S]*?\/>/,
     `<meta property="og:description" content="${escapeAttr(item.description)}" />`,
   );
+  html = html.replace(
+    /<meta\s+name="twitter:title"[\s\S]*?\/>/,
+    `<meta name="twitter:title" content="${escapeAttr(item.title)}" />`,
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/>/,
+    `<meta name="twitter:description" content="${escapeAttr(item.description)}" />`,
+  );
   if (item.robots) {
     html = html.replace(
       /<meta\s+name="robots"[\s\S]*?\/>/,
       `<meta name="robots" content="${item.robots}" />`,
     );
   }
-  const extraHead = `    <link rel="canonical" href="${canonical}" />\n    <meta property="og:url" content="${canonical}" />\n  </head>`;
+  const schemaTag = item.robots
+    ? ''
+    : `\n    <script id="hns-route-schema" type="application/ld+json">${JSON.stringify(buildRouteSchema(item, canonical))}</script>`;
+  const extraHead = `    <link rel="canonical" href="${canonical}" />\n    <meta property="og:url" content="${canonical}" />${schemaTag}\n  </head>`;
   html = html.replace('  </head>', extraHead);
+  html = html.replace('<div id="root"></div>', buildFallbackBody(item));
 
   const outDir = path.join(distDir, item.route);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
-console.log(`Pre-rendered ${ROUTES.length} static route HTML entrypoints in dist/`);
+// 3. Auto-generate up-to-date sitemap.xml in both public/ and dist/
+const today = new Date().toISOString().slice(0, 10);
+const sitemapEntries = [
+  { loc: `${siteUrl}/`, changefreq: 'weekly', priority: '1.0' },
+  ...ROUTES.filter((r) => !r.robots).map((r) => ({
+    loc: `${siteUrl}/${r.route}`,
+    changefreq: r.route.includes('/') ? 'monthly' : 'weekly',
+    priority: r.route.includes('/') ? '0.7' : '0.9',
+  })),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries
+  .map(
+    (e) =>
+      `  <url><loc>${e.loc}</loc><lastmod>${today}</lastmod><changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`,
+  )
+  .join('\n')}\n</urlset>\n`;
+fs.writeFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), sitemapXml, 'utf8');
+fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+console.log(
+  `Pre-rendered ${ROUTES.length + 1} static route HTML entrypoints (including /) with semantic HTML + JSON-LD and generated sitemap.xml (${sitemapEntries.length} URLs).`,
+);

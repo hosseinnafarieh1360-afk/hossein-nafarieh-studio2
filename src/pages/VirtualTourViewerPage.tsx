@@ -21,6 +21,21 @@ export function VirtualTourViewerPage() {
     title: tour?.seoTitle || 'نمایشگر تور مجازی ۳۶۰ درجه | استودیو حسین نفریه',
     description: tour?.seoDescription || 'نمایشگر تعاملی تور مجازی ۳۶۰ درجه',
     path: `/virtual-tour/${slug || ''}`,
+    image: tour?.coverImage,
+    schema: tour
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: tour.title,
+          description: tour.description,
+          inLanguage: 'fa-IR',
+          image: `https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/${tour.coverImage}`,
+          creator: {
+            '@type': 'Organization',
+            name: 'استودیو حسین نفریه',
+          },
+        }
+      : undefined,
   });
 
   if (!tour) {
