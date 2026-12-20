@@ -34,22 +34,36 @@ function BeforeAfterComparisonDemo() {
       </div>
 
       <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[#29292E] select-none">
-        <img
-          src={resolveAssetPath('assets/studio/services-banner-bg.jpg')}
-          alt="نمای نهایی پس از اصلاح نور و رنگ"
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet={resolveAssetPath('assets/studio/services-banner-bg-sm.jpg')}
+          />
+          <img
+            src={resolveAssetPath('assets/studio/services-banner-bg.jpg')}
+            alt="نمای نهایی پس از اصلاح نور و رنگ"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </picture>
         <div
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - slider}% 0 0)` }}
         >
-          <img
-            src={resolveAssetPath('assets/studio/services-banner-bg.jpg')}
-            alt="نمای خام پیش از پردازش و اصلاح رنگ"
-            loading="lazy"
-            className="h-full w-full object-cover brightness-75 saturate-50 contrast-75"
-          />
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              srcSet={resolveAssetPath('assets/studio/services-banner-bg-sm.jpg')}
+            />
+            <img
+              src={resolveAssetPath('assets/studio/services-banner-bg.jpg')}
+              alt="نمای خام پیش از پردازش و اصلاح رنگ"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover brightness-75 saturate-50 contrast-75"
+            />
+          </picture>
         </div>
         <div
           className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#C5A46D] shadow-[0_0_10px_#C5A46D]"
@@ -308,6 +322,7 @@ export function ServiceDetailPage() {
                   src={resolveAssetPath(item.coverImage)}
                   alt={item.title}
                   loading="lazy"
+                  decoding="async"
                   className="h-44 w-full object-cover"
                 />
                 <div className="p-4">

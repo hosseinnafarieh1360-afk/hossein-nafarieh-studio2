@@ -77,6 +77,7 @@ export function EquipmentPage() {
                 src={resolveAssetPath(item.imageUrl)}
                 alt={item.name}
                 loading="lazy"
+                  decoding="async"
                 className="h-48 w-full object-cover sm:h-full opacity-85"
               />
             </div>

@@ -77,7 +77,7 @@ export function PortfolioPage() {
       <div
         role="tablist"
         aria-label="فیلتر دسته‌بندی نمونه‌کارها"
-        className="flex items-center gap-2 overflow-x-auto pb-2"
+        className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2 snap-x"
       >
         {PORTFOLIO_CATEGORIES.map((cat) => {
           const isSelected = selectedCat === cat.slug;
@@ -88,7 +88,7 @@ export function PortfolioPage() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelectedCat(cat.slug)}
-              className={`shrink-0 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors ${
+              className={`shrink-0 snap-start min-h-11 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors ${
                 isSelected
                   ? 'bg-[#C5A46D] text-[#0B0B0D] font-semibold'
                   : 'border border-[#29292E] bg-[#151519] text-[#F5F3EF] hover:border-[#C5A46D]/60'
@@ -127,6 +127,7 @@ export function PortfolioPage() {
                   src={resolveAssetPath(item.coverImage)}
                   alt={item.title}
                   loading="lazy"
+                  decoding="async"
                   className={`h-full w-full object-cover ${item.externalUrl ? 'object-top' : 'object-center'} opacity-95 transition-transform duration-500 group-hover:scale-105`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-transparent to-[#0B0B0D]/30" />

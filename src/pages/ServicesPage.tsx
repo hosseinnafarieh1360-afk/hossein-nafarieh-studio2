@@ -41,6 +41,7 @@ export function ServicesPage() {
                     src={resolveAssetPath(srv.coverImage)}
                     alt={srv.title}
                     loading="lazy"
+                  decoding="async"
                     className="h-full w-full object-cover opacity-75"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-transparent to-transparent lg:bg-gradient-to-l" />

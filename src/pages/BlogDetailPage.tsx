@@ -162,6 +162,7 @@ export function BlogDetailPage() {
                   src={resolveAssetPath(rel.coverImage)}
                   alt={rel.title}
                   loading="lazy"
+                  decoding="async"
                   className="h-36 w-full object-cover"
                 />
                 <div className="p-4 space-y-2">

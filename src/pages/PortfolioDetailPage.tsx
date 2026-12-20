@@ -215,6 +215,7 @@ export function PortfolioDetailPage() {
                       src={resolveAssetPath(m.url)}
                       alt={m.altText}
                       loading="lazy"
+                  decoding="async"
                       className="h-52 w-full object-cover hover:scale-105 transition-transform duration-300"
                     />
                   </button>

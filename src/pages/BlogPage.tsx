@@ -113,6 +113,7 @@ export function BlogPage() {
                   src={resolveAssetPath(art.coverImage)}
                   alt={art.title}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute top-3 right-3 flex gap-2">

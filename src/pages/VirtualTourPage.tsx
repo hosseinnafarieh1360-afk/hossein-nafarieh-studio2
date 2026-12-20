@@ -107,6 +107,7 @@ export function VirtualTourPage() {
                   src={resolveAssetPath(tour.coverImage)}
                   alt={tour.title}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-transparent to-[#0B0B0D]/40" />

@@ -88,15 +88,22 @@ export function HomePage() {
       <section className="relative isolate overflow-hidden border-b border-[#29292E] bg-[#0B0B0D]">
         {/* Full-bleed cinematic backdrop */}
         <div className="absolute inset-0 -z-10">
-          <img
-            src={resolveAssetPath('assets/studio/hero-studio-bg.jpg')}
-            alt="فضای معماری و تصویربرداری استودیو حسین نفریه"
-            fetchPriority="high"
-            loading="eager"
-            width={1920}
-            height={960}
-            className="h-full w-full object-cover opacity-30 scale-[1.02]"
-          />
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              srcSet={resolveAssetPath('assets/studio/hero-studio-bg-sm.jpg')}
+            />
+            <img
+              src={resolveAssetPath('assets/studio/hero-studio-bg.jpg')}
+              alt="فضای معماری و تصویربرداری استودیو حسین نفریه"
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              width={1600}
+              height={900}
+              className="h-full w-full object-cover opacity-30 scale-[1.02]"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0D]/80 via-[#0B0B0D]/70 to-[#0B0B0D]" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0D]/90 via-[#0B0B0D]/40 to-[#0B0B0D]/95" />
         </div>
@@ -199,6 +206,7 @@ export function HomePage() {
                     src={resolveAssetPath('assets/hossein-portrait.jpg')}
                     alt="حسین نفریه - بنیان‌گذار و مدیر استودیو حسین نفریه"
                     loading="lazy"
+                  decoding="async"
                     width={640}
                     height={760}
                     className="aspect-[4/5] w-full rounded-xl object-cover"
@@ -288,6 +296,7 @@ export function HomePage() {
                       src={resolveAssetPath(srv.coverImage)}
                       alt={srv.title}
                       loading="lazy"
+                  decoding="async"
                       className="h-full w-full object-cover opacity-65 transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-[#151519]/30 to-transparent" />
@@ -358,6 +367,7 @@ export function HomePage() {
                       src={resolveAssetPath(item.coverImage)}
                       alt={item.title}
                       loading="lazy"
+                  decoding="async"
                       className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-transparent to-[#0B0B0D]/30" />
@@ -470,6 +480,7 @@ export function HomePage() {
                     src={resolveAssetPath(primaryTour?.coverImage || 'assets/360/scene-1.jpg')}
                     alt="پیش‌نمایش تصویر پانورامای ۳۶۰ درجه واقعی"
                     loading="lazy"
+                  decoding="async"
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0D] via-transparent to-transparent hidden lg:block" />
