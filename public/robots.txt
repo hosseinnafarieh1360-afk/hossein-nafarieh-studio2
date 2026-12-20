@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/sitemap.xml

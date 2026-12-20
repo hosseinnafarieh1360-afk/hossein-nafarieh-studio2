@@ -1,11 +1,11 @@
 {
   "name": "استودیو حسین نفریه",
   "short_name": "حسین نفریه",
-  "description": "استودیو تخصصی تولید محتوای تصویری، تصویربرداری تبلیغاتی، تور مجازی ۳۶۰ درجه و طراحی وب‌سایت در شهریار تهران",
+  "description": "استودیو تخصصی تصویربرداری تبلیغاتی، عکاسی صنعتی، تدوین، تولید محتوا، طراحی وب و تور مجازی ۳۶۰ درجه",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f7f5f0",
-  "theme_color": "#f7f5f0",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
   "lang": "fa",
   "dir": "rtl",
   "icons": [

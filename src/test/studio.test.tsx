@@ -1,0 +1,189 @@
+import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { StudioProvider } from '../context/StudioContext';
+import {
+  DEFAULT_ARTICLES,
+  DEFAULT_EQUIPMENT,
+  DEFAULT_PORTFOLIO,
+  DEFAULT_SERVICES,
+  DEFAULT_VIRTUAL_TOURS,
+} from '../data/seedData';
+import {
+  MAX_REFERENCE_FILE_BYTES,
+  normalizeIranianPhone,
+  submitOrder,
+  validateIranianPhone,
+  validateReferenceFiles,
+} from '../services/studioApi';
+import { HomePage } from '../pages/HomePage';
+import { OrderPage } from '../pages/OrderPage';
+import { AdminPage } from '../pages/AdminPage';
+import { PortfolioPage } from '../pages/PortfolioPage';
+import { VirtualTourPage } from '../pages/VirtualTourPage';
+import { EquipmentPage } from '../pages/EquipmentPage';
+import { BlogPage } from '../pages/BlogPage';
+import { NotFoundPage } from '../pages/NotFoundPage';
+
+function renderWithRouter(initialEntry: string) {
+  return render(
+    <StudioProvider>
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/virtual-tour" element={<VirtualTourPage />} />
+          <Route path="/equipment" element={<EquipmentPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/order" element={<OrderPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </MemoryRouter>
+    </StudioProvider>,
+  );
+}
+
+describe('Studio Data & Domain Integrity', () => {
+  it('provides all 7 core services and >= 6 clearly labeled demo portfolio items', () => {
+    expect(DEFAULT_SERVICES).toHaveLength(7);
+    const demoPortfolio = DEFAULT_PORTFOLIO.filter((p) => p.isDemo);
+    expect(demoPortfolio.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('provides a verified 5-scene 360 tour and a demo tour covering all 5 hotspot types', () => {
+    const realTour = DEFAULT_VIRTUAL_TOURS.find((t) => !t.isDemo);
+    expect(realTour).toBeDefined();
+    expect(realTour?.scenes.length).toBe(5);
+
+    const demoTour = DEFAULT_VIRTUAL_TOURS.find((t) => t.isDemo);
+    expect(demoTour).toBeDefined();
+    const hotspotTypes = new Set(
+      demoTour!.scenes.flatMap((s) => s.hotspots.map((h) => h.hotspotType)),
+    );
+    expect(hotspotTypes).toEqual(new Set(['scene', 'info', 'image', 'link', 'product']));
+  });
+
+  it('provides all 7 equipment categories and 7 blog topic categories', () => {
+    expect(DEFAULT_EQUIPMENT.length).toBeGreaterThanOrEqual(7);
+    expect(DEFAULT_ARTICLES.length).toBeGreaterThanOrEqual(7);
+  });
+});
+
+describe('Validation, Security & Anti-Spam Rules', () => {
+  it('normalizes Persian/Arabic digits and validates Iranian mobile numbers', () => {
+    expect(normalizeIranianPhone('۰۹۱۹۲۶۲۷۱۱۹')).toBe('09192627119');
+    expect(validateIranianPhone('۰۹۱۹۲۶۲۷۱۱۹')).toBe(true);
+    expect(validateIranianPhone('+989192627119')).toBe(true);
+    expect(validateIranianPhone('021123456')).toBe(false);
+  });
+
+  it('rejects oversized or disallowed reference files', () => {
+    const badMime = new File(['abc'], 'script.exe', { type: 'application/x-msdownload' });
+    expect(validateReferenceFiles([badMime])).toMatch(/مجاز نیست/);
+
+    const bigFile = new File([new Uint8Array(MAX_REFERENCE_FILE_BYTES + 1)], 'huge.jpg', {
+      type: 'image/jpeg',
+    });
+    expect(validateReferenceFiles([bigFile])).toMatch(/۱۰ مگابایت/);
+  });
+
+  it('blocks honeypot spam and duplicate submissions within 10 minutes', async () => {
+    await expect(
+      submitOrder({
+        customerName: 'بات تست',
+        customerPhone: '09121112233',
+        serviceSlug: 'filmmaking',
+        serviceTitle: 'تصویربرداری تبلیغاتی',
+        honeypot: 'http://spam.example',
+      }),
+    ).rejects.toThrow();
+
+    const first = await submitOrder({
+      customerName: 'علی رضایی',
+      customerPhone: '09121112233',
+      serviceSlug: 'filmmaking',
+      serviceTitle: 'تصویربرداری تبلیغاتی',
+    });
+    expect(first.orderCode).toMatch(/^HNS-[A-Z0-9]{6}$/);
+
+    await expect(
+      submitOrder({
+        customerName: 'علی رضایی',
+        customerPhone: '09121112233',
+        serviceSlug: 'filmmaking',
+        serviceTitle: 'تصویربرداری تبلیغاتی',
+      }),
+    ).rejects.toThrow(/درخواست مشابهی/);
+  });
+});
+
+describe('Pages & Protected Admin Gate Rendering', () => {
+  it('renders HomePage hero, services, and virtual tour preview', async () => {
+    renderWithRouter('/');
+    expect(
+      await screen.findByRole('heading', {
+        name: /خلق تصاویری که برند شما را متمایز می‌کند/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText(/فضا را از نزدیک تجربه کنید/i)).toBeTruthy();
+  });
+
+  it('renders Portfolio, VirtualTour, Equipment, Blog, and custom 404 pages', async () => {
+    renderWithRouter('/portfolio');
+    expect(await screen.findByText(/نمونه‌کارهای استودیو حسین نفریه/i)).toBeTruthy();
+
+    renderWithRouter('/virtual-tour');
+    expect(await screen.findByText(/تور مجازی ۳۶۰ درجه باغ‌ویلای مدرن/i)).toBeTruthy();
+
+    renderWithRouter('/equipment');
+    expect(await screen.findByText(/تجهیزات و زیرساخت فنی استودیو/i)).toBeTruthy();
+
+    renderWithRouter('/blog');
+    expect(await screen.findByText(/مجله تخصصی تصویرسازی/i)).toBeTruthy();
+
+    renderWithRouter('/unknown-route-xyz');
+    expect(await screen.findByText(/صفحه مورد نظر یافت نشد/i)).toBeTruthy();
+  });
+
+  it('keeps AdminPanel locked behind auth gate when unauthenticated', async () => {
+    renderWithRouter('/admin');
+    expect(await screen.findByText(/پنل مدیریت استودیو حسین نفریه/i)).toBeTruthy();
+    expect(screen.queryByText(/کل سفارش‌ها/i)).toBeNull();
+  });
+
+  it('walks through the 5-step Order Wizard and generates an order code', async () => {
+    renderWithRouter('/order?service=virtual-tour-360');
+    expect(await screen.findByText(/مرحله ۱: انتخاب خدمت مورد نیاز/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
+    expect(await screen.findByText(/مرحله ۲: اطلاعات تماس و مشتری/i)).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText(/نام و نام خانوادگی/i), {
+      target: { value: 'سارا کریمی' },
+    });
+    fireEvent.change(screen.getByLabelText(/شماره تماس/i), {
+      target: { value: '09190001122' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
+    expect(await screen.findByText(/مرحله ۳: مشخصات پروژه/i)).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText(/توضیحات پروژه/i), {
+      target: { value: 'نیاز به تور مجازی ۳۶۰ درجه برای ویلای ۴۰۰ متری در شهریار' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
+    expect(await screen.findByText(/مرحله ۴: بودجه تقریبی و زمان‌بندی اجرا/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /مرحله بعد/i }));
+    expect(await screen.findByText(/مرحله ۵: فایل‌های مرجع و تأیید نهایی/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /تأیید و ثبت نهایی سفارش/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/سفارش شما با موفقیت ثبت شد/i)).toBeTruthy();
+      expect(screen.getByText(/HNS-[A-Z0-9]{6}/)).toBeTruthy();
+    });
+  });
+});
