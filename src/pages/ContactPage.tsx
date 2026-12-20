@@ -178,9 +178,9 @@ export function ContactPage() {
         <div className="lg:col-span-7">
           <ServiceOrderForm
             serviceSlug="consultation"
-            serviceTitle="مشاوره و تماس مستقیم با استودیو"
+            serviceTitle="مشاوره و ارسال پیام در واتساپ"
             source="contact_form"
-            heading="ارسال پیام و درخواست مشاوره"
+            heading="ارسال پیام و درخواست مشاوره در واتساپ"
           />
         </div>
       </div>

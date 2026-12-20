@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
-import { buildInquiryMessage } from '../utils/contactLinks';
-import { QuickContactActions } from './QuickContactActions';
+import { MessageCircle } from 'lucide-react';
+import { useStudio } from '../context/studioContextDef';
+import { buildInquiryMessage, getWhatsAppShareUrl } from '../utils/contactLinks';
 
 interface ServiceOrderFormProps {
   serviceSlug?: string;
@@ -14,9 +15,10 @@ interface ServiceOrderFormProps {
 export function ServiceOrderForm({
   serviceTitle,
   isVirtualTour = false,
-  heading = 'ارسال پیام و درخواست مشاوره',
+  heading = 'ارسال پیام و درخواست مشاوره در واتساپ',
   headingAs = 'h2',
 }: ServiceOrderFormProps) {
+  const { settings } = useStudio();
   const HeadingTag = headingAs;
   const formId = useId();
   const [customerName, setCustomerName] = useState('');
@@ -39,6 +41,7 @@ export function ServiceOrderForm({
     sceneCount,
     description,
   });
+  const whatsappHref = getWhatsAppShareUrl(settings.whatsappNumber, liveMessage);
 
   return (
     <section
@@ -50,7 +53,7 @@ export function ServiceOrderForm({
           {heading}
         </HeadingTag>
         <p className="text-sm text-[#99999F] mt-1">
-          موضوع انتخابی: <span className="text-[#C5A46D]">{serviceTitle}</span> — مشخصات زیر را پر کنید و مستقیماً از طریق واتساپ، تلگرام یا تماس با ما در ارتباط باشید.
+          موضوع انتخابی: <span className="text-[#C5A46D]">{serviceTitle}</span> — مشخصات زیر را پر کنید تا پیام و درخواست مشاوره شما مستقیماً در واتساپ ارسال شود.
         </p>
       </div>
 
@@ -197,9 +200,17 @@ export function ServiceOrderForm({
 
       <div className="border-t border-[#29292E] pt-4 space-y-3">
         <p className="text-xs sm:text-sm font-medium text-[#F5F3EF]">
-          انتخاب روش ارسال پیام یا تماس مستقیم:
+          ارسال پیام و درخواست مشاوره از طریق واتساپ:
         </p>
-        <QuickContactActions message={liveMessage} />
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-[#C5A46D] px-6 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] transition-colors"
+        >
+          <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>ارسال پیام و درخواست مشاوره در واتساپ</span>
+        </a>
       </div>
     </section>
   );

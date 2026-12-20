@@ -171,7 +171,7 @@ export function VirtualTourPage() {
           serviceTitle="طراحی و اجرای تور مجازی ۳۶۰ درجه"
           isVirtualTour
           source="virtual_tour_form"
-          heading="ارسال مشخصات فضا در واتساپ، تلگرام یا تماس مستقیم"
+          heading="ارسال پیام و درخواست مشاوره تور ۳۶۰ درجه در واتساپ"
         />
       </section>
     </div>

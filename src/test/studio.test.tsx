@@ -189,13 +189,14 @@ describe('Pages, Direct Contact Flow & Protected Admin Gate', () => {
     const nameInput = await screen.findByLabelText(/نام و نام خانوادگی/i);
     fireEvent.change(nameInput, { target: { value: 'رضا احمدی' } });
 
-    const waLinks = screen.getAllByRole('link', { name: /ارسال در واتساپ/i });
-    const tgLinks = screen.getAllByRole('link', { name: /ارسال در تلگرام/i });
-    const telLinks = screen.getAllByRole('link', { name: /تماس/i });
+    const waBtn = screen.getByRole('link', { name: /ارسال پیام و درخواست مشاوره در واتساپ/i });
+    expect(waBtn.getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
 
-    expect(waLinks[0].getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
-    expect(tgLinks[0].getAttribute('href')).toContain(encodeURIComponent('رضا احمدی'));
-    expect(telLinks.some((l) => l.getAttribute('href') === 'tel:09192627119')).toBe(true);
+    const formSection = waBtn.closest('section');
+    expect(formSection).toBeTruthy();
+    const linksInForm = Array.from(formSection!.querySelectorAll('a'));
+    expect(linksInForm).toHaveLength(1);
+    expect(linksInForm[0].getAttribute('href')).toContain('https://wa.me/989192627119?text=');
   });
 
   it('keeps AdminPanel locked behind auth gate when unauthenticated', async () => {

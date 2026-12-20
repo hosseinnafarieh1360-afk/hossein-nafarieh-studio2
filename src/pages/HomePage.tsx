@@ -598,7 +598,7 @@ export function HomePage() {
                   to="/contact"
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-6 py-2.5 text-xs sm:text-sm font-medium text-[#F5F3EF] hover:border-[#C5A46D]"
                 >
-                  <span>مشاهده آدرس و فرم ارسال پیام</span>
+                  <span>مشاهده آدرس و ارسال پیام در واتساپ</span>
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
