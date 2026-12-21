@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   ArrowLeft,
   Award,
@@ -12,13 +12,46 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ServiceIcon } from '../components/IconResolver';
 import { MediaLightboxDialog, type LightboxPayload } from '../components/MediaLightboxDialog';
-import { QuickContactActions } from '../components/QuickContactActions';
+import { QuickEstimateForm } from '../components/QuickEstimateForm';
 import { Reveal } from '../components/Reveal';
 import { useStudio } from '../context/studioContextDef';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';
+
+const PanoramaViewer = lazy(() =>
+  import('../components/PanoramaViewer').then((m) => ({ default: m.PanoramaViewer })),
+);
+
+const SERVICE_GROUPS = [
+  {
+    id: 'visual-content',
+    title: 'تولید محتوای بصری',
+    englishTitle: 'VISUAL CONTENT PRODUCTION',
+    description:
+      'عکاسی صنعتی، تصویربرداری تبلیغاتی، تدوین حرفه‌ای و تولید محتوای اینستاگرام با استاندارد سینمایی برای معرفی قدرتمند برند و افزایش فروش.',
+    image: 'assets/services/service-filmmaking.webp',
+    slugs: ['photography', 'filmmaking', 'video-editing', 'content-production'],
+  },
+  {
+    id: 'interactive-web',
+    title: 'فناوری‌های تعاملی و وب',
+    englishTitle: 'INTERACTIVE 360° & WEB',
+    description:
+      'طراحی و اجرای تور مجازی ۳۶۰ درجه و طراحی وب‌سایت‌های اختصاصی، سریع و سئوشده برای ایجاد تجربه تعاملی و متمایز.',
+    image: 'assets/services/service-virtual-tour-360.webp',
+    slugs: ['virtual-tour-360', 'web-design'],
+  },
+  {
+    id: 'gaming-design',
+    title: 'خدمات تخصصی گیمینگ',
+    englishTitle: 'GAMING & CREATIVE EDIT',
+    description:
+      'طراحی و تولید محتوای تخصصی حوزه گیمینگ شامل کاور یوتیوب، تامبنیل حرفه‌ای و فتومونتاژ گرافیکی با نرخ کلیک بالا.',
+    image: 'assets/services/service-gaming-design.webp',
+    slugs: ['gaming-design'],
+  },
+];
 
 const WHY_CHOOSE_ITEMS = [
   {
@@ -59,9 +92,9 @@ export function HomePage() {
   const [showShowreel, setShowShowreel] = useState(false);
 
   usePageSeo({
-    title: 'استودیو حسین نفریه | تصویربرداری تبلیغاتی، تور مجازی ۳۶۰ درجه و طراحی وب',
+    title: 'استودیو حسین نفریه | عکاسی صنعتی در شهریار، تور مجازی ۳۶۰ درجه غرب تهران و طراحی وب',
     description:
-      'خلق تصاویری که برند شما را متمایز می‌کند؛ استودیو تخصصی تصویربرداری تبلیغاتی، عکاسی صنعتی، تدوین، تولید محتوای اینستاگرام، طراحی گیمینگ، وب‌سایت و تور مجازی ۳۶۰ درجه.',
+      'استودیو حسین نفریه ارائه‌دهنده عکاسی صنعتی در شهریار، تور مجازی ۳۶۰ درجه غرب تهران و شهریار، تولید محتوا اینستاگرام شهریار، تیزر تبلیغاتی و طراحی وب‌سایت اختصاصی.',
     path: '/',
     image: 'assets/studio/hero-studio-bg.webp',
     schema: [
@@ -73,15 +106,15 @@ export function HomePage() {
         inLanguage: 'fa-IR',
       },
       {
-        '@type': ['Organization', 'ProfessionalService'],
+        '@type': ['LocalBusiness', 'Organization', 'ProfessionalService'],
         name: 'استودیو حسین نفریه',
         alternateName: 'HOSSEIN NAFARIEH STUDIO',
         url: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/',
         logo: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/assets/hossein-logo.png',
         image: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/assets/studio/hero-studio-bg.webp',
-        telephone: '+989192627119',
+        telephone: '09192627119',
         founder: { '@type': 'Person', name: 'حسین نفریه' },
-        areaServed: ['تهران', 'شهریار', 'ایران'],
+        areaServed: ['شهریار', 'غرب تهران', 'تهران', 'ایران'],
         sameAs: [
           'https://instagram.com/hossein_nafarieh_studio',
           'https://t.me/HOSSEIN_NAFARIEH',
@@ -89,7 +122,7 @@ export function HomePage() {
         ],
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس',
+          streetAddress: 'تهران، شهریار، بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس',
           addressLocality: 'شهریار',
           addressRegion: 'تهران',
           addressCountry: 'IR',
@@ -148,28 +181,28 @@ export function HomePage() {
                 </span>
               </div>
 
-              <h1 className="text-3xl font-extrabold leading-[1.35] text-[#F5F3EF] sm:text-5xl lg:text-[3.25rem]">
-                خلق تصاویری که برند شما را متمایز می‌کند
+              <h1 className="text-3xl font-extrabold leading-[1.35] text-[#F5F3EF] sm:text-5xl lg:text-[3.1rem]">
+                تصاویری که فروش شما را متحول می‌کنند؛ روایت حرفه‌ای برند در قاب تصویر
               </h1>
 
               <p className="max-w-2xl text-base leading-8 text-[#99999F] sm:text-lg">
-                استودیو تخصصی تصویربرداری، تدوین، تولید محتوای اینستاگرام، عکاسی صنعتی، ادیت گیمینگ، طراحی وب‌سایت و تورهای مجازی ۳۶۰ درجه؛ با مدیریت حسین نفریه و بیش از دو دهه تجربه حرفه‌ای.
+                از عکاسی صنعتی و ساخت تیزرهای تبلیغاتی تا طراحی تورهای مجازی ۳۶۰ درجه و وب‌سایت‌های مدرن؛ در استودیو حسین نفریه، تمام ابزارهای بصری و دیجیتال برای متمایز کردن کسب‌وکار شما در یک‌جا جمع شده است.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <Link
-                  to="/portfolio"
+                <a
+                  href="#quick-estimate"
                   className="inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-[#C5A46D] px-6 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] transition-colors"
                 >
-                  <span>مشاهده نمونه‌کارها</span>
+                  <span>دریافت مشاوره رایگان</span>
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/contact"
+                </a>
+                <a
+                  href="#selected-portfolio"
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C5A46D]/50 bg-[#151519]/80 px-6 py-3 text-sm font-medium text-[#F5F3EF] hover:border-[#C5A46D] hover:bg-[#1D1D22] transition-colors"
                 >
-                  <span>تماس و مشاوره مستقیم</span>
-                </Link>
+                  <span>تماشای نمونه‌کارها</span>
+                </a>
               </div>
 
               <p className="font-latin text-xs tracking-[0.18em] text-[#A9824D] pt-2" dir="ltr">
@@ -305,71 +338,74 @@ export function HomePage() {
               <div className="space-y-2 max-w-2xl">
                 <p className="text-xs font-medium text-[#C5A46D]">خدمات تخصصی استودیو</p>
                 <h2 className="text-2xl font-bold text-[#F5F3EF] sm:text-4xl">
-                  هفت حوزه تخصصی برای ساخت هویت بصری متمایز
+                  سه دسته‌بندی منظم برای رشد بصری و دیجیتال برند شما
                 </h2>
               </div>
               <Link
                 to="/services"
                 className="inline-flex items-center gap-2 text-sm font-medium text-[#C5A46D] hover:underline shrink-0"
               >
-                <span>مشاهده همه خدمات</span>
+                <span>مشاهده جزئیات همه خدمات</span>
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((srv, idx) => (
-              <Reveal key={srv.id} delay={idx * 0.04} className={idx === 6 ? 'md:col-span-2 lg:col-span-3' : ''}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#29292E] bg-[#151519] hover:border-[#C5A46D]/60 transition-colors">
-                  <div className="relative h-44 overflow-hidden bg-[#0B0B0D]">
-                    <img
-                      src={resolveAssetPath(srv.coverImage)}
-                      alt={srv.title}
-                      loading="lazy"
-                  decoding="async"
-                      className="h-full w-full object-cover opacity-65 transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-[#151519]/30 to-transparent" />
-                    <div className="absolute bottom-3 right-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[#C5A46D]/40 bg-[#0B0B0D]/90 text-[#C5A46D]">
-                      <ServiceIcon name={srv.iconName} className="w-5 h-5" />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {SERVICE_GROUPS.map((group, idx) => {
+              const groupServices = group.slugs
+                .map((s) => services.find((srv) => srv.slug === s))
+                .filter((s): s is NonNullable<typeof s> => Boolean(s));
+              return (
+                <Reveal key={group.id} delay={idx * 0.05}>
+                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#29292E] bg-[#151519] hover:border-[#C5A46D]/60 transition-colors">
+                    <div className="relative h-48 overflow-hidden bg-[#0B0B0D]">
+                      <img
+                        src={resolveAssetPath(group.image)}
+                        alt={`${group.title} — استودیو حسین نفریه`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover opacity-75 transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-[#151519]/30 to-transparent" />
+                      <span className="absolute bottom-3 right-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#C5A46D]/50 bg-[#0B0B0D]/90 text-sm font-bold text-[#C5A46D]">
+                        {idx + 1}
+                      </span>
                     </div>
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <p className="font-latin text-[11px] text-[#99999F]" dir="ltr">
-                        {srv.englishTitle}
-                      </p>
-                      <h3 className="mt-1 text-lg font-bold text-[#F5F3EF] group-hover:text-[#C5A46D] transition-colors">
-                        {srv.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-7 text-[#99999F]">{srv.shortDesc}</p>
+                    <div className="flex flex-1 flex-col justify-between p-6 space-y-5">
+                      <div className="space-y-2">
+                        <p className="font-latin text-[11px] text-[#99999F]" dir="ltr">
+                          {group.englishTitle}
+                        </p>
+                        <h3 className="text-xl font-bold text-[#F5F3EF] group-hover:text-[#C5A46D] transition-colors">
+                          {group.title}
+                        </h3>
+                        <p className="text-sm leading-7 text-[#99999F]">{group.description}</p>
+                      </div>
+                      <ul className="space-y-2 border-t border-[#29292E] pt-4">
+                        {groupServices.map((srv) => (
+                          <li key={srv.id}>
+                            <Link
+                              to={`/services/${srv.slug}`}
+                              className="flex items-center justify-between rounded-lg border border-[#29292E]/80 bg-[#0B0B0D]/70 px-3.5 py-2 text-xs sm:text-sm text-[#F5F3EF] hover:border-[#C5A46D]/60 hover:text-[#C5A46D] transition-colors"
+                            >
+                              <span>{srv.title}</span>
+                              <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <div className="mt-5 pt-4 border-t border-[#29292E] flex items-center justify-between">
-                      <Link
-                        to={`/services/${srv.slug}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C5A46D] hover:text-[#A9824D]"
-                      >
-                        <span>جزئیات خدمت</span>
-                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                      </Link>
-                      <Link
-                        to="/contact"
-                        className="text-xs text-[#99999F] hover:text-[#F5F3EF]"
-                      >
-                        مشاوره و تماس
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* 5. SELECTED PORTFOLIO */}
-      <section className="border-b border-[#29292E] bg-[#0B0B0D] py-16 sm:py-24">
+      <section id="selected-portfolio" className="scroll-mt-20 border-b border-[#29292E] bg-[#0B0B0D] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-12">
@@ -506,18 +542,30 @@ export function HomePage() {
                   </div>
                 </div>
 
-                <div className="relative min-h-[280px] lg:col-span-6 overflow-hidden">
-                  <img
-                    src={resolveAssetPath(primaryTour?.coverImage || 'assets/360/scene-1.jpg')}
-                    alt="پیش‌نمایش تصویر پانورامای ۳۶۰ درجه واقعی"
-                    loading="lazy"
-                  decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0D] via-transparent to-transparent hidden lg:block" />
-                  <div className="absolute bottom-4 left-4 rounded-xl border border-[#29292E] bg-[#0B0B0D]/85 px-4 py-2 text-xs text-[#F5F3EF] backdrop-blur-md">
-                    پانورامای واقعی {primaryTour?.scenes.length || 5} صحنه‌ای Equirectangular
-                  </div>
+                <div className="relative min-h-[320px] lg:col-span-6 overflow-hidden bg-[#0B0B0D]">
+                  {primaryTour ? (
+                    <Suspense
+                      fallback={
+                        <img
+                          src={resolveAssetPath(primaryTour.coverImage || 'assets/360/scene-1.jpg')}
+                          alt="پیش‌نمایش تعاملی تور مجازی ۳۶۰ درجه استودیو حسین نفریه"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                      }
+                    >
+                      <PanoramaViewer tour={primaryTour} />
+                    </Suspense>
+                  ) : (
+                    <img
+                      src={resolveAssetPath('assets/360/scene-1.jpg')}
+                      alt="پیش‌نمایش تصویر پانورامای ۳۶۰ درجه واقعی"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                 </div>
               </div>
             </div>
@@ -617,34 +665,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. CTA SECTION */}
-      <section className="bg-[#0B0B0D] py-16 sm:py-24">
+      {/* 9. QUICK ESTIMATE & CONSULTATION FORM */}
+      <section id="quick-estimate" className="scroll-mt-20 bg-[#0B0B0D] py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="rounded-3xl border border-[#C5A46D]/40 bg-gradient-to-br from-[#151519] to-[#1D1D22] p-8 text-center sm:p-14 space-y-6">
-              <p className="font-latin text-xs tracking-[0.16em] text-[#C5A46D]" dir="ltr">
-                START YOUR NEXT PROJECT
-              </p>
-              <h2 className="text-2xl font-extrabold text-[#F5F3EF] sm:text-4xl">
-                آماده خلق هویت بصری متمایز برای برند شما هستیم
-              </h2>
-              <p className="mx-auto max-w-2xl text-sm sm:text-base leading-8 text-[#99999F]">
-                برای دریافت مشاوره تخصصی، استعلام هزینه و هماهنگی اجرای پروژه، مستقیماً تماس بگیرید یا در واتساپ و تلگرام پیام ارسال کنید.
-              </p>
-              <QuickContactActions
-                message="سلام استودیو حسین نفریه، برای مشاوره و هماهنگی پروژه تماس می‌گیرم."
-                className="justify-center pt-1"
-              />
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-                <Link
-                  to="/contact"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-6 py-2.5 text-xs sm:text-sm font-medium text-[#F5F3EF] hover:border-[#C5A46D]"
-                >
-                  <span>مشاهده آدرس و ارسال پیام در واتساپ</span>
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+            <QuickEstimateForm />
           </Reveal>
         </div>
       </section>

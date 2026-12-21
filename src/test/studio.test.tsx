@@ -127,18 +127,21 @@ describe('Validation, Security & Anti-Spam Rules', () => {
 });
 
 describe('Pages, Direct Contact Flow & Protected Admin Gate', () => {
-  it('renders HomePage hero, direct WhatsApp/Telegram/Call CTAs, and virtual tour preview', async () => {
+  it('renders HomePage hero, 3 service categories, virtual tour preview, and quick WhatsApp estimate form', async () => {
     renderWithRouter('/');
     expect(
       await screen.findByRole('heading', {
-        name: /خلق تصاویری که برند شما را متمایز می‌کند/i,
+        name: /تصاویری که فروش شما را متحول می‌کنند/i,
       }),
     ).toBeTruthy();
     expect(screen.getByText(/فضا را از نزدیک تجربه کنید/i)).toBeTruthy();
-    expect(screen.getByRole('link', { name: /ارسال در واتساپ/i })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /ارسال در تلگرام/i })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /تماس.*09192627119/i }).getAttribute('href')).toBe(
-      'tel:09192627119',
+    expect(screen.getByRole('heading', { name: 'تولید محتوای بصری' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'فناوری‌های تعاملی و وب' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'خدمات تخصصی گیمینگ' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /دریافت مشاوره رایگان/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /تماشای نمونه‌کارها/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /ارسال درخواست در واتساپ/i }).getAttribute('href')).toContain(
+      'https://wa.me/989192627119?text=',
     );
     expect(screen.queryByText(/ثبت سفارش/i)).toBeNull();
   });

@@ -305,9 +305,9 @@ function buildFallbackBody(item) {
 // 1. Pre-render home (dist/index.html) with rich WebSite + Organization JSON-LD and semantic fallback body
 const homeItem = {
   route: '',
-  title: 'استودیو حسین نفریه | تصویربرداری تبلیغاتی، تور مجازی ۳۶۰ درجه و طراحی وب',
+  title: 'استودیو حسین نفریه | عکاسی صنعتی در شهریار، تور مجازی ۳۶۰ درجه غرب تهران و طراحی وب',
   description:
-    'خلق تصاویری که برند شما را متمایز می‌کند؛ استودیو تخصصی تصویربرداری تبلیغاتی، عکاسی صنعتی، تدوین، تولید محتوای اینستاگرام، طراحی گیمینگ، وب‌سایت و تور مجازی ۳۶۰ درجه.',
+    'استودیو حسین نفریه ارائه‌دهنده عکاسی صنعتی در شهریار، تور مجازی ۳۶۰ درجه غرب تهران و شهریار، تولید محتوا اینستاگرام شهریار، تیزر تبلیغاتی و طراحی وب‌سایت اختصاصی.',
 };
 const homeSchema = {
   '@context': 'https://schema.org',
@@ -320,14 +320,15 @@ const homeSchema = {
       inLanguage: 'fa-IR',
     },
     {
-      '@type': ['Organization', 'ProfessionalService'],
+      '@type': ['LocalBusiness', 'Organization', 'ProfessionalService'],
       name: 'استودیو حسین نفریه',
       alternateName: 'HOSSEIN NAFARIEH STUDIO',
       url: `${siteUrl}/`,
       logo: `${siteUrl}/assets/hossein-logo.png`,
       image: `${siteUrl}/assets/studio/hero-studio-bg.webp`,
-      telephone: '+989192627119',
+      telephone: '09192627119',
       founder: { '@type': 'Person', name: 'حسین نفریه' },
+      areaServed: ['شهریار', 'غرب تهران', 'تهران', 'ایران'],
       sameAs: [
         'https://instagram.com/hossein_nafarieh_studio',
         'https://t.me/HOSSEIN_NAFARIEH',
@@ -335,7 +336,7 @@ const homeSchema = {
       ],
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس',
+        streetAddress: 'تهران، شهریار، بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس',
         addressLocality: 'شهریار',
         addressRegion: 'تهران',
         addressCountry: 'IR',
