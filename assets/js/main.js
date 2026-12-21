@@ -1,4 +1,4 @@
-/* HOSSEIN NAFARIEH STUDIO — Pure Vanilla JS (zero dependencies, works via file:// and GitHub Pages) */
+﻿/* HOSSEIN NAFARIEH STUDIO — Pure Vanilla JS (zero dependencies, works via file:// and GitHub Pages) */
 (function () {
   'use strict';
 
@@ -292,4 +292,53 @@
       });
     });
   });
+
+  // 10. Consultation Modal Popup (open from any [data-open-consult], close via X / backdrop / ESC)
+  (function () {
+    var modal = document.getElementById('hns-consult-modal');
+    if (!modal) return;
+    var closeBtn = modal.querySelector('[data-consult-close]');
+
+    function openConsultModal(serviceLabel) {
+      if (serviceLabel) {
+        var checkboxes = modal.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(function (cb) {
+          cb.checked = cb.value === serviceLabel;
+          cb.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      }
+      if (typeof modal.showModal === 'function') {
+        if (!modal.open) modal.showModal();
+      } else {
+        modal.setAttribute('open', '');
+      }
+    }
+
+    function closeConsultModal() {
+      if (typeof modal.close === 'function' && modal.open) {
+        modal.close();
+      } else {
+        modal.removeAttribute('open');
+      }
+    }
+
+    document.querySelectorAll('[data-open-consult]').forEach(function (trigger) {
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        openConsultModal(trigger.getAttribute('data-consult-service') || '');
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeConsultModal);
+    }
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeConsultModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.open) closeConsultModal();
+    });
+  })();
 })();
