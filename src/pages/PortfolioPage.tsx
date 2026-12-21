@@ -3,29 +3,38 @@ import { ArrowLeft, Compass, ExternalLink, Play, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { MediaLightboxDialog, type LightboxPayload } from '../components/MediaLightboxDialog';
-import { PORTFOLIO_CATEGORIES } from '../data/seedData';
 import { useStudio } from '../context/studioContextDef';
 import type { PortfolioCategorySlug } from '../types/studio';
 import { resolveAssetPath } from '../utils/assetPath';
 import { usePageSeo } from '../utils/seo';
 
+const VISIBLE_PORTFOLIO_TABS: Array<{ slug: Exclude<PortfolioCategorySlug, 'all'>; label: string }> = [
+  { slug: 'video-reels', label: 'ویدئو و ریلز' },
+  { slug: 'web-design', label: 'طراحی وب‌سایت' },
+  { slug: 'virtual-tour-360', label: 'تور مجازی ۳۶۰ درجه' },
+];
+
 export function PortfolioPage() {
   const { portfolio } = useStudio();
-  const [selectedCat, setSelectedCat] = useState<PortfolioCategorySlug>('all');
+  const [selectedCat, setSelectedCat] = useState<Exclude<PortfolioCategorySlug, 'all'>>('video-reels');
   const [searchQuery, setSearchQuery] = useState('');
   const [lightbox, setLightbox] = useState<LightboxPayload | null>(null);
 
   usePageSeo({
     title: 'نمونه‌کارها | استودیو حسین نفریه',
     description:
-      'آرشیو پروژه‌های تصویربرداری تبلیغاتی، عکاسی صنعتی، ریلز اینستاگرام، تدوین، طراحی گیمینگ، طراحی وب‌سایت و تور مجازی ۳۶۰ درجه در استودیو حسین نفریه.',
+      'آرشیو نمونه‌کارهای ویدئو و ریلز، طراحی وب‌سایت و تور مجازی ۳۶۰ درجه در استودیو حسین نفریه.',
     path: '/portfolio',
   });
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return portfolio.filter((item) => {
-      const catOk = selectedCat === 'all' || item.categorySlug === selectedCat;
+      const catOk =
+        selectedCat === 'video-reels'
+          ? item.categorySlug === 'video-reels' ||
+            (item.categorySlug === 'editing-grading' && Boolean(item.videoEmbedUrl))
+          : item.categorySlug === selectedCat;
       if (!catOk) return false;
       if (!q) return true;
       return (
@@ -79,7 +88,7 @@ export function PortfolioPage() {
         aria-label="فیلتر دسته‌بندی نمونه‌کارها"
         className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2 snap-x"
       >
-        {PORTFOLIO_CATEGORIES.map((cat) => {
+        {VISIBLE_PORTFOLIO_TABS.map((cat) => {
           const isSelected = selectedCat === cat.slug;
           return (
             <button
@@ -107,12 +116,12 @@ export function PortfolioPage() {
           <button
             type="button"
             onClick={() => {
-              setSelectedCat('all');
+              setSelectedCat('video-reels');
               setSearchQuery('');
             }}
             className="rounded-lg border border-[#C5A46D]/50 px-4 py-2 text-xs text-[#C5A46D]"
           >
-            نمایش همه پروژه‌ها
+            نمایش ویدئوها
           </button>
         </div>
       ) : (
