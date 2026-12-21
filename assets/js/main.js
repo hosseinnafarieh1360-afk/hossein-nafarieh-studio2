@@ -162,38 +162,82 @@
     });
   });
 
-  // 6. Quick Estimate Form (HomePage -> WhatsApp)
+  // 6. Consultation Modal Form (dropdown service + required 11-digit phone -> WhatsApp)
+  function normalizeDigits(str) {
+    return (str || '')
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 1776); })
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 1632); })
+      .replace(/[^\d+]/g, '');
+  }
+
+  function normalizePhone(raw) {
+    var s = normalizeDigits(raw);
+    if (s.indexOf('+98') === 0) s = '0' + s.slice(3);
+    else if (s.indexOf('0098') === 0) s = '0' + s.slice(4);
+    else if (s.indexOf('98') === 0 && s.length === 12) s = '0' + s.slice(2);
+    return s;
+  }
+
+  function isValidIranMobile(raw) {
+    var p = normalizePhone(raw);
+    return /^09\d{9}$/.test(p);
+  }
+
   var estimateForm = document.querySelector('[data-quick-estimate]');
   if (estimateForm) {
-    var checkboxes = estimateForm.querySelectorAll('input[type="checkbox"]');
+    var estService = estimateForm.querySelector('[data-est-service]');
     var estName = estimateForm.querySelector('[data-est-name]');
+    var estPhone = estimateForm.querySelector('[data-est-phone]');
     var estNotes = estimateForm.querySelector('[data-est-notes]');
+    var estError = estimateForm.querySelector('[data-est-error]');
     var estSubmit = estimateForm.querySelector('[data-est-whatsapp]');
 
-    function updateEstimateLink() {
-      var selected = [];
-      checkboxes.forEach(function (cb) {
-        var label = cb.closest('label');
-        if (label) label.classList.toggle('hns-svc-chip-active', cb.checked);
-        var box = label ? label.querySelector('.hns-chip-box') : null;
-        if (box) box.textContent = cb.checked ? '✓' : '';
-        if (cb.checked) selected.push(cb.value);
-      });
+    function updateEstimateLink(showError) {
+      var serviceVal = estService ? estService.value : 'مشاوره عمومی';
+      var phoneRaw = estPhone ? estPhone.value : '';
+      var phoneOk = isValidIranMobile(phoneRaw);
+      var cleanPhone = normalizePhone(phoneRaw);
+
+      if (estSubmit) {
+        estSubmit.classList.toggle('hns-btn-disabled', !phoneOk);
+        estSubmit.setAttribute('aria-disabled', phoneOk ? 'false' : 'true');
+      }
+      if (estPhone) {
+        estPhone.classList.toggle('hns-input-invalid', Boolean(showError && !phoneOk));
+      }
+      if (estError) {
+        estError.classList.toggle('hns-hidden', !(showError && !phoneOk));
+      }
+
       var lines = [
-        'سلام استودیو حسین نفریه، درخواست برآورد هزینه و مشاوره سریع دارم:',
-        selected.length > 0 ? 'خدمات موردنظر: ' + selected.join('، ') : 'خدمت موردنظر: مشاوره عمومی',
+        'سلام استودیو حسین نفریه، درخواست مشاوره رایگان دارم:',
+        'خدمت موردنظر: ' + serviceVal,
       ];
-      if (estName && estName.value.trim()) lines.push('نام: ' + estName.value.trim());
+      if (estName && estName.value.trim()) lines.push('نام و نام خانوادگی: ' + estName.value.trim());
+      if (phoneOk) lines.push('شماره تماس: ' + cleanPhone);
       if (estNotes && estNotes.value.trim()) lines.push('توضیحات: ' + estNotes.value.trim());
       if (estSubmit) estSubmit.setAttribute('href', buildWaUrl(lines.join('\n')));
+      return phoneOk;
     }
 
-    checkboxes.forEach(function (cb) {
-      cb.addEventListener('change', updateEstimateLink);
-    });
-    if (estName) estName.addEventListener('input', updateEstimateLink);
-    if (estNotes) estNotes.addEventListener('input', updateEstimateLink);
-    updateEstimateLink();
+    if (estService) estService.addEventListener('change', function () { updateEstimateLink(false); });
+    if (estName) estName.addEventListener('input', function () { updateEstimateLink(false); });
+    if (estNotes) estNotes.addEventListener('input', function () { updateEstimateLink(false); });
+    if (estPhone) {
+      estPhone.addEventListener('input', function () {
+        var ok = updateEstimateLink(false);
+        if (ok && estError) estError.classList.add('hns-hidden');
+      });
+    }
+    if (estSubmit) {
+      estSubmit.addEventListener('click', function (e) {
+        if (!updateEstimateLink(true)) {
+          e.preventDefault();
+          if (estPhone) estPhone.focus();
+        }
+      });
+    }
+    updateEstimateLink(false);
   }
 
   // 7. WhatsApp-only Consultation Form (contact.html & virtual-tour.html)
@@ -301,11 +345,11 @@
 
     function openConsultModal(serviceLabel) {
       if (serviceLabel) {
-        var checkboxes = modal.querySelectorAll('input[type="checkbox"]');
-        checkboxes.forEach(function (cb) {
-          cb.checked = cb.value === serviceLabel;
-          cb.dispatchEvent(new Event('change', { bubbles: true }));
-        });
+        var sel = modal.querySelector('[data-est-service]');
+        if (sel) {
+          sel.value = serviceLabel;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
       }
       if (typeof modal.showModal === 'function') {
         if (!modal.open) modal.showModal();

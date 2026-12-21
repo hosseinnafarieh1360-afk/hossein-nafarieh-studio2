@@ -124,34 +124,51 @@
   </div>
 </div>
 <dialog id="hns-lightbox" aria-label="پیش‌نمایش"></dialog>
-<dialog id="hns-consult-modal" aria-label="فرم برآورد هزینه و درخواست مشاوره رایگان" class="hns-consult-modal rounded-3xl border border-[#C5A46D]/45 bg-gradient-to-br from-[#151519] to-[#1D1D22] p-0 text-[#F5F3EF] shadow-2xl">
-  <button type="button" data-consult-close aria-label="بستن پنجره درخواست مشاوره" title="بستن" class="absolute top-4 left-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#29292E] bg-[#0B0B0D]/90 text-lg text-[#F5F3EF] hover:border-[#C5A46D] hover:text-[#C5A46D] transition-colors">×</button>
-  <div data-quick-estimate class="relative p-6 sm:p-8 space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <p class="font-latin text-xs tracking-[0.16em] text-[#C5A46D]" dir="ltr">QUICK ESTIMATE &amp; CONSULTATION</p>
-        <h2 class="text-2xl font-extrabold text-[#F5F3EF] sm:text-4xl">فرم برآورد هزینه و درخواست مشاوره رایگان</h2>
-        <p class="text-sm sm:text-base leading-7 text-[#99999F]">خدمت‌های موردنظرتان را انتخاب کنید تا متن آماده درخواست شما مستقیماً در واتساپ ارسال شود.</p>
+<dialog id="hns-consult-modal" aria-label="درخواست مشاوره رایگان" class="hns-consult-modal">
+  <button type="button" data-consult-close aria-label="بستن پنجره" title="بستن" class="hns-modal-close">×</button>
+  <div data-quick-estimate class="hns-modal-body">
+    <div class="hns-modal-head">
+      <p class="font-latin text-[11px] tracking-[0.16em] text-[#C5A46D]" dir="ltr">FREE CONSULTATION</p>
+      <h2 class="hns-modal-title">درخواست مشاوره رایگان</h2>
+      <p class="hns-modal-sub">اطلاعات زیر را وارد کنید تا درخواست شما مستقیم در واتساپ ارسال شود.</p>
+    </div>
+
+    <div class="hns-form-grid">
+      <div class="hns-field hns-field-full">
+        <label for="est-service" class="hns-label">انتخاب خدمت موردنظر</label>
+        <select id="est-service" data-est-service class="hns-input hns-select">
+          <option value="تیزر تبلیغاتی">تیزر تبلیغاتی</option>
+          <option value="عکاسی صنعتی">عکاسی صنعتی</option>
+          <option value="تدوین و اصلاح رنگ">تدوین و اصلاح رنگ</option>
+          <option value="تولید محتوای اینستاگرام">تولید محتوای اینستاگرام</option>
+          <option value="تور مجازی ۳۶۰ درجه">تور مجازی ۳۶۰ درجه</option>
+          <option value="طراحی سایت">طراحی سایت</option>
+          <option value="خدمات تخصصی گیمینگ">خدمات تخصصی گیمینگ</option>
+        </select>
       </div>
-      <fieldset class="space-y-3">
-        <legend class="text-sm font-semibold text-[#F5F3EF]">انتخاب خدمات موردنظر:</legend>
-        <div class="flex flex-wrap gap-2.5">
-          <label class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#99999F] "><input type="checkbox" value="عکاسی صنعتی"  class="sr-only" /><span class="hns-chip-box flex h-4 w-4 items-center justify-center rounded border border-[#29292E] bg-[#151519] text-[10px]"></span><span>عکاسی صنعتی</span></label><label class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#99999F] hns-svc-chip-active"><input type="checkbox" value="تیزر تبلیغاتی" checked class="sr-only" /><span class="hns-chip-box flex h-4 w-4 items-center justify-center rounded border border-[#29292E] bg-[#151519] text-[10px]">✓</span><span>تیزر تبلیغاتی</span></label><label class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#99999F] "><input type="checkbox" value="تدوین و اصلاح رنگ"  class="sr-only" /><span class="hns-chip-box flex h-4 w-4 items-center justify-center rounded border border-[#29292E] bg-[#151519] text-[10px]"></span><span>تدوین و اصلاح رنگ</span></label><label class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#99999F] "><input type="checkbox" value="تولید محتوای اینستاگرام"  class="sr-only" /><span class="hns-chip-box flex h-4 w-4 items-center justify-center rounded border border-[#29292E] bg-[#151519] text-[10px]"></span><span>تولید محتوای اینستاگرام</span></label><label class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#99999F] "><input type="checkbox" value="تور مجازی ۳۶۰ درجه"  class="sr-only" /><span class="hns-chip-box flex h-4 w-4 items-center justify-center rounded border border-[#29292E] bg-[#151519] text-[10px]"></span><span>تور مجازی ۳۶۰ درجه</span></label><label class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#99999F] "><input type="checkbox" value="طراحی سایت"  class="sr-only" /><span class="hns-chip-box flex h-4 w-4 items-center justify-center rounded border border-[#29292E] bg-[#151519] text-[10px]"></span><span>طراحی سایت</span></label><label class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#99999F] "><input type="checkbox" value="خدمات تخصصی گیمینگ"  class="sr-only" /><span class="hns-chip-box flex h-4 w-4 items-center justify-center rounded border border-[#29292E] bg-[#151519] text-[10px]"></span><span>خدمات تخصصی گیمینگ</span></label>
-        </div>
-      </fieldset>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="flex flex-col gap-1.5">
-          <label for="est-name" class="text-sm font-medium text-[#F5F3EF]">نام و نام خانوادگی</label>
-          <input id="est-name" data-est-name type="text" placeholder="مثال: علی محمدی" class="min-h-12 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 text-sm sm:text-base text-[#F5F3EF] focus:border-[#C5A46D] focus:outline-none" />
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <label for="est-notes" class="text-sm font-medium text-[#F5F3EF]">توضیحات کوتاه پروژه</label>
-          <input id="est-notes" data-est-notes type="text" placeholder="مثال: عکاسی صنعتی ۵۰ محصول در شهریار..." class="min-h-12 rounded-xl border border-[#29292E] bg-[#0B0B0D] px-3.5 text-sm sm:text-base text-[#F5F3EF] focus:border-[#C5A46D] focus:outline-none" />
-        </div>
+
+      <div class="hns-field">
+        <label for="est-name" class="hns-label">نام و نام خانوادگی</label>
+        <input id="est-name" data-est-name type="text" autocomplete="name" placeholder="مثال: علی محمدی" class="hns-input" />
       </div>
-      <div class="flex justify-center pt-1">
-        <a data-est-whatsapp href="https://wa.me/989192627119" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#C5A46D] px-8 py-3 text-sm font-semibold text-[#0B0B0D] hover:bg-[#A9824D] transition-colors">ارسال درخواست در واتساپ</a>
+
+      <div class="hns-field">
+        <label for="est-phone" class="hns-label">شماره تماس <span class="hns-req">*</span></label>
+        <input id="est-phone" data-est-phone type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="14" placeholder="09123456789" required class="hns-input" />
+      </div>
+
+      <div class="hns-field hns-field-full">
+        <label for="est-notes" class="hns-label">توضیحات کوتاه پروژه</label>
+        <textarea id="est-notes" data-est-notes rows="3" placeholder="مثال: عکاسی صنعتی ۵۰ محصول در شهریار..." class="hns-input hns-textarea"></textarea>
       </div>
     </div>
+
+    <p data-est-error class="hns-error hns-hidden" role="alert">لطفاً شماره تماس معتبر ۱۱ رقمی (شروع با 09) وارد کنید.</p>
+
+    <div class="hns-modal-actions">
+      <a data-est-whatsapp href="https://wa.me/989192627119" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="hns-submit-btn hns-btn-disabled">ارسال درخواست در واتساپ</a>
+    </div>
+  </div>
 </dialog>
 
 <script src="assets/js/main.js" defer></script>
