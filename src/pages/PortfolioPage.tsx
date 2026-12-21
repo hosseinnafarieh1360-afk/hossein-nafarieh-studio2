@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Compass, ExternalLink, Play, Search } from 'lucide-react';
+import { ArrowLeft, Compass, ExternalLink, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { MediaLightboxDialog, type LightboxPayload } from '../components/MediaLightboxDialog';
@@ -17,7 +17,6 @@ const VISIBLE_PORTFOLIO_TABS: Array<{ slug: Exclude<PortfolioCategorySlug, 'all'
 export function PortfolioPage() {
   const { portfolio } = useStudio();
   const [selectedCat, setSelectedCat] = useState<Exclude<PortfolioCategorySlug, 'all'>>('video-reels');
-  const [searchQuery, setSearchQuery] = useState('');
   const [lightbox, setLightbox] = useState<LightboxPayload | null>(null);
 
   usePageSeo({
@@ -28,58 +27,26 @@ export function PortfolioPage() {
   });
 
   const filtered = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return portfolio.filter((item) => {
-      const catOk =
-        selectedCat === 'video-reels'
-          ? item.categorySlug === 'video-reels' ||
-            (item.categorySlug === 'editing-grading' && Boolean(item.videoEmbedUrl))
-          : item.categorySlug === selectedCat;
-      if (!catOk) return false;
-      if (!q) return true;
-      return (
-        item.title.toLowerCase().includes(q) ||
-        item.subtitle.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
-        item.categoryLabel.toLowerCase().includes(q)
-      );
-    });
-  }, [portfolio, selectedCat, searchQuery]);
+    return portfolio.filter((item) =>
+      selectedCat === 'video-reels'
+        ? item.categorySlug === 'video-reels' ||
+          (item.categorySlug === 'editing-grading' && Boolean(item.videoEmbedUrl))
+        : item.categorySlug === selectedCat,
+    );
+  }, [portfolio, selectedCat]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
       <Breadcrumbs items={[{ label: 'نمونه‌کارها' }]} />
 
-      <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-medium text-[#C5A46D]">گالری پروژه‌ها</p>
-          <h1 className="text-3xl font-extrabold text-[#F5F3EF] sm:text-4xl">
-            نمونه‌کارهای استودیو حسین نفریه
-          </h1>
-          <p className="text-sm sm:text-base leading-8 text-[#99999F]">
-            مجموعه آثار واقعی استودیو در کنار نمونه‌های آزمایشی (Demo) برای بررسی ساختار نمایش هر دسته.
-          </p>
-        </div>
-
-        <div role="search" className="w-full lg:w-80">
-          <label htmlFor="portfolio-search" className="visually-hidden">
-            جستجو در نمونه‌کارها
-          </label>
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#99999F]"
-              aria-hidden="true"
-            />
-            <input
-              id="portfolio-search"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="جستجوی پروژه، موضوع یا دسته..."
-              className="min-h-12 w-full rounded-xl border border-[#29292E] bg-[#151519] pr-10 pl-4 text-sm text-[#F5F3EF] focus:border-[#C5A46D] focus:outline-none"
-            />
-          </div>
-        </div>
+      <header className="max-w-2xl space-y-3">
+        <p className="text-xs font-medium text-[#C5A46D]">گالری پروژه‌ها</p>
+        <h1 className="text-3xl font-extrabold text-[#F5F3EF] sm:text-4xl">
+          نمونه‌کارهای استودیو حسین نفریه
+        </h1>
+        <p className="text-sm sm:text-base leading-8 text-[#99999F]">
+          مجموعه آثار واقعی استودیو در کنار نمونه‌های آزمایشی (Demo) برای بررسی ساختار نمایش هر دسته.
+        </p>
       </header>
 
       {/* Accessible Category Filter Tabs */}
@@ -117,7 +84,6 @@ export function PortfolioPage() {
             type="button"
             onClick={() => {
               setSelectedCat('video-reels');
-              setSearchQuery('');
             }}
             className="rounded-lg border border-[#C5A46D]/50 px-4 py-2 text-xs text-[#C5A46D]"
           >
