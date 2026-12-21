@@ -181,3 +181,8 @@ dialog.hns-consult-modal:not([open]) {
 .hns-input-invalid {
   border-color: #ef4444 !important;
 }
+
+.hns-ico { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.hns-submit-btn { gap: 8px; }
+[data-open-consult] { gap: 8px; }
+[data-copy-phone] { gap: 6px; }
