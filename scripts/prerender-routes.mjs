@@ -90,11 +90,6 @@ const ROUTES = [
     description: 'نمونه واقعی تور مجازی ۳۶۰ درجه ۵ صحنه‌ای باغ‌ویلا.',
   },
   {
-    route: 'portfolio/instagram-reels-collection',
-    title: 'کلکسیون ریلزهای تخصصی اینستاگرام | استودیو حسین نفریه',
-    description: 'نمونه‌کارهای تولید محتوای عمودی و ریلز اینستاگرام.',
-  },
-  {
     route: 'portfolio/website-dr-amir-zargar',
     title: 'وب‌سایت تخصصی دکتر امیر زرگر | استودیو حسین نفریه',
     description: 'نمونه‌کار طراحی وب‌سایت پزشکی دکتر امیر زرگر.',
@@ -133,41 +128,6 @@ const ROUTES = [
     route: 'portfolio/motocross-track-action-teaser',
     title: 'تیزر ورزشی پیست موتور کراس | استودیو حسین نفریه',
     description: 'تصویربرداری اکشن و تدوین تیزر ورزشی پیست موتور کراس.',
-  },
-  {
-    route: 'portfolio/amirali-hedayatzadeh-artist-video',
-    title: 'ویدئوی پرتره و معرفی هنرمند امیرعلی هدایت‌زاده | استودیو حسین نفریه',
-    description: 'تصویربرداری و تدوین اختصاصی ویدئوی هنرمند امیرعلی هدایت‌زاده.',
-  },
-  {
-    route: 'portfolio/kaveh-equestrian-club-teaser-1',
-    title: 'تیزر تبلیغاتی باشگاه سوارکاری کاوه (نسخه اول) | استودیو حسین نفریه',
-    description: 'تصویربرداری و تدوین تیزر معرفی باشگاه سوارکاری کاوه.',
-  },
-  {
-    route: 'portfolio/kaveh-equestrian-club-teaser-2',
-    title: 'تیزر تبلیغاتی باشگاه سوارکاری کاوه (نسخه دوم) | استودیو حسین نفریه',
-    description: 'نسخه دوم تیزر تبلیغاتی باشگاه سوارکاری کاوه.',
-  },
-  {
-    route: 'portfolio/vahid-baharloo-dubai-muscle-show',
-    title: 'گزارش قهرمانی جهانی وحید بهارلو در دبی ماسل شو | استودیو حسین نفریه',
-    description: 'تصویربرداری و تدوین ویدئوی قهرمانی وحید بهارلو در مسابقات جهانی دبی.',
-  },
-  {
-    route: 'portfolio/vahid-baharloo-federation-coach',
-    title: 'تیزر معرفی مربی رسمی فدراسیون وحید بهارلو | استودیو حسین نفریه',
-    description: 'ویدئوی معرفی وحید بهارلو مربی رسمی فدراسیون.',
-  },
-  {
-    route: 'portfolio/lorestan-flood-1398-documentary',
-    title: 'مستند و گزارش تصویری سیل لرستان ۱۳۹۸ | استودیو حسین نفریه',
-    description: 'تصویربرداری میدانی و تدوین گزارش تصویری سیل لرستان ۱۳۹۸.',
-  },
-  {
-    route: 'portfolio/cinematography-training-workshop',
-    title: 'ویدئو و کارگاه جامع آموزش فیلم‌برداری | استودیو حسین نفریه',
-    description: 'آموزش جامع فیلم‌برداری و تکنیک‌های تصویربرداری استودیو حسین نفریه.',
   },
   ...Array.from({ length: 21 }, (_, idx) => {
     const code = 104 + idx;

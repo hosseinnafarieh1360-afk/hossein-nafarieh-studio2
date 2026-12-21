@@ -53,10 +53,10 @@ function renderWithRouter(initialEntry: string) {
 }
 
 describe('Studio Data & Domain Integrity', () => {
-  it('provides all 7 core services and >= 6 clearly labeled demo portfolio items', () => {
+  it('provides all 7 core services and >= 5 clearly labeled demo portfolio items', () => {
     expect(DEFAULT_SERVICES).toHaveLength(7);
     const demoPortfolio = DEFAULT_PORTFOLIO.filter((p) => p.isDemo);
-    expect(demoPortfolio.length).toBeGreaterThanOrEqual(6);
+    expect(demoPortfolio.length).toBeGreaterThanOrEqual(5);
   });
 
   it('provides a verified 5-scene 360 tour and a demo tour covering all 5 hotspot types', () => {

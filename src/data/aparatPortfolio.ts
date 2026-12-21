@@ -172,128 +172,13 @@ export const APARAT_PORTFOLIO_ITEMS: PortfolioItem[] = [
     servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
     sortOrder: 12,
   }),
-  createAparatPortfolioItem({
-    hash: 'i01rltz',
-    slug: 'amirali-hedayatzadeh-artist-video',
-    title: 'ویدئوی پرتره و معرفی هنرمند امیرعلی هدایت‌زاده',
-    subtitle: 'تصویربرداری هنری، پرتره و تدوین اختصاصی',
-    categorySlug: 'editing-grading',
-    clientName: 'امیرعلی هدایت‌زاده',
-    projectYear: '۱۴۰۰',
-    duration: '۰۲:۲۱',
-    summary:
-      'ضبط و تدوین ویدئوی اختصاصی با محوریت پرتره و اجرا برای هنرمند امیرعلی هدایت‌زاده توسط استودیو حسین نفریه.',
-    challenge:
-      'ایجاد اتمسفر احساسی و تمرکز کامل بر بیان و اجرای سوژه بدون شلوغی بصری.',
-    solution:
-      'استفاده از لنزهای پرتره با عمق میدان کم، کادربندی صمیمی و اصلاح رنگ گرم و یکدست.',
-    servicesUsed: ['تدوین و اصلاح رنگ ویدئو', 'تصویربرداری تبلیغاتی'],
-    sortOrder: 13,
-  }),
-  createAparatPortfolioItem({
-    hash: 'c19v13v',
-    slug: 'kaveh-equestrian-club-teaser-1',
-    title: 'تیزر تبلیغاتی باشگاه سوارکاری کاوه — نسخه اول',
-    subtitle: 'معرفی مجموعه سوارکاری و تصویربرداری تبلیغاتی',
-    categorySlug: 'video-reels',
-    clientName: 'باشگاه سوارکاری کاوه',
-    projectYear: '۱۳۹۶',
-    duration: '۰۱:۰۰',
-    summary:
-      'تولید تیزر معرفی باشگاه سوارکاری کاوه با تمرکز بر فضای تمرین، سواری و معرفی هویت مجموعه در قالب یک دقیقه.',
-    challenge:
-      'خلاصه‌سازی فضای ورزشی و لوکس سوارکاری در فرمت کوتاه یک‌دقیقه‌ای برای شبکه‌های اجتماعی.',
-    solution:
-      'انتخاب پلان‌های شاخص از حرکت سوارکاران و تدوین متمرکز با ریتم جذاب.',
-    servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
-    sortOrder: 14,
-  }),
-  createAparatPortfolioItem({
-    hash: 'ASafD',
-    slug: 'kaveh-equestrian-club-teaser-2',
-    title: 'تیزر تبلیغاتی باشگاه سوارکاری کاوه — نسخه دوم',
-    subtitle: 'تصویربرداری ورزشی و معرفی بخش‌های باشگاه',
-    categorySlug: 'video-reels',
-    clientName: 'باشگاه سوارکاری کاوه',
-    projectYear: '۱۳۹۶',
-    duration: '۰۱:۰۰',
-    summary:
-      'نسخه دوم تیزر تبلیغاتی باشگاه سوارکاری کاوه شامل زوایای تکمیلی از تمرینات و معرفی محیط باشگاه.',
-    challenge: 'ارائه روایتی متفاوت از همان مجموعه برای کمپین تبلیغاتی چندقسمتی.',
-    solution: 'بهره‌گیری از برش‌های موازی و کلوزآپ‌های حرکتی جدید با تدوین اختصاصی.',
-    servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
-    sortOrder: 15,
-  }),
-  createAparatPortfolioItem({
-    hash: 'z6h5x',
-    slug: 'vahid-baharloo-dubai-muscle-show',
-    title: 'گزارش قهرمانی جهانی وحید بهارلو در دبی ماسل شو',
-    subtitle: 'مستند کوتاه ورزشی، تصویربرداری و تدوین',
-    categorySlug: 'video-reels',
-    clientName: 'وحید بهارلو',
-    projectYear: '۱۳۹۶',
-    duration: '۰۱:۴۳',
-    summary:
-      'تصویربرداری و تدوین ویدئوی افتخارآفرینی و کسب مقام اول جهانی دبی ماسل شو توسط وحید بهارلو.',
-    challenge:
-      'انتقال حس قدرت، آماده‌سازی ورزشی و شکوه قهرمانی در یک روایت کوتاه تبلیغاتی.',
-    solution:
-      'نورپردازی کنتراست‌دار برای نمایش جزئیات فیزیک ورزشی و تدوین پرقدرت با موسیقی حماسی.',
-    servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
-    sortOrder: 16,
-  }),
-  createAparatPortfolioItem({
-    hash: 'q6310s6',
-    slug: 'vahid-baharloo-federation-coach',
-    title: 'تیزر معرفی مربی رسمی فدراسیون وحید بهارلو',
-    subtitle: 'پروفایل ورزشی و معرفی تخصصی مربیگری',
-    categorySlug: 'video-reels',
-    clientName: 'وحید بهارلو',
-    projectYear: '۱۳۹۶',
-    duration: '۰۰:۴۶',
-    summary:
-      'ویدئوی کوتاه معرفی حرفه‌ای وحید بهارلو به‌عنوان مربی رسمی فدراسیون، شامل نماهای تمرینی و تدوین سریع.',
-    challenge: 'ساخت یک کارت ویزیت ویدئویی تاثیرگذار در کمتر از ۵۰ ثانیه.',
-    solution: 'ترکیب کلوزآپ‌های ورزشی و ریتم تند کات‌ها جهت حفظ تمرکز مخاطب.',
-    servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
-    sortOrder: 17,
-  }),
-  createAparatPortfolioItem({
-    hash: 'z483z1f',
-    slug: 'lorestan-flood-1398-documentary',
-    title: 'مستند و گزارش تصویری سیل لرستان ۱۳۹۸',
-    subtitle: 'تصویربرداری مستند میدانی و تدوین گزارشی',
-    categorySlug: 'editing-grading',
-    clientName: 'گزارش مستند استودیو حسین نفریه',
-    projectYear: '۱۳۹۸',
-    duration: '۰۳:۰۷',
-    summary:
-      'ثبت میدانی و تدوین گزارش تصویری از وقایع و شرایط منطقه در سیل لرستان سال ۱۳۹۸.',
-    challenge:
-      'فیلم‌برداری در شرایط دشوار آب‌وهوایی و جمع‌بندی حجم بالای راش‌های مستند در روایتی منسجم.',
-    solution:
-      'چیدمان روایی سه‌دقیقه‌ای با رعایت حس مستندنگاری و یکدست‌سازی رنگ و صدا.',
-    servicesUsed: ['تدوین و اصلاح رنگ ویدئو', 'تصویربرداری تبلیغاتی'],
-    sortOrder: 18,
-  }),
-  createAparatPortfolioItem({
-    hash: 'x72nz0w',
-    slug: 'cinematography-training-workshop',
-    title: 'ویدئو و کارگاه جامع آموزش فیلم‌برداری',
-    subtitle: 'مباحث آموزشی تصویربرداری، تدوین و تکنیک‌های عملی',
-    categorySlug: 'editing-grading',
-    clientName: 'بخش آموزشی استودیو حسین نفریه',
-    projectYear: '۱۳۹۷',
-    duration: '۵۲:۲۳',
-    summary:
-      'جلسه کامل ۵۲ دقیقه‌ای آموزش فیلم‌برداری شامل اصول کادربندی، نورپردازی و نکات اجرایی پروژه‌های واقعی.',
-    challenge:
-      'ارائه مفاهیم فنی تصویربرداری به زبان ساده و کاربردی همراه با مثال‌های عملی.',
-    solution:
-      'تدوین پیوسته بخش‌های آموزشی برای مشاهده روان هنرجویان و علاقه‌مندان تصویربرداری.',
-    servicesUsed: ['تصویربرداری تبلیغاتی', 'تدوین و اصلاح رنگ ویدئو'],
-    sortOrder: 19,
-  }),
+
+
+
+
+
+
+
 
   // --- Divar & Real Estate Villa Teasers from Aparat Channel ---
   createDivarVillaItem({
