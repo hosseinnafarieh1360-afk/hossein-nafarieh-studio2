@@ -182,11 +182,11 @@ export function HomePage() {
               </div>
 
               <h1 className="text-3xl font-extrabold leading-[1.35] text-[#F5F3EF] sm:text-5xl lg:text-[3.1rem]">
-                تصاویری که فروش شما را متحول می‌کنند؛ روایت حرفه‌ای برند در قاب تصویر
+                تصاویری که فروش شما را متحول می‌کنند؛ استودیو تخصصی حسین نفریه
               </h1>
 
               <p className="max-w-2xl text-base leading-8 text-[#99999F] sm:text-lg">
-                از عکاسی صنعتی و ساخت تیزرهای تبلیغاتی تا طراحی تورهای مجازی ۳۶۰ درجه و وب‌سایت‌های مدرن؛ در استودیو حسین نفریه، تمام ابزارهای بصری و دیجیتال برای متمایز کردن کسب‌وکار شما در یک‌جا جمع شده است.
+                ارائه‌دهنده خدمات عکاسی صنعتی در شهریار، ساخت تور مجازی ۳۶۰ درجه غرب تهران، تولید محتوای اینستاگرام، تیزر تبلیغاتی و طراحی وب‌سایت اختصاصی.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -201,7 +201,7 @@ export function HomePage() {
                   href="#selected-portfolio"
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C5A46D]/50 bg-[#151519]/80 px-6 py-3 text-sm font-medium text-[#F5F3EF] hover:border-[#C5A46D] hover:bg-[#1D1D22] transition-colors"
                 >
-                  <span>تماشای نمونه‌کارها</span>
+                  <span>مشاهده نمونه‌کارها</span>
                 </a>
               </div>
 

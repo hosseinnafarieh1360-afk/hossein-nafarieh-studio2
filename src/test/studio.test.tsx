@@ -139,7 +139,7 @@ describe('Pages, Direct Contact Flow & Protected Admin Gate', () => {
     expect(screen.getByRole('heading', { name: 'فناوری‌های تعاملی و وب' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'خدمات تخصصی گیمینگ' })).toBeTruthy();
     expect(screen.getByRole('link', { name: /دریافت مشاوره رایگان/i })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /تماشای نمونه‌کارها/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /مشاهده نمونه‌کارها/i })).toBeTruthy();
     expect(screen.getByRole('link', { name: /ارسال درخواست در واتساپ/i }).getAttribute('href')).toContain(
       'https://wa.me/989192627119?text=',
     );
