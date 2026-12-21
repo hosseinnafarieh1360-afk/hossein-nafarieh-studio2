@@ -131,6 +131,8 @@ dialog.hns-consult-modal:not([open]) {
 .hns-select {
   cursor: pointer;
   appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, #C5A46D 50%), linear-gradient(135deg, #C5A46D 50%, transparent 50%);
   background-position: 18px 52%, 13px 52%;
   background-size: 5px 5px, 5px 5px;
@@ -186,3 +188,86 @@ dialog.hns-consult-modal:not([open]) {
 .hns-submit-btn { gap: 8px; }
 [data-open-consult] { gap: 8px; }
 [data-copy-phone] { gap: 6px; }
+
+/* Single Unobtrusive Floating WhatsApp Button (RTL bottom-left) */
+.hns-float-wa {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: #C5A46D;
+  color: #0B0B0D;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s, background-color 0.2s;
+}
+.hns-float-wa:hover {
+  transform: translateY(-2px) scale(1.04);
+  background-color: #A9824D;
+}
+
+/* Strict Card Aspect Ratios */
+.hns-aspect-4-3 { position: relative; aspect-ratio: 4 / 3; width: 100%; }
+.hns-aspect-16-9 { position: relative; aspect-ratio: 16 / 9; width: 100%; }
+
+/* Native Accessible FAQ Accordion */
+.hns-faq-item {
+  border: 1px solid #29292E;
+  border-radius: 16px;
+  background-color: #151519;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.hns-faq-item[open] {
+  border-color: rgba(197, 164, 109, 0.55);
+}
+.hns-faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #F5F3EF;
+  cursor: pointer;
+}
+.hns-faq-summary::-webkit-details-marker { display: none; }
+.hns-faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid #29292E;
+  background-color: #0B0B0D;
+  color: #C5A46D;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.25s;
+}
+.hns-faq-item[open] .hns-faq-icon {
+  transform: rotate(45deg);
+}
+.hns-faq-body {
+  padding: 0 20px 18px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: #99999F;
+}
+.hns-success {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #34d399;
+  text-align: center;
+  font-weight: 600;
+}

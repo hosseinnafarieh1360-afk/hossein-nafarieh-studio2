@@ -234,6 +234,13 @@
         if (!updateEstimateLink(true)) {
           e.preventDefault();
           if (estPhone) estPhone.focus();
+        } else if (estError) {
+          estError.textContent = 'درخواست شما آماده شد؛ در حال انتقال به واتساپ...';
+          estError.className = 'hns-success';
+          setTimeout(function () {
+            estError.textContent = 'لطفاً شماره تماس معتبر ۱۱ رقمی (شروع با 09) وارد کنید.';
+            estError.className = 'hns-error hns-hidden';
+          }, 3000);
         }
       });
     }
@@ -385,4 +392,40 @@
       if (e.key === 'Escape' && modal.open) closeConsultModal();
     });
   })();
+
+  // 11. Homepage Featured Portfolio Filter Tabs
+  var homeTabs = document.querySelectorAll('[data-home-tab]');
+  var homeCards = document.querySelectorAll('[data-home-cat]');
+  if (homeTabs.length > 0 && homeCards.length > 0) {
+    homeTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var cat = tab.getAttribute('data-home-tab');
+        homeTabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('hns-tab-active', active);
+        });
+        homeCards.forEach(function (c) {
+          var show = cat === 'all' || c.getAttribute('data-home-cat') === cat;
+          c.classList.toggle('hns-hidden', !show);
+        });
+      });
+    });
+  }
+
+  // 12. Lock background scroll while mobile drawer is open & auto-close on link click
+  var mDrawer = document.getElementById('mobile-nav-drawer');
+  if (mDrawer) {
+    var obs = new MutationObserver(function () {
+      document.body.style.overflow = mDrawer.hasAttribute('open') ? 'hidden' : '';
+    });
+    obs.observe(mDrawer, { attributes: true, attributeFilter: ['open'] });
+    mDrawer.querySelectorAll('[data-drawer-link]').forEach(function (lnk) {
+      lnk.addEventListener('click', function () {
+        if (mDrawer.open) mDrawer.close();
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
 })();
