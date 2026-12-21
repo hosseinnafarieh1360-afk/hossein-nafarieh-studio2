@@ -40,7 +40,7 @@ export function AboutPage() {
         <div className="lg:col-span-5">
           <div className="overflow-hidden rounded-2xl border border-[#29292E] bg-[#151519] p-3 sticky top-28">
             <img
-              src={resolveAssetPath('assets/hossein-portrait.jpg')}
+              src={resolveAssetPath('assets/hossein-portrait.webp')}
               alt="حسین نفریه - بنیان‌گذار استودیو حسین نفریه"
               width={640}
               height={760}

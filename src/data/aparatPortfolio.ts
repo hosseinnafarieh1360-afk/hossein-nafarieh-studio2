@@ -45,7 +45,7 @@ function createAparatPortfolioItem(spec: AparatPortfolioSpec): PortfolioItem {
     challenge: spec.challenge,
     solution: spec.solution,
     servicesUsed: spec.servicesUsed,
-    coverImage: spec.coverImage ?? `assets/portfolio/aparat/${spec.hash}.jpg`,
+    coverImage: spec.coverImage ?? `assets/portfolio/aparat/${spec.hash}.webp`,
     videoEmbedUrl: embedUrl,
     media: [
       {

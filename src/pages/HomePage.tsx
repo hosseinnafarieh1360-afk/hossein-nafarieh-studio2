@@ -63,7 +63,7 @@ export function HomePage() {
     description:
       'خلق تصاویری که برند شما را متمایز می‌کند؛ استودیو تخصصی تصویربرداری تبلیغاتی، عکاسی صنعتی، تدوین، تولید محتوای اینستاگرام، طراحی گیمینگ، وب‌سایت و تور مجازی ۳۶۰ درجه.',
     path: '/',
-    image: 'assets/studio/hero-studio-bg.jpg',
+    image: 'assets/studio/hero-studio-bg.webp',
     schema: [
       {
         '@type': 'WebSite',
@@ -78,7 +78,7 @@ export function HomePage() {
         alternateName: 'HOSSEIN NAFARIEH STUDIO',
         url: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/',
         logo: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/assets/hossein-logo.png',
-        image: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/assets/studio/hero-studio-bg.jpg',
+        image: 'https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/assets/studio/hero-studio-bg.webp',
         telephone: '+989192627119',
         founder: { '@type': 'Person', name: 'حسین نفریه' },
         areaServed: ['تهران', 'شهریار', 'ایران'],
@@ -122,10 +122,10 @@ export function HomePage() {
           <picture>
             <source
               media="(max-width: 767px)"
-              srcSet={resolveAssetPath('assets/studio/hero-studio-bg-sm.jpg')}
+              srcSet={resolveAssetPath('assets/studio/hero-studio-bg-sm.webp')}
             />
             <img
-              src={resolveAssetPath('assets/studio/hero-studio-bg.jpg')}
+              src={resolveAssetPath('assets/studio/hero-studio-bg.webp')}
               alt="فضای معماری و تصویربرداری استودیو حسین نفریه"
               fetchPriority="high"
               loading="eager"
@@ -234,7 +234,7 @@ export function HomePage() {
               <div className="lg:col-span-5">
                 <div className="relative overflow-hidden rounded-2xl border border-[#29292E] bg-[#151519] p-2">
                   <img
-                    src={resolveAssetPath('assets/hossein-portrait.jpg')}
+                    src={resolveAssetPath('assets/hossein-portrait.webp')}
                     alt="حسین نفریه - بنیان‌گذار و مدیر استودیو حسین نفریه"
                     loading="lazy"
                   decoding="async"

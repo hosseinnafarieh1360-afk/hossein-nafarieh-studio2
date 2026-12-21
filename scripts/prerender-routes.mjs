@@ -325,7 +325,7 @@ const homeSchema = {
       alternateName: 'HOSSEIN NAFARIEH STUDIO',
       url: `${siteUrl}/`,
       logo: `${siteUrl}/assets/hossein-logo.png`,
-      image: `${siteUrl}/assets/studio/hero-studio-bg.jpg`,
+      image: `${siteUrl}/assets/studio/hero-studio-bg.webp`,
       telephone: '+989192627119',
       founder: { '@type': 'Person', name: 'حسین نفریه' },
       sameAs: [

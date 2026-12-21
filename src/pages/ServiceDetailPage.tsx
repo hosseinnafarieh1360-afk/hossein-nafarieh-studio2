@@ -37,10 +37,10 @@ function BeforeAfterComparisonDemo() {
         <picture>
           <source
             media="(max-width: 767px)"
-            srcSet={resolveAssetPath('assets/studio/services-banner-bg-sm.jpg')}
+            srcSet={resolveAssetPath('assets/studio/services-banner-bg-sm.webp')}
           />
           <img
-            src={resolveAssetPath('assets/studio/services-banner-bg.jpg')}
+            src={resolveAssetPath('assets/studio/services-banner-bg.webp')}
             alt="نمای نهایی پس از اصلاح نور و رنگ"
             loading="lazy"
             decoding="async"
@@ -54,10 +54,10 @@ function BeforeAfterComparisonDemo() {
           <picture>
             <source
               media="(max-width: 767px)"
-              srcSet={resolveAssetPath('assets/studio/services-banner-bg-sm.jpg')}
+              srcSet={resolveAssetPath('assets/studio/services-banner-bg-sm.webp')}
             />
             <img
-              src={resolveAssetPath('assets/studio/services-banner-bg.jpg')}
+              src={resolveAssetPath('assets/studio/services-banner-bg.webp')}
               alt="نمای خام پیش از پردازش و اصلاح رنگ"
               loading="lazy"
               decoding="async"
