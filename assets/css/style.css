@@ -190,16 +190,95 @@ dialog.hns-consult-modal:not([open]) {
 [data-copy-phone] { gap: 6px; }
 
 /* Single Unobtrusive Floating WhatsApp Button (RTL bottom-left) */
-.hns-float-wa {
+.hns-float-wrap {
   position: fixed;
   bottom: 20px;
   left: 20px;
-  z-index: 40;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hns-float-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 224px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid #29292E;
+  background-color: rgba(21, 21, 25, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  animation: hnsFloatIn 0.18s ease-out;
+}
+.hns-float-menu.hns-hidden {
+  display: none !important;
+}
+@keyframes hnsFloatIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hns-float-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #29292E;
+  background-color: #1D1D22;
+  color: #F5F3EF;
+  text-decoration: none;
+  direction: rtl;
+  text-align: right;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+.hns-float-item:hover {
+  border-color: rgba(197, 164, 109, 0.65);
+  background-color: #23232A;
+  transform: translateY(-1px);
+}
+.hns-float-item-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  color: #C5A46D;
+  background-color: rgba(197, 164, 109, 0.12);
+  border: 1px solid rgba(197, 164, 109, 0.28);
+}
+.hns-float-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.hns-float-item-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #F5F3EF;
+}
+.hns-float-item-sub {
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: #99999F;
+}
+.hns-float-wa {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 52px;
   height: 52px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   border-radius: 9999px;
   background-color: #C5A46D;
   color: #0B0B0D;
@@ -210,6 +289,10 @@ dialog.hns-consult-modal:not([open]) {
   transform: translateY(-2px) scale(1.04);
   background-color: #A9824D;
 }
+.hns-float-wa .hns-float-svg-close { display: none; }
+.hns-float-wa.is-open { background-color: #A9824D; }
+.hns-float-wa.is-open .hns-float-svg-open { display: none; }
+.hns-float-wa.is-open .hns-float-svg-close { display: block; }
 
 /* Strict Card Aspect Ratios */
 .hns-aspect-4-3 { position: relative; aspect-ratio: 4 / 3; width: 100%; }
@@ -342,7 +425,9 @@ dialog.hns-consult-modal:not([open]) {
 /* Mobile Floating WhatsApp clearance & compact sizing */
 @media (max-width: 767px) {
   footer { padding-bottom: 88px !important; }
-  .hns-float-wa { width: 46px !important; height: 46px !important; bottom: 14px !important; left: 14px !important; }
+  .hns-float-wrap { bottom: 14px !important; left: 14px !important; }
+  .hns-float-wa { width: 46px !important; height: 46px !important; }
+  .hns-float-menu { min-width: 212px !important; }
 }
 
 /* Home Portfolio filter tabs wrap cleanly on mobile without clipping */

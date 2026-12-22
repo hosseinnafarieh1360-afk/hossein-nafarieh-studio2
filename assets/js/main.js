@@ -428,4 +428,38 @@
     });
   }
 
+
+  // 13. Floating multi-option quick contact menu (WhatsApp / Telegram / Phone)
+  var floatToggle = document.querySelector('[data-float-toggle]');
+  var floatMenu = document.getElementById('hns-float-menu');
+  var floatWrap = document.querySelector('.hns-float-wrap');
+  if (floatToggle && floatMenu && floatWrap) {
+    var setFloatOpen = function (open) {
+      floatMenu.classList.toggle('hns-hidden', !open);
+      floatToggle.classList.toggle('is-open', open);
+      floatToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    floatToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isOpen = floatToggle.getAttribute('aria-expanded') === 'true';
+      setFloatOpen(!isOpen);
+    });
+    document.addEventListener('click', function (e) {
+      if (!floatWrap.contains(e.target) && floatToggle.getAttribute('aria-expanded') === 'true') {
+        setFloatOpen(false);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && floatToggle.getAttribute('aria-expanded') === 'true') {
+        setFloatOpen(false);
+        floatToggle.focus();
+      }
+    });
+    floatMenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        setFloatOpen(false);
+      });
+    });
+  }
+
 })();

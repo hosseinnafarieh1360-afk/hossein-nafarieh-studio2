@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"صفحه اصلی","item":"https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/"},{"@type":"ListItem","position":2,"name":"تجهیزات"}]}]}</script>
 </head>
 <body class="bg-[#0B0B0D] text-[#F5F3EF] min-h-screen flex flex-col">
@@ -166,7 +166,26 @@
     </div>
   </div>
 </footer>
-<a href="https://wa.me/989192627119" target="_blank" rel="noopener noreferrer" aria-label="گفتگوی مستقیم در واتساپ با استودیو حسین نفریه" title="گفتگو در واتساپ" class="hns-float-wa"><svg class="hns-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+<div class="hns-float-wrap">
+  <div id="hns-float-menu" class="hns-float-menu hns-hidden" role="menu" aria-label="انتخاب روش ارتباط سریع">
+    <a href="https://wa.me/989192627119" target="_blank" rel="noopener noreferrer" role="menuitem" class="hns-float-item">
+      <span class="hns-float-item-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+      <span class="hns-float-item-text"><span class="hns-float-item-title">واتساپ</span><span class="hns-float-item-sub">پیام سریع و مشاوره</span></span>
+    </a>
+    <a href="https://t.me/HOSSEIN_NAFARIEH" target="_blank" rel="noopener noreferrer" role="menuitem" class="hns-float-item">
+      <span class="hns-float-item-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
+      <span class="hns-float-item-text"><span class="hns-float-item-title">تلگرام</span><span class="hns-float-item-sub" dir="ltr">@HOSSEIN_NAFARIEH</span></span>
+    </a>
+    <a href="tel:09192627119" role="menuitem" class="hns-float-item">
+      <span class="hns-float-item-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="hns-float-item-text"><span class="hns-float-item-title">تماس تلفنی</span><span class="hns-float-item-sub" dir="ltr">09192627119</span></span>
+    </a>
+  </div>
+  <button type="button" data-float-toggle aria-expanded="false" aria-controls="hns-float-menu" aria-label="راه‌های ارتباط سریع با استودیو حسین نفریه" title="ارتباط سریع" class="hns-float-wa">
+    <svg class="hns-ico hns-float-svg-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <svg class="hns-ico hns-float-svg-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  </button>
+</div>
 <dialog id="hns-lightbox" aria-label="پیش‌نمایش"></dialog>
 <dialog id="hns-consult-modal" aria-label="درخواست مشاوره رایگان" class="hns-consult-modal">
   <button type="button" data-consult-close aria-label="بستن پنجره" title="بستن" class="hns-modal-close"><svg class="hns-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
@@ -213,6 +232,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
