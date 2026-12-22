@@ -271,3 +271,82 @@ dialog.hns-consult-modal:not([open]) {
   text-align: center;
   font-weight: 600;
 }
+
+/* === COMPLETE STATIC TAILWIND FALLBACK & LAYOUT FIXES === */
+
+/* Header & Navigation (Desktop vs Mobile) */
+.hidden { display: none; }
+.inline-flex { display: inline-flex; }
+.flex { display: flex; }
+@media (min-width: 640px) {
+  .sm\:inline-flex { display: inline-flex !important; }
+  .sm\:h-20 { height: 5rem !important; }
+  .sm\:p-14 { padding: 3.5rem !important; }
+  .sm\:py-20 { padding-top: 5rem !important; padding-bottom: 5rem !important; }
+  .sm\:text-2xl { font-size: 1.5rem !important; line-height: 2rem !important; }
+  .sm\:text-3xl { font-size: 1.875rem !important; line-height: 2.25rem !important; }
+}
+@media (min-width: 1024px) {
+  .lg\:flex { display: flex !important; }
+  .lg\:hidden { display: none !important; }
+}
+@media (min-width: 1280px) {
+  .xl\:text-sm { font-size: 0.875rem !important; line-height: 1.25rem !important; }
+}
+
+/* Mobile Navigation Drawer (pinned right, proper 320px width, zero collision) */
+#mobile-nav-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  margin: 0 !important;
+  width: min(86vw, 320px) !important;
+  max-width: 320px !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  padding: 20px !important;
+  border: 0 !important;
+  border-left: 1px solid #29292E !important;
+  background-color: #151519 !important;
+  color: #F5F3EF !important;
+  overflow-y: auto !important;
+  direction: rtl !important;
+}
+#mobile-nav-drawer:not([open]) { display: none !important; }
+#mobile-nav-drawer::backdrop {
+  background: rgba(5, 5, 8, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Missing spacing, sizing, colors, and utility classes */
+.right-0 { right: 0; }
+.w-\[min\(86vw\,320px\)\] { width: min(86vw, 320px); }
+.max-w-xl { max-width: 36rem; }
+.min-h-52 { min-height: 13rem; }
+.min-h-56 { min-height: 14rem; }
+.mt-10 { margin-top: 2.5rem; }
+.pt-14 { padding-top: 3.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+.px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+.scroll-mt-24 { scroll-margin-top: 6rem; }
+.text-6xl { font-size: 3.75rem; line-height: 1; }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.35); }
+.bg-\[\#151519\]\/35 { background-color: rgba(21, 21, 25, 0.35); }
+.bg-\[\#151519\]\/75 { background-color: rgba(21, 21, 25, 0.75); }
+
+/* Mobile Floating WhatsApp clearance & compact sizing */
+@media (max-width: 767px) {
+  footer { padding-bottom: 88px !important; }
+  .hns-float-wa { width: 46px !important; height: 46px !important; bottom: 14px !important; left: 14px !important; }
+}
+
+/* Home Portfolio filter tabs wrap cleanly on mobile without clipping */
+[aria-label="فیلتر نمونه‌کارهای منتخب"] {
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+}
