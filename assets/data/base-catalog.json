@@ -1,0 +1,353 @@
+{
+  "generatedAt": "2026-12-25T16:40:18.591Z",
+  "showreel": {
+    "title": "شوریل رسمی استودیو حسین نفریه",
+    "badge": "4K · CINEMA",
+    "embedUrl": "https://www.aparat.com/video/video/embed/videohash/tYFL5/vt/frame",
+    "cover": "assets/images/portfolio/aparat/tYFL5.webp",
+    "alt": "پخش شوریل رسمی استودیو حسین نفریه"
+  },
+  "portfolio": [
+    {
+      "id": "pf-1",
+      "category": "video-reels",
+      "title": "تیزر سینمایی باغ‌ویلا — کد ۱۰۱",
+      "subtitle": "تصویربرداری گیمبال، نورپردازی غروب و اصلاح رنگ سینمایی",
+      "cover": "assets/images/portfolio/aparat/k06e0mi.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/k06e0mi/vt/frame"
+    },
+    {
+      "id": "pf-2",
+      "category": "video-reels",
+      "title": "معرفی عمارت مدرن و استخر — کد ۱۰۲",
+      "subtitle": "فیلم‌برداری داخلی با لنز واید سینمایی و صداگذاری محیطی",
+      "cover": "assets/images/portfolio/aparat/a69a3t1.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/a69a3t1/vt/frame"
+    },
+    {
+      "id": "pf-3",
+      "category": "video-reels",
+      "title": "تیزر مجموعه تجاری و مسکونی — کد ۱۰۳",
+      "subtitle": "تدوین پرانرژی، معرفی امکانات و استانداردهای ساختمانی",
+      "cover": "assets/images/portfolio/aparat/qihg4.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/qihg4/vt/frame"
+    },
+    {
+      "id": "pf-4",
+      "category": "virtual-tour-360",
+      "title": "تور مجازی ۳۶۰ درجه باغ‌ویلا",
+      "subtitle": "تور ۵ صحنه‌ای تعاملی شامل محوطه، سالن، اتاق‌ها و مستر",
+      "cover": "assets/images/360/scene-1.jpg",
+      "kind": "image",
+      "url": "assets/images/360/scene-1.jpg"
+    },
+    {
+      "id": "pf-5",
+      "category": "web-design",
+      "title": "وب‌سایت تخصصی دکتر امیر زرگر",
+      "subtitle": "پروفایل پزشکی، طراحی اختصاصی و بهینه‌سازی سئو",
+      "cover": "assets/images/portfolio/websites/dramirzargar.webp",
+      "kind": "website",
+      "url": "https://dramirzargar.ir/"
+    },
+    {
+      "id": "pf-6",
+      "category": "web-design",
+      "title": "وب‌سایت کاتالوگ دیجیتال دستگیره صارم",
+      "subtitle": "طراحی وب‌سایت معرفی محصولات صنعتی و کاتالوگ دیجیتال",
+      "cover": "assets/images/portfolio/websites/dastgire-sarem.webp",
+      "kind": "website",
+      "url": "https://dastgire-sarem.ir/"
+    },
+    {
+      "id": "pf-7",
+      "category": "web-design",
+      "title": "وب‌سایت برند شخصی مریم نفریه",
+      "subtitle": "رزومه، گالری و معرفی هویت برند شخصی",
+      "cover": "assets/images/portfolio/websites/maryam-nafarieh.webp",
+      "kind": "website",
+      "url": "https://maryam-nafarieh.ir/"
+    },
+    {
+      "id": "pf-8",
+      "category": "web-design",
+      "title": "وب‌سایت پزشکی دکتر پگاه نفریه",
+      "subtitle": "معرفی خدمات تخصصی پزشکی و مسیر ارتباطی مراجعین",
+      "cover": "assets/images/portfolio/websites/dr-pegah-nafarieh.webp",
+      "kind": "website",
+      "url": "https://dr-pegah-nafariye.ir/"
+    },
+    {
+      "id": "pf-9",
+      "category": "video-reels",
+      "title": "تیزر تبلیغاتی استخرهای دوقلوی شباهنگ شهریار",
+      "subtitle": "تصویربرداری تبلیغاتی، معرفی فضای مجموعه و لوگوموشن (۰۱:۲۶)",
+      "cover": "assets/images/portfolio/aparat/F102S.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/F102S/vt/frame"
+    },
+    {
+      "id": "pf-10",
+      "category": "video-reels",
+      "title": "لوگوموشن سه‌بعدی و تیزر گروه مشاورین ویلارکو",
+      "subtitle": "لوگوموشن سه‌بعدی، تدوین و معرفی املاک اختصاصی (۰۲:۳۶)",
+      "cover": "assets/images/portfolio/aparat/b7059yy.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/b7059yy/vt/frame"
+    },
+    {
+      "id": "pf-11",
+      "category": "video-reels",
+      "title": "تیزر معرفی پانسیون اسب در شهرستان شهریار",
+      "subtitle": "تصویربرداری محیطی، حرکتی و تدوین تیزر معرفی (۰۱:۰۰)",
+      "cover": "assets/images/portfolio/aparat/Q4LJw.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/Q4LJw/vt/frame"
+    },
+    {
+      "id": "pf-12",
+      "category": "video-reels",
+      "title": "تیزر ورزشی پیست موتور کراس (اردیبهشت ۱۴۰۰)",
+      "subtitle": "تصویربرداری اکشن و تدوین پرشتاب ورزشی (۰۱:۲۱)",
+      "cover": "assets/images/portfolio/aparat/r0187im.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/r0187im/vt/frame"
+    },
+    {
+      "id": "pf-13",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 104",
+      "subtitle": "تصویربرداری و تدوین تخصصی ویلای لوکس (۰۱:۵۴)",
+      "cover": "assets/images/portfolio/aparat/9Iu7H.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/9Iu7H/vt/frame"
+    },
+    {
+      "id": "pf-14",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 105",
+      "subtitle": "تصویربرداری هوایی و محوطه استخر ویلا (۰۰:۵۸)",
+      "cover": "assets/images/360/scene-3.jpg",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/d63v013/vt/frame"
+    },
+    {
+      "id": "pf-15",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 106",
+      "subtitle": "تیزر معرفی یک‌دقیقه‌ای ویلای خاص (۰۰:۵۹)",
+      "cover": "assets/images/portfolio/aparat/b157739.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/b157739/vt/frame"
+    },
+    {
+      "id": "pf-16",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 107",
+      "subtitle": "تیزر پرمخاطب معرفی ویلای لاکچری (۰۱:۰۰)",
+      "cover": "assets/images/portfolio/aparat/l0Bh5.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/l0Bh5/vt/frame"
+    },
+    {
+      "id": "pf-17",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 108",
+      "subtitle": "تصویربرداری نمای داخلی و محوطه ویلا (۰۰:۵۹)",
+      "cover": "assets/images/portfolio/aparat/YL93d.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/YL93d/vt/frame"
+    },
+    {
+      "id": "pf-18",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 109",
+      "subtitle": "معرفی کامل بخش‌های ویلا و تدوین سینمایی (۰۱:۵۳)",
+      "cover": "assets/images/portfolio/aparat/m653j1x.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/m653j1x/vt/frame"
+    },
+    {
+      "id": "pf-19",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 110",
+      "subtitle": "تیزر معرفی ویلا ویژه انتشار در دیوار (۰۱:۰۰)",
+      "cover": "assets/images/portfolio/aparat/b1579d0.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/b1579d0/vt/frame"
+    },
+    {
+      "id": "pf-20",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 111",
+      "subtitle": "ساخت تیزر تبلیغاتی ویلای خاص و لاکچری (۰۱:۵۴)",
+      "cover": "assets/images/portfolio/aparat/g73jj7t.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/g73jj7t/vt/frame"
+    },
+    {
+      "id": "pf-21",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 112",
+      "subtitle": "تصویربرداری و تدوین سریع ویلا برای دیوار (۰۰:۵۹)",
+      "cover": "assets/images/portfolio/aparat/y33rh29.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/y33rh29/vt/frame"
+    },
+    {
+      "id": "pf-22",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 113",
+      "subtitle": "نمایش فضای سبز و امکانات رفاهی ویلا (۰۰:۵۹)",
+      "cover": "assets/images/portfolio/aparat/e053230.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/e053230/vt/frame"
+    },
+    {
+      "id": "pf-23",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 114",
+      "subtitle": "تیزر یک‌دقیقه‌ای معرفی ملک ویلایی (۰۰:۵۹)",
+      "cover": "assets/images/portfolio/aparat/c79c0n7.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/c79c0n7/vt/frame"
+    },
+    {
+      "id": "pf-24",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 115",
+      "subtitle": "تصویربرداری معماری و محوطه‌سازی ویلا (۰۱:۴۱)",
+      "cover": "assets/images/portfolio/aparat/w94o3od.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/w94o3od/vt/frame"
+    },
+    {
+      "id": "pf-25",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 116",
+      "subtitle": "معرفی ویدئویی عمارت و فضای نشیمن (۰۱:۳۴)",
+      "cover": "assets/images/portfolio/aparat/ApyS0.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/ApyS0/vt/frame"
+    },
+    {
+      "id": "pf-26",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 117",
+      "subtitle": "تیزر ویلایی پرمخاطب با تدوین اختصاصی (۰۱:۵۶)",
+      "cover": "assets/images/portfolio/aparat/f153n3s.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/f153n3s/vt/frame"
+    },
+    {
+      "id": "pf-27",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 118",
+      "subtitle": "معرفی جامع فضاهای داخلی و بیرونی ویلا (۰۲:۰۹)",
+      "cover": "assets/images/portfolio/aparat/h0812u6.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/h0812u6/vt/frame"
+    },
+    {
+      "id": "pf-28",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 119",
+      "subtitle": "تیزر تبلیغاتی ویلا و باغ با نورپردازی محیطی (۰۱:۵۵)",
+      "cover": "assets/images/portfolio/aparat/h27pk10.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/h27pk10/vt/frame"
+    },
+    {
+      "id": "pf-29",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 120",
+      "subtitle": "تور ویدئویی کامل ویلای اختصاصی (۰۲:۱۲)",
+      "cover": "assets/images/portfolio/aparat/nG7Ep.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/nG7Ep/vt/frame"
+    },
+    {
+      "id": "pf-30",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 121",
+      "subtitle": "تصویربرداری و تدوین حرفه‌ای ویلای لوکس (۰۲:۰۴)",
+      "cover": "assets/images/portfolio/aparat/o73elf5.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/o73elf5/vt/frame"
+    },
+    {
+      "id": "pf-31",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 122",
+      "subtitle": "تیزر پربازدید معرفی ویلا و محوطه (۰۲:۱۸)",
+      "cover": "assets/images/portfolio/aparat/q50hlhy.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/q50hlhy/vt/frame"
+    },
+    {
+      "id": "pf-32",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 123",
+      "subtitle": "تصویربرداری هوایی هلی‌شات از باغات و ویلا (۰۲:۳۶)",
+      "cover": "assets/images/portfolio/aparat/tYFL5.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/tYFL5/vt/frame"
+    },
+    {
+      "id": "pf-33",
+      "category": "video-reels",
+      "title": "تیزر تخصصی معرفی باغ‌ویلا و ملک (ویژه دیوار) — کد 124",
+      "subtitle": "معرفی ویدئویی ملک و محوطه باغ‌ویلا (۰۱:۵۸)",
+      "cover": "assets/images/portfolio/aparat/r7569n4.webp",
+      "kind": "embed",
+      "url": "https://www.aparat.com/video/video/embed/videohash/r7569n4/vt/frame"
+    }
+  ],
+  "blog": [
+    {
+      "id": "why-360-virtual-tour-doubles-real-estate-trust",
+      "category": "مقاله",
+      "title": "چرا تور مجازی ۳۶۰ درجه اعتماد مشتریان املاک و فضاهای لوکس را چندبرابر می‌کند؟",
+      "excerpt": "تور مجازی ۳۶۰ درجه تنها یک تصویر زیبا نیست؛ بلکه یک ابزار تصمیم‌سازی دقیق برای مشتریانی است که پیش از بازدید حضوری می‌خواهند درک واقعی از ابعاد، نورگیر و ارتباط فضاها داشته باشند. ## تفاوت تور ۳۶۰ واقعی با عکس و ویدئو\nدر عکاسی معمولی، کادر بسته ممکن است ابعاد اتاق را بزرگ‌تر یا کوچک‌تر از واقعیت نشان دهد. در مقابل، در یک تور ۳۶۰ درجه استاندارد با تصاویر Equirectangular، کاربر کنترل کامل زاویه دید را در دست دارد و می‌تواند از سالن پذیرایی به محوطه یا اتاق‌ها حرکت کند. ## کاربردهای کلیدی در کسب‌وکارها\n- املاک و باغ‌ویلاها برای نمایش هم‌زمان محوطه و فضای داخلی\n- هتل‌ها و اقامتگاه‌ها برای شفافیت قبل از رزرو آنلاین\n- شوروم‌ها و نمایشگاه‌ها برای معرفی محصولات از طریق Hotspotهای تعاملی ## استاندارد فنی اجرا در استودیو حسین نفریه\nما در هر ایستگاه تصویربرداری با نورسنجی متعادل، تراز دقیق و طراحی نقاط انتقال منطقی، تجربه‌ای روان روی موبایل و دسکتاپ ارائه می‌دهیم.",
+      "cover": "assets/images/blog/article-360-trust.webp"
+    },
+    {
+      "id": "cinematic-color-grading-brand-identity",
+      "category": "مقاله",
+      "title": "نقش اصلاح رنگ سینمایی در ساخت هویت متمایز برای تیزرهای تبلیغاتی",
+      "excerpt": "بسیاری از ویدئوها با وجود دوربین‌های باکیفیت، به دلیل نبود انسجام رنگی، حس آماتور دارند. اصلاح رنگ (Color Grading) مرحله‌ای است که تمام پلان‌های یک پروژه را زیر چتر یک زبان بصری واحد قرار می‌دهد. ## دو مرحله کلیدی: تصحیح و فضاسازی\nدر گام اول (Color Correction) تعادل سفیدی، نوردهی و تطبیق دوربین‌ها انجام می‌شود. در گام دوم (Color Grading) حال‌وهوای احساسی و امضای رنگی برند شکل می‌گیرد. ## تطبیق با پالت برند\nاگر هویت بصری برند شما بر پایه رنگ‌های گرم، طلایی و سایه‌های عمیق است، گریدینگ ویدئو نیز باید همین زبان را دنبال کند تا مخاطب در تمام نقاط تماس با برند، یکپارچگی را لمس کند.",
+      "cover": "assets/images/blog/article-color-grading.webp"
+    },
+    {
+      "id": "instagram-reels-cinematic-storytelling",
+      "category": "مقاله",
+      "title": "تولید ریلز اینستاگرام با کیفیت سینمایی؛ تعادل میان الگوریتم و پرستیژ برند",
+      "excerpt": "ریلز‌های تجاری موفق ترکیبی از سه عامل هستند: هوک بصری قوی در ۲ تا ۳ ثانیه نخست، صدابرداری تمیز و ریتم تدوین متناسب با پیام. ## پرهیز از شلوغی غیرضروری\nبرخلاف تصور رایج، استفاده از افکت‌های پرزرق‌وبرق و شلوغ باعث افت اعتماد برندهای لوکس می‌شود. حرکت دوربین کنترل‌شده، نورپردازی تمیز و تایپوگرافی دقیق، ماندگاری بسیار بالاتری ایجاد می‌کند.",
+      "cover": "assets/images/blog/article-reels-cinematic.webp"
+    },
+    {
+      "id": "studio-lighting-for-industrial-photography",
+      "category": "مقاله",
+      "title": "اصول نورپردازی در عکاسی صنعتی و محصولات فلزی و براق",
+      "excerpt": "عکاسی از محصولات فلزی، کروم، شیشه‌ای و قطعات صنعتی یکی از فنی‌ترین شاخه‌های عکاسی تبلیغاتی است. در این سطوح، دوربین به جای خود شیء، بازتاب محیط اطراف آن را ثبت می‌کند. ## مدیریت سطوح بازتابنده\nبا استفاده از دیفیوزرهای بزرگ، فلگ‌های مشکی برای ایجاد خطوط کنتراست (Negative Fill) و کنترل زاویه تابش، می‌توان حجم و ظرافت قطعه را بدون نیاز به دستکاری‌های مصنوعی نشان داد.",
+      "cover": "assets/images/blog/article-industrial-lighting.webp"
+    },
+    {
+      "id": "golden-hour-villa-cinematography-guide",
+      "category": "مقاله",
+      "title": "زمان طلایی و حرکت دوربین در تصویربرداری باغ‌ویلا و معماری",
+      "excerpt": "در تصویربرداری املاک و باغ‌ویلاها، نور طبیعی همکار اصلی کارگردان است. بازه طلایی غروب (Golden Hour) و گرگ‌ومیش آبی (Blue Hour) زمانی است که هم نور آسمان بافت دارد و هم نورپردازی مصنوعی نمای ساختمان و استخر زنده می‌شود. ## ریتم حرکت در فضا\nحرکت بیش از حد سریع با گیمبال، حس عظمت و آرامش فضا را از بین می‌برد. حرکت‌های آهسته، پارالاکس‌های ظریف از پشت عناصر معماری و کات‌های منطقی به بیننده اجازه می‌دهد فضا را نفس بکشد.",
+      "cover": "assets/images/blog/article-golden-hour-villa.webp"
+    },
+    {
+      "id": "modern-luxury-web-design-standards",
+      "category": "مقاله",
+      "title": "معماری وب‌سایت‌های مدرن و لوکس؛ سرعت، تایپوگرافی فارسی و سئو فنی",
+      "excerpt": "قالب‌های آماده شلوغ و سنگین نه‌تنها هویت برند را مخدوش می‌کنند، بلکه با افت سرعت بارگذاری باعث کاهش رتبه در گوگل و خروج سریع بازدیدکننده می‌شوند. ## اصول طراحی وب در استودیو حسین نفریه\nاستفاده از تایپوگرافی خوانای فارسی، سلسله‌مراتب دقیق تیترها، ساختار داده Schema.org و بهینه‌سازی تصاویر باعث می‌شود وب‌سایت هم چشم‌نواز باشد و هم در نتایج جستجو عملکرد قدرتمندی داشته باشد.",
+      "cover": "assets/images/blog/article-luxury-web-design.webp"
+    }
+  ]
+}

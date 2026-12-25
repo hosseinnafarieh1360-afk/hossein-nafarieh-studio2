@@ -59,7 +59,7 @@
         t.setAttribute('aria-selected', active ? 'true' : 'false');
         t.classList.toggle('hns-tab-active', active);
       });
-      portfolioCards.forEach(function (c) {
+      document.querySelectorAll('[data-portfolio-cat]').forEach(function (c) {
         var cat = c.getAttribute('data-portfolio-cat');
         c.classList.toggle('hns-hidden', cat !== slug);
       });

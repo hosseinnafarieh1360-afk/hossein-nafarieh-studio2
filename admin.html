@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <title>پنل مدیریت امن | استودیو حسین نفریه</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --surface: #151519;
+      --surface-2: #1D1D22;
+      --gold: #C5A46D;
+      --bronze: #A9824D;
+      --text: #F5F3EF;
+      --muted: #99999F;
+      --border: #29292E;
+      --danger: #f87171;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .login-card { width: min(100%, 470px); padding: 30px 24px; }
+    h1, h2, h3 { margin: 0; line-height: 1.35; }
+    .gold { color: var(--gold); }
+    .muted { color: var(--muted); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(197,164,109,0.4);
+      background: rgba(197,164,109,0.1);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+    }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"], input[type="password"], input[type="url"], select, textarea {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 92px; resize: vertical; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: var(--bg); }
+    .btn-gold:hover:not(:disabled) { background: var(--bronze); }
+    .btn-dark { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-dark:hover:not(:disabled) { border-color: var(--gold); }
+    .btn-danger { background: rgba(248,113,113,0.12); color: var(--danger); border-color: rgba(248,113,113,0.35); }
+    .btn-danger:hover:not(:disabled) { background: rgba(248,113,113,0.22); }
+    .btn-ok { background: rgba(52,211,153,0.12); color: var(--ok); border-color: rgba(52,211,153,0.35); }
+    .btn-sm { min-height: 34px; padding: 5px 11px; font-size: 12px; border-radius: 9px; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11,11,13,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field-full { grid-column: 1 / -1; }
+    .item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .item-row.is-hidden { opacity: 0.58; border-style: dashed; }
+    .item-row.is-deleted { opacity: 0.42; border-color: rgba(248,113,113,0.4); }
+    .item-thumb {
+      width: 96px;
+      height: 58px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .item-meta { flex: 1; min-width: 180px; }
+    .item-title { font-weight: 700; font-size: 13.5px; color: var(--text); }
+    .item-sub { font-size: 12px; color: var(--muted); }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .status-bar {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .status-ok { border-color: rgba(52,211,153,0.5); color: var(--ok); }
+    .status-err { border-color: rgba(248,113,113,0.5); color: var(--danger); }
+    .status-warn { border-color: rgba(197,164,109,0.5); color: var(--gold); }
+    .preview-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .preview-box img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .sec-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(197,164,109,0.06);
+      border: 1px solid rgba(197,164,109,0.22);
+      border-radius: 12px;
+      padding: 12px;
+      line-height: 1.75;
+    }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+    .check-row input { width: auto; min-height: auto; accent-color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Secure Login Gate (GitHub Fine-Grained Token Verified by GitHub Server) -->
+  <div id="login-screen" class="login-wrap">
+    <div class="card login-card stack" style="gap:16px">
+      <div class="row" style="justify-content:space-between">
+        <span class="badge">ورود امن ادمین</span>
+        <span class="muted" style="font-size:11.5px;direction:ltr">hossein-nafarieh-studio2</span>
+      </div>
+      <div>
+        <h1 style="font-size:1.35rem;font-weight:800">پنل مدیریت استودیو حسین نفریه</h1>
+        <p class="muted" style="margin:6px 0 0;font-size:12.5px">برای دسترسی و ویرایش واقعی سایت، توکن اختصاصی گیت‌هاب (Fine-Grained PAT) را وارد کنید. هیچ رمز یا کلیدی در کد سایت ذخیره نمی‌شود.</p>
+      </div>
+      <div class="field">
+        <label for="gh-token-input">توکن دسترسی گیت‌هاب (GitHub Token)</label>
+        <input id="gh-token-input" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..." />
+      </div>
+      <label class="check-row">
+        <input id="remember-token" type="checkbox" />
+        <span>فقط روی همین دستگاه شخصی ذخیره بماند (در غیاب آن، با بستن تب پاک می‌شود)</span>
+      </label>
+      <p id="login-error" class="status-bar status-err hidden" style="margin:0"></p>
+      <button id="login-btn" type="button" class="btn btn-gold" style="width:100%">بررسی امنیت و ورود به پنل</button>
+      <div class="sec-note">
+        <strong class="gold">نکته امنیتی مهم:</strong> هنگام ساخت توکن در گیت‌هاب، فقط دسترسی <code>Contents: Read and write</code> و فقط برای مخزن <code>hossein-nafarieh-studio2</code> بدهید. هیچ‌کس بدون این توکن نمی‌تواند کوچک‌ترین تغییری در سایت ایجاد کند.
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Protected Admin App -->
+  <div id="admin-app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="row">
+          <img src="assets/images/hossein-logo-sm.webp" alt="لوگو" width="36" height="36" style="border-radius:999px;border:1px solid rgba(197,164,109,0.4)" />
+          <div>
+            <div style="font-weight:800;font-size:14.5px">مدیریت استودیو حسین نفریه</div>
+            <div id="admin-user-label" class="muted" style="font-size:11.5px">متصل به گیت‌هاب</div>
+          </div>
+        </div>
+        <div class="row">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">مشاهده سایت</a>
+          <button id="download-json-btn" type="button" class="btn btn-dark btn-sm">دانلود بکاپ JSON</button>
+          <button id="publish-btn" type="button" class="btn btn-gold btn-sm">ذخیره و انتشار روی سایت</button>
+          <button id="logout-btn" type="button" class="btn btn-danger btn-sm">خروج و پاک‌سازی توکن</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="status-banner" class="status-bar hidden"></div>
+
+      <nav class="tabs" role="tablist" aria-label="بخش‌های پنل مدیریت">
+        <button type="button" class="tab-btn active" data-tab="showreel">شوریل رسمی استودیو</button>
+        <button type="button" class="tab-btn" data-tab="portfolio">نمونه‌کارها</button>
+        <button type="button" class="tab-btn" data-tab="blog">مجله و مقالات</button>
+      </nav>
+
+      <!-- TAB 1: Showreel -->
+      <section id="tab-showreel" class="card stack" style="gap:16px">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2 style="font-size:1.15rem;font-weight:800">شوریل رسمی استودیو حسین نفریه</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12.5px">لینک ویدئوی آپارات، عنوان، برچسب و تصویر کاور شوریل صفحه اصلی را هر زمان جایگزین کنید.</p>
+          </div>
+          <span class="badge">صفحه اصلی</span>
+        </div>
+
+        <div class="grid-2" style="align-items:start">
+          <div class="stack" style="gap:12px">
+            <div class="field">
+              <label for="sr-title">عنوان شوریل</label>
+              <input id="sr-title" type="text" />
+            </div>
+            <div class="field">
+              <label for="sr-badge">برچسب بالای کادر (مثلاً 4K · CINEMA)</label>
+              <input id="sr-badge" type="text" dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="sr-embed">لینک ویدئوی آپارات (معمولی یا Embed)</label>
+              <input id="sr-embed" type="url" dir="ltr" placeholder="https://www.aparat.com/v/tYFL5" />
+              <span class="muted" style="font-size:11.5px">لینک معمولی آپارات به‌صورت خودکار به حالت استاندارد Embed تبدیل می‌شود.</span>
+            </div>
+            <div class="field">
+              <label for="sr-cover">آدرس تصویر کاور شوریل</label>
+              <input id="sr-cover" type="text" dir="ltr" placeholder="assets/images/portfolio/aparat/tYFL5.webp" />
+            </div>
+            <div class="field">
+              <label for="sr-cover-upload">یا آپلود مستقیم تصویر کاور جدید در گیت‌هاب</label>
+              <input id="sr-cover-upload" type="file" accept="image/webp,image/jpeg,image/png" />
+            </div>
+            <div class="field">
+              <label for="sr-alt">متن جایگزین تصویر (Alt برای سئو)</label>
+              <input id="sr-alt" type="text" />
+            </div>
+            <button id="sr-apply-btn" type="button" class="btn btn-dark">اعمال در پیش‌نویس (قبل از انتشار)</button>
+          </div>
+          <div class="stack" style="gap:10px">
+            <div class="muted" style="font-size:12px;font-weight:600">پیش‌نمایش کارت شوریل:</div>
+            <div class="preview-box">
+              <div class="row" style="justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px">
+                <span id="sr-prev-title" style="font-weight:700">—</span>
+                <span id="sr-prev-badge" class="gold" dir="ltr">—</span>
+              </div>
+              <img id="sr-prev-img" src="assets/images/portfolio/aparat/tYFL5.webp" alt="پیش‌نمایش شوریل" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Portfolio -->
+      <section id="tab-portfolio" class="stack hidden" style="gap:16px">
+        <div class="card stack" style="gap:14px">
+          <div class="row" style="justify-content:space-between">
+            <h2 style="font-size:1.1rem;font-weight:800">افزودن نمونه‌کار جدید</h2>
+            <span class="badge">ویدئو / وب‌سایت / ۳۶۰°</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="pf-new-cat">دسته‌بندی</label>
+              <select id="pf-new-cat">
+                <option value="video-reels">ویدئو و ریلز</option>
+                <option value="web-design">طراحی وب‌سایت</option>
+                <option value="virtual-tour-360">تور مجازی ۳۶۰ درجه</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pf-new-title">عنوان نمونه‌کار</label>
+              <input id="pf-new-title" type="text" placeholder="مثلاً: تیزر تبلیغاتی مجموعه ..." />
+            </div>
+            <div class="field field-full">
+              <label for="pf-new-sub">توضیح کوتاه</label>
+              <input id="pf-new-sub" type="text" placeholder="خلاصه ۱ خطی درباره پروژه" />
+            </div>
+            <div class="field">
+              <label for="pf-new-url">لینک ویدئو آپارات / آدرس وب‌سایت / تور</label>
+              <input id="pf-new-url" type="url" dir="ltr" placeholder="https://www.aparat.com/v/..." />
+            </div>
+            <div class="field">
+              <label for="pf-new-cover">آدرس تصویر کاور</label>
+              <input id="pf-new-cover" type="text" dir="ltr" placeholder="assets/images/..." />
+            </div>
+            <div class="field field-full">
+              <label for="pf-new-upload">یا آپلود مستقیم تصویر کاور از کامپیوتر/موبایل</label>
+              <input id="pf-new-upload" type="file" accept="image/webp,image/jpeg,image/png" />
+            </div>
+          </div>
+          <div class="row">
+            <button id="pf-add-btn" type="button" class="btn btn-gold">+ افزودن به لیست نمونه‌کارها</button>
+          </div>
+        </div>
+
+        <div class="card stack" style="gap:14px">
+          <div class="row" style="justify-content:space-between">
+            <h2 style="font-size:1.1rem;font-weight:800">لیست نمونه‌کارها (<span id="pf-count">0</span>)</h2>
+            <div class="row">
+              <select id="pf-filter-cat" style="width:auto;min-height:38px;padding:6px 12px">
+                <option value="all">همه دسته‌ها</option>
+                <option value="video-reels">ویدئو و ریلز</option>
+                <option value="web-design">طراحی وب‌سایت</option>
+                <option value="virtual-tour-360">تور مجازی ۳۶۰°</option>
+              </select>
+              <input id="pf-search" type="text" placeholder="جستجوی عنوان..." style="width:190px;min-height:38px;padding:6px 12px" />
+            </div>
+          </div>
+          <div id="pf-list" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Blog -->
+      <section id="tab-blog" class="stack hidden" style="gap:16px">
+        <div class="card stack" style="gap:14px">
+          <div class="row" style="justify-content:space-between">
+            <h2 style="font-size:1.1rem;font-weight:800" id="bl-form-heading">افزودن مقاله جدید به مجله</h2>
+            <button id="bl-cancel-edit" type="button" class="btn btn-dark btn-sm hidden">انصراف از ویرایش</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="bl-new-cat">دسته‌بندی مقاله</label>
+              <input id="bl-new-cat" type="text" placeholder="مثلاً: عکاسی صنعتی / تور مجازی / طراحی وب" />
+            </div>
+            <div class="field">
+              <label for="bl-new-title">عنوان مقاله</label>
+              <input id="bl-new-title" type="text" />
+            </div>
+            <div class="field field-full">
+              <label for="bl-new-excerpt">متن / خلاصه مقاله</label>
+              <textarea id="bl-new-excerpt" placeholder="متن کامل یا چکیده مقاله را بنویسید..."></textarea>
+            </div>
+            <div class="field">
+              <label for="bl-new-cover">آدرس تصویر شاخص</label>
+              <input id="bl-new-cover" type="text" dir="ltr" placeholder="assets/images/blog/..." />
+            </div>
+            <div class="field">
+              <label for="bl-new-upload">یا آپلود مستقیم تصویر شاخص</label>
+              <input id="bl-new-upload" type="file" accept="image/webp,image/jpeg,image/png" />
+            </div>
+          </div>
+          <div class="row">
+            <button id="bl-save-btn" type="button" class="btn btn-gold">+ افزودن مقاله به مجله</button>
+          </div>
+        </div>
+
+        <div class="card stack" style="gap:14px">
+          <h2 style="font-size:1.1rem;font-weight:800">لیست مقالات مجله (<span id="bl-count">0</span>)</h2>
+          <div id="bl-list" class="stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/admin.js?v=1" defer></script>
+</body>
+</html>
