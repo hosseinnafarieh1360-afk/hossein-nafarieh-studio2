@@ -462,4 +462,97 @@
     });
   }
 
+  // 14. Virtual Tour Narration Audio (auto-play on tour click, auto-stop when leaving section/page)
+  document.querySelectorAll('[data-audio-tour-card]').forEach(function (card) {
+    var audio = card.querySelector('[data-tour-audio]');
+    var toggle = card.querySelector('[data-tour-audio-toggle]');
+    var label = card.querySelector('[data-audio-btn-label]');
+    var status = card.querySelector('[data-audio-status]');
+    var viewer = card.querySelector('[data-audio-tour-viewer]');
+    if (!audio || !toggle) return;
+
+    var userPaused = false;
+
+    function syncAudioUi() {
+      var playing = !audio.paused && !audio.ended;
+      toggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      if (label) label.textContent = playing ? 'توقف توضیحات صوتی' : 'پخش توضیحات صوتی';
+      if (status) {
+        status.textContent = playing
+          ? 'در حال پخش توضیحات صوتی معرفی واحد...'
+          : 'با کلیک روی تور، توضیحات صوتی معرفی واحد پخش می‌شود و با خروج از این بخش متوقف می‌گردد.';
+      }
+    }
+
+    function playAudio() {
+      if (!audio.paused) return;
+      var p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(syncAudioUi).catch(function () { /* Autoplay blocked until direct interaction */ });
+      } else {
+        syncAudioUi();
+      }
+    }
+
+    function stopAudio(reset) {
+      if (!audio.paused) audio.pause();
+      if (reset) {
+        try { audio.currentTime = 0; } catch (e) { /* ignore */ }
+      }
+      syncAudioUi();
+    }
+
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (audio.paused) {
+        userPaused = false;
+        playAudio();
+      } else {
+        userPaused = true;
+        stopAudio(false);
+      }
+    });
+
+    if (viewer) {
+      viewer.addEventListener('pointerdown', function () {
+        if (!userPaused) playAudio();
+      }, { passive: true });
+      viewer.querySelectorAll('[data-scene-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!userPaused) playAudio();
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-tour-viewer]').forEach(function (other) {
+      if (other !== viewer) {
+        other.addEventListener('pointerdown', function () {
+          stopAudio(false);
+        }, { passive: true });
+      }
+    });
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting && !audio.paused) {
+            stopAudio(false);
+          }
+        });
+      }, { threshold: 0.12 });
+      io.observe(card);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopAudio(false);
+    });
+    window.addEventListener('pagehide', function () {
+      stopAudio(true);
+    });
+    audio.addEventListener('ended', syncAudioUi);
+    audio.addEventListener('pause', syncAudioUi);
+    audio.addEventListener('play', syncAudioUi);
+    syncAudioUi();
+  });
+
 })();
