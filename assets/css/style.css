@@ -117,8 +117,8 @@ body {
   background-attachment: fixed;
 }
 
-/* Header Glassmorphism */
-header {
+/* Header Glassmorphism (site top bar ONLY, not inner section <header>!) */
+body > header {
   background-color: var(--hns-header-bg) !important;
   backdrop-filter: blur(22px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
@@ -345,16 +345,16 @@ html[data-theme="dark"] .hns-ico-moon { display: none; }
 html[data-theme="dark"] .hns-ico-sun { display: block; }
 
 /* Light mode header, nav links, and secondary button contrast polish */
-html[data-theme="light"] header {
+html[data-theme="light"] body > header {
   background-color: rgba(255, 255, 255, 0.88) !important;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
 }
-html[data-theme="light"] header nav a {
+html[data-theme="light"] body > header nav a {
   color: #1D1D1F !important;
 }
-html[data-theme="light"] header nav a[aria-current="page"],
-html[data-theme="light"] header nav a:hover {
+html[data-theme="light"] body > header nav a[aria-current="page"],
+html[data-theme="light"] body > header nav a:hover {
   color: #0071E3 !important;
 }
 html[data-theme="light"] a[href="#selected-portfolio"] {
