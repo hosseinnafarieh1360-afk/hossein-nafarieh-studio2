@@ -282,6 +282,40 @@ html[data-theme="light"] .hns-ico-moon { display: block; }
 html[data-theme="dark"] .hns-ico-moon { display: none; }
 html[data-theme="dark"] .hns-ico-sun { display: block; }
 
+/* Light mode header, nav links, and secondary button contrast polish */
+html[data-theme="light"] header {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+}
+html[data-theme="light"] header nav a {
+  color: #1D1D1F !important;
+}
+html[data-theme="light"] header nav a[aria-current="page"],
+html[data-theme="light"] header nav a:hover {
+  color: #0071E3 !important;
+}
+html[data-theme="light"] a[href="#selected-portfolio"] {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  color: #1D1D1F !important;
+  border: 1px solid rgba(0, 113, 227, 0.32) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="light"] a[href="#selected-portfolio"]:hover {
+  border-color: #0071E3 !important;
+  color: #0071E3 !important;
+}
+html[data-theme="light"] section[aria-label="آمار و اعتبار استودیو"] {
+  background-color: rgba(240, 242, 247, 0.85) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-theme="light"] section[aria-label="آمار و اعتبار استودیو"] .rounded-xl {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
 /* Make mobile H1 bold and crisp (2.25rem) */
 @media (max-width: 639px) {
   section:first-of-type h1 { font-size: 2.15rem !important; line-height: 1.28 !important; }
