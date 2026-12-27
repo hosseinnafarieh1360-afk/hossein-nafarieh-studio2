@@ -531,10 +531,11 @@ html[data-theme="light"] .bg-\[\#0B0B0D\] {
 }
 
 /* Final Mobile CLS 0.000 calibration for concise H1 (2.15rem mobile) */
-@media (max-width: 399px) { .hns-hero-copy { min-height: 430px !important; } }
-@media (min-width: 400px) and (max-width: 639px) { .hns-hero-copy { min-height: 405px !important; } }
-@media (min-width: 640px) and (max-width: 1023px) { .hns-hero-copy { min-height: 340px !important; } }
-@media (min-width: 1024px) { .hns-hero-copy { min-height: 350px !important; } }
+@media (max-width: 399px) { .hns-hero-copy { min-height: 496px !important; } }
+@media (min-width: 400px) and (max-width: 639px) { .hns-hero-copy { min-height: 468px !important; } }
+@media (min-width: 640px) and (max-width: 1023px) { .hns-hero-copy { min-height: 356px !important; } }
+@media (min-width: 1024px) { .hns-hero-copy { min-height: 360px !important; } }
+.hns-showreel-bar { min-height: 44px; }
 
 /* Fix Hero section secondary button & mobile H1 size */
 @media (max-width: 639px) {
