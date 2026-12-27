@@ -511,6 +511,31 @@ html[data-theme="light"] [data-showreel-play] img {
   opacity: 1 !important;
 }
 
+/* Fix Hero Showreel poster clarity (beats section:first-child img[fetchpriority="high"]) */
+html[data-theme="light"] section:first-child [data-showreel-play] img {
+  opacity: 1 !important;
+}
+html[data-theme="light"] [data-showreel-play] {
+  background-color: #0B0D14 !important;
+}
+
+/* Accessibility 100/100: WCAG AA (>6:1) text accent on Light mode */
+html[data-theme="light"] .text-\[\#C5A46D\],
+html[data-theme="light"] .text-\[\#A9824D\],
+html[data-theme="light"] footer .font-latin a,
+html[data-theme="light"] section#selected-portfolio > div > div > a {
+  color: #0057B8 !important;
+}
+html[data-theme="light"] .bg-\[\#0B0B0D\] {
+  background-color: var(--hns-bg) !important;
+}
+
+/* Final Mobile CLS 0.000 calibration for concise H1 (2.15rem mobile) */
+@media (max-width: 399px) { .hns-hero-copy { min-height: 430px !important; } }
+@media (min-width: 400px) and (max-width: 639px) { .hns-hero-copy { min-height: 405px !important; } }
+@media (min-width: 640px) and (max-width: 1023px) { .hns-hero-copy { min-height: 340px !important; } }
+@media (min-width: 1024px) { .hns-hero-copy { min-height: 350px !important; } }
+
 /* Fix Hero section secondary button & mobile H1 size */
 @media (max-width: 639px) {
   section:first-of-type h1 { font-size: 2.15rem !important; line-height: 1.28 !important; }
