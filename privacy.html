@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0E1014" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F5F5F7" />
   <title>حریم خصوصی | استودیو حسین نفریه</title>
   <meta name="description" content="سیاست‌های حفظ حریم خصوصی و امنیت داده‌های مشتریان در استودیو حسین نفریه." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -29,7 +29,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   
-  <link rel="stylesheet" href="assets/css/style.css?v=7" />
+  <script>(function(){try{var t=localStorage.getItem('hns_theme');if(t!=='dark'&&t!=='light')t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=8" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[]}</script>
 </head>
 <body class="bg-[#0B0B0D] text-[#F5F3EF] min-h-screen flex flex-col">
@@ -46,6 +47,7 @@
     <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-1"><a href="index.html"  class="px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap rounded-lg transition-colors text-[#F5F3EF]/85 hover:text-[#C5A46D]">صفحه اصلی</a><a href="services.html"  class="px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap rounded-lg transition-colors text-[#F5F3EF]/85 hover:text-[#C5A46D]">خدمات</a><a href="portfolio.html"  class="px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap rounded-lg transition-colors text-[#F5F3EF]/85 hover:text-[#C5A46D]">نمونه‌کارها</a><a href="virtual-tour.html"  class="px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap rounded-lg transition-colors text-[#F5F3EF]/85 hover:text-[#C5A46D]">تور مجازی ۳۶۰°</a><a href="about.html"  class="px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap rounded-lg transition-colors text-[#F5F3EF]/85 hover:text-[#C5A46D]">درباره ما و تجهیزات</a><a href="blog.html"  class="px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap rounded-lg transition-colors text-[#F5F3EF]/85 hover:text-[#C5A46D]">مجله</a></nav>
     <div class="flex items-center gap-2 shrink-0">
       <button type="button" data-open-consult class="hidden sm:inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#C5A46D] px-4 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#A9824D] transition-colors"><svg class="hns-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>درخواست مشاوره</span></button>
+      <button type="button" data-theme-toggle aria-label="تغییر تم روشن و تاریک" title="تغییر تم روشن / تاریک" class="hns-theme-toggle"><svg class="hns-ico hns-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="hns-ico hns-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
       <button type="button" data-menu-open aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="باز کردن منو" class="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-xl border border-[#29292E] bg-[#151519] text-[#F5F3EF] hover:border-[#C5A46D]"><svg class="hns-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
     </div>
   </div>
@@ -180,6 +182,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=6" defer></script>
+<script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>

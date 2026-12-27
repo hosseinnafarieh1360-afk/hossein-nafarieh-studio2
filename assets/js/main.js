@@ -582,4 +582,27 @@
     }
   }
 
+  // 16. Apple-style Light / Dark Theme Toggle (default: light, persisted in localStorage)
+  var THEME_KEY = 'hns_theme';
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    var mode = t === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', mode);
+    if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#0B0D14' : '#F5F5F7');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+      btn.setAttribute('title', mode === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک');
+    });
+  }
+  var initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(initialTheme);
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+    });
+  });
+
 })();
