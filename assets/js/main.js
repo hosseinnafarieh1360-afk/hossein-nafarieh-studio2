@@ -555,4 +555,31 @@
     syncAudioUi();
   });
 
+
+  // 15. Smooth staggered scroll reveal with prefers-reduced-motion support
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealTargets = document.querySelectorAll('main section article, main section .rounded-2xl, main section .rounded-3xl');
+  if (revealTargets.length > 0) {
+    if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+      revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
+    } else {
+      var revObs = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      revealTargets.forEach(function (el, idx) {
+        // Keep hero elements immediately visible (zero CLS/LCP delay)
+        if (el.closest('main > section:first-child')) return;
+        el.classList.add('hns-reveal');
+        el.style.setProperty('--hns-delay', ((idx % 4) * 70) + 'ms');
+        revObs.observe(el);
+      });
+    }
+  }
+
 })();
