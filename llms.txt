@@ -15,12 +15,12 @@ Hossein Nafarieh Studio (founded by Hossein Nafarieh, 20+ years experience, Shah
 - Address / آدرس: تهران، شهریار، بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس.
 
 ## Pages / صفحات اصلی
-- [صفحه اصلی / Home](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/index.html)
-- [درباره استودیو / About](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/about.html)
-- [خدمات / Services](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/services.html)
-- [نمونه‌کارها / Portfolio](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/portfolio.html)
-- [تور مجازی ۳۶۰ درجه / Virtual Tour 360°](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/virtual-tour.html)
-- [تجهیزات / Equipment](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/equipment.html)
-- [مجله و مقالات / Blog](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/blog.html)
-- [تماس با ما / Contact](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/contact.html)
-- [Sitemap](https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/sitemap.xml)
+- [صفحه اصلی / Home](https://hossein-nafarieh.ir/)
+- [درباره استودیو / About](https://hossein-nafarieh.ir/about.html)
+- [خدمات / Services](https://hossein-nafarieh.ir/services.html)
+- [نمونه‌کارها / Portfolio](https://hossein-nafarieh.ir/portfolio.html)
+- [تور مجازی ۳۶۰ درجه / Virtual Tour 360°](https://hossein-nafarieh.ir/virtual-tour.html)
+- [تجهیزات / Equipment](https://hossein-nafarieh.ir/equipment.html)
+- [مجله و مقالات / Blog](https://hossein-nafarieh.ir/blog.html)
+- [تماس با ما / Contact](https://hossein-nafarieh.ir/contact.html)
+- [Sitemap](https://hossein-nafarieh.ir/sitemap.xml)

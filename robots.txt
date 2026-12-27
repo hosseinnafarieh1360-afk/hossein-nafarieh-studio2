@@ -26,4 +26,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://hosseinnafarieh1360-afk.github.io/hossein-nafarieh-studio2/sitemap.xml
+Sitemap: https://hossein-nafarieh.ir/sitemap.xml

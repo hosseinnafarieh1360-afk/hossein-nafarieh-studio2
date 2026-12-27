@@ -273,7 +273,7 @@
       var out = await res.json();
       state.sha = out.content && out.content.sha ? out.content.sha : state.sha;
       state.dirty = false;
-      setStatus('منتشر شد! تغییرات روی گیت‌هاب ذخیره شدند و ظرف حدود ۳۰ تا ۶۰ ثانیه روی tahernafarieh.ir نمایش داده می‌شوند.', 'ok');
+      setStatus('منتشر شد! تغییرات روی گیت‌هاب ذخیره شدند و ظرف حدود ۳۰ تا ۶۰ ثانیه روی hossein-nafarieh.ir نمایش داده می‌شوند.', 'ok');
     } catch (e) {
       setStatus('خطای شبکه هنگام انتشار تغییرات.', 'err');
     } finally {
