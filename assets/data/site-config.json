@@ -1,0 +1,30 @@
+{
+  "siteUrl": "https://hossein-nafarieh.ir",
+  "brandName": "استودیو حسین نفریه",
+  "brandAlternateName": "HOSSEIN NAFARIEH STUDIO",
+  "founderName": "حسین نفریه",
+  "telephoneDisplay": "09192627119",
+  "telephoneE164": "+98-919-262-7119",
+  "whatsapp": "https://wa.me/989192627119",
+  "telegram": "https://t.me/HOSSEIN_NAFARIEH",
+  "instagram": "https://www.instagram.com/hossein_nafarieh_studio/",
+  "aparat": "https://www.aparat.com/HOSSEIN.NAFARIEH",
+  "address": "تهران، شهریار، بین چهارراه مخابرات و میدان معلم، نبش کوچه ستایش، مجتمع پارس",
+  "areaServed": ["شهریار", "غرب تهران", "اندیشه", "ملارد", "شهر قدس", "تهران"],
+  "responseTime": "کمتر از ۲ ساعت کاری",
+  "startingPrices": {
+    "note": "مقادیر زیر قابل ویرایش هستند؛ قیمت دقیق پس از بررسی جزئیات پروژه اعلام می‌شود.",
+    "photography": "قابل تنظیم (مثلاً پس از وارد کردن تعرفه واقعی شما)",
+    "filmmaking": "قابل تنظیم (مثلاً پس از وارد کردن تعرفه واقعی شما)",
+    "instagram": "قابل تنظیم (مثلاً پس از وارد کردن تعرفه واقعی شما)",
+    "virtualTour360": "قابل تنظیم (مثلاً پس از وارد کردن تعرفه واقعی شما)",
+    "webDesign": "قابل تنظیم (مثلاً پس از وارد کردن تعرفه واقعی شما)"
+  },
+  "showreelVideo": {
+    "name": "شوریل رسمی استودیو حسین نفریه",
+    "description": "گزیده پروژه‌های تصویربرداری تبلیغاتی، عکاسی صنعتی، تولید محتوا و تور مجازی ۳۶۰ درجه استودیو حسین نفریه در شهریار و غرب تهران.",
+    "thumbnailUrl": "https://hossein-nafarieh.ir/assets/images/portfolio/aparat/tYFL5.webp",
+    "embedUrl": "https://www.aparat.com/video/video/embed/videohash/tYFL5/vt/frame",
+    "uploadDate": "2026-01-01"
+  }
+}

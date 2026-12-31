@@ -285,9 +285,8 @@
     });
   });
 
-  // 9. Interactive Pannellum 360° Virtual Tour Viewer
+  // 9. Interactive Pannellum 360° Virtual Tour Viewer (lazy-initialized on viewport entry or click)
   document.querySelectorAll('[data-tour-viewer]').forEach(function (container) {
-    if (typeof window.pannellum === 'undefined') return;
     var scenesRaw = container.getAttribute('data-scenes');
     if (!scenesRaw) return;
     var scenesList;
@@ -296,45 +295,63 @@
     } catch (e) {
       return;
     }
-    var scenesMap = {};
-    scenesList.forEach(function (sc) {
-      scenesMap[sc.key] = {
-        title: sc.title,
-        type: 'equirectangular',
-        panorama: sc.panorama,
-        hfov: 100,
-        pitch: 0,
-        yaw: 0,
-        hotSpots: (sc.hotspots || []).map(function (hs) {
-          return {
-            pitch: hs.pitch || 0,
-            yaw: hs.yaw || 0,
-            type: hs.target ? 'scene' : 'info',
-            text: hs.text,
-            sceneId: hs.target || undefined,
-          };
-        }),
-      };
-    });
-
     var mountEl = container.querySelector('[data-pano-canvas]');
     if (!mountEl || !scenesList[0]) return;
-    var viewer = window.pannellum.viewer(mountEl, {
-      default: {
-        firstScene: scenesList[0].key,
-        sceneFadeDuration: 700,
-        autoLoad: true,
-        showControls: true,
-        compass: true,
-      },
-      scenes: scenesMap,
-    });
+
+    var initialized = false;
+    var viewer = null;
+    var pendingSceneKey = null;
+
+    function initViewer(initialKey) {
+      if (initialized || typeof window.pannellum === 'undefined') return;
+      initialized = true;
+      var scenesMap = {};
+      scenesList.forEach(function (sc) {
+        scenesMap[sc.key] = {
+          title: sc.title,
+          type: 'equirectangular',
+          panorama: sc.panorama,
+          hfov: 100,
+          pitch: 0,
+          yaw: 0,
+          hotSpots: (sc.hotspots || []).map(function (hs) {
+            return {
+              pitch: hs.pitch || 0,
+              yaw: hs.yaw || 0,
+              type: hs.target ? 'scene' : 'info',
+              text: hs.text,
+              sceneId: hs.target || undefined,
+            };
+          }),
+        };
+      });
+      viewer = window.pannellum.viewer(mountEl, {
+        default: {
+          firstScene: initialKey || scenesList[0].key,
+          sceneFadeDuration: 700,
+          autoLoad: true,
+          showControls: true,
+          compass: true,
+        },
+        scenes: scenesMap,
+      });
+      if (pendingSceneKey && viewer.loadScene) {
+        viewer.loadScene(pendingSceneKey);
+        pendingSceneKey = null;
+      }
+    }
 
     var sceneButtons = container.querySelectorAll('[data-scene-btn]');
     sceneButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-scene-btn');
-        if (key && viewer.loadScene) viewer.loadScene(key);
+        if (!initialized) {
+          initViewer(key);
+        } else if (key && viewer && viewer.loadScene) {
+          viewer.loadScene(key);
+        } else {
+          pendingSceneKey = key;
+        }
         sceneButtons.forEach(function (b) {
           var active = b === btn;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -342,6 +359,24 @@
         });
       });
     });
+
+    container.addEventListener('pointerdown', function () {
+      if (!initialized) initViewer(scenesList[0].key);
+    }, { once: true, passive: true });
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      var panoIo = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            initViewer(scenesList[0].key);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '250px 0px' });
+      panoIo.observe(container);
+    } else {
+      initViewer(scenesList[0].key);
+    }
   });
 
   // 10. Consultation Modal Popup (open from any [data-open-consult], close via X / backdrop / ESC)
@@ -604,5 +639,53 @@
       try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
     });
   });
+
+  // 17. Editable Trust / Partner Brands & Testimonials loader (renders ONLY when enabled:true in trust-content.json)
+  var trustSection = document.querySelector('[data-trust-section]');
+  if (trustSection) {
+    fetch('assets/data/trust-content.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.enabled) return;
+        var brandsWrap = trustSection.querySelector('[data-trust-brands]');
+        var testsWrap = trustSection.querySelector('[data-trust-testimonials]');
+        var titleEl = trustSection.querySelector('[data-trust-title]');
+        if (titleEl && d.testimonialsTitle) titleEl.textContent = d.testimonialsTitle;
+        if (brandsWrap && Array.isArray(d.partnerBrands) && d.partnerBrands.length) {
+          brandsWrap.innerHTML = '';
+          d.partnerBrands.forEach(function (b) {
+            var card = document.createElement('div');
+            card.className = 'rounded-2xl border border-[#29292E] bg-[#151519] p-4 text-center';
+            var n = document.createElement('p');
+            n.className = 'text-sm font-bold text-[#F5F3EF]';
+            n.textContent = b.name || '';
+            var sub = document.createElement('p');
+            sub.className = 'mt-1 text-xs text-[#99999F]';
+            sub.textContent = [b.industry, b.city].filter(Boolean).join(' • ');
+            card.appendChild(n);
+            card.appendChild(sub);
+            brandsWrap.appendChild(card);
+          });
+        }
+        if (testsWrap && Array.isArray(d.testimonials) && d.testimonials.length) {
+          testsWrap.innerHTML = '';
+          d.testimonials.forEach(function (t) {
+            var art = document.createElement('article');
+            art.className = 'rounded-2xl border border-[#29292E] bg-[#151519] p-6 space-y-3';
+            var q = document.createElement('p');
+            q.className = 'text-sm leading-7 text-[#F5F3EF]';
+            q.textContent = '«' + (t.quote || '') + '»';
+            var by = document.createElement('p');
+            by.className = 'text-xs font-semibold text-[#C5A46D]';
+            by.textContent = [t.author, t.role].filter(Boolean).join(' — ');
+            art.appendChild(q);
+            art.appendChild(by);
+            testsWrap.appendChild(art);
+          });
+        }
+        trustSection.classList.remove('hns-hidden');
+      })
+      .catch(function () { /* keep hidden if unavailable */ });
+  }
 
 })();
